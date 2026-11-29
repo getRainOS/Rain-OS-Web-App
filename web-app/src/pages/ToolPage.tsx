@@ -5,8 +5,8 @@ import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { TOOL_PAGES } from '@/content/toolPages';
 
-// Public page for one tool, shown to logged-out visitors. Copy lives in
-// content/toolPages.ts.
+// Public page for one tool, shown to logged-out visitors only. Signed-in
+// visitors get the real tool at the same path. Copy lives in content/toolPages.ts.
 export default function ToolPage({ slug }: { slug: string }) {
   const navigate = useNavigate();
   const tool = TOOL_PAGES[slug];

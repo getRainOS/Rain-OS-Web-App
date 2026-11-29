@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Menu, X, ArrowRight, PenLine, ShoppingBag, Code2, Sparkles, MapPin } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { getApiKey } from '@/api/client.js';
 
 const SOLUTIONS = [
   {
@@ -90,8 +91,11 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
     else navigate('/login?mode=login');
   };
 
+  const signedIn = !!getApiKey();
+
   const handleGetStarted = () => {
     setMobileOpen(false);
+    if (signedIn) { navigate('/dashboard'); return; }
     if (onGetStartedClick) onGetStartedClick();
     else navigate('/login');
   };
@@ -198,7 +202,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
               onMouseEnter={(e) => { e.currentTarget.style.background = '#d4d4d4'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--cyan)'; }}
             >
-              Get started
+              {signedIn ? 'Dashboard' : 'Get started'}
             </button>
 
             {/* Mobile hamburger */}
