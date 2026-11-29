@@ -49,7 +49,7 @@ const faqGroups = [
       },
       {
         q: 'Can I try rain OS before paying?',
-        a: 'Yes. The free plan includes a generous number of monthly analyses across Content Analyzer, URL Scanner, and Repo Analysis. No credit card required to get started. You can also use the live demo on the homepage (no sign-in required) to see how the scoring works before creating an account.',
+        a: 'Yes. The trial includes 5 analyses in total across Content Optimizer, URL Scanner, and Repo Analysis. No credit card is required to start. You can also use the live demo on the homepage (no sign-in required) to see how the scoring works before creating an account.',
       },
     ],
   },
@@ -87,7 +87,7 @@ const faqGroups = [
       },
       {
         q: 'I was charged but my plan did not update.',
-        a: 'This is rare but can happen if there is a delay between payment and our webhook. Wait a few minutes and refresh the app. If your plan still shows Free after 10 minutes, email support@getrainos.com with your account email and the last 4 digits of the card charged — we will fix it manually.',
+        a: 'This is rare but can happen if there is a delay between payment and our webhook. Wait a few minutes and refresh the app. If your plan still shows Trial after 10 minutes, email support@getrainos.com with your account email and the last 4 digits of the card charged — we will fix it manually.',
       },
       {
         q: 'Do you offer refunds?',
