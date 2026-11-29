@@ -317,7 +317,7 @@ export default function Layout({ children }) {
               <div className={styles.avatar}>{(user?.email?.[0] || '?').toUpperCase()}</div>
               <div className={styles.userInfo}>
                 <span className={styles.userEmail}>{user?.email || 'Account'}</span>
-                <span className={styles.userTier}>{tier === 'Staff' ? 'Staff' : `${tier} plan`}</span>
+                <span className={styles.userTier}>{tier === 'Staff' ? 'Staff' : tier === 'Free' ? 'Trial' : `${tier} plan`}</span>
               </div>
               <ChevronsUpDown className={styles.accountChevron} />
             </button>

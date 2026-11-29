@@ -263,7 +263,7 @@ export default function Settings() {
               <div className={styles.accountRow}>
                 <span className={styles.accountLabel}>Plan</span>
                 <span className={styles.accountValue} style={{ color: isFree ? 'var(--text-muted)' : 'var(--text)' }}>
-                  {plan}
+                  {plan === 'Free' ? 'Trial' : plan}
                 </span>
               </div>
               <div className={styles.accountRow}>
