@@ -39,6 +39,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.tsx'));
 const TrustPage = lazy(() => import('./pages/TrustPage.tsx'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService.tsx'));
 const SupportPage = lazy(() => import('./pages/SupportPage.tsx'));
+const ToolPage = lazy(() => import('./pages/ToolPage.tsx'));
 const BlogIndex = lazy(() => import('./pages/BlogIndex.tsx'));
 const BlogPost = lazy(() => import('./pages/BlogPost.tsx'));
 const AIReadabilityPage = lazy(() => import('./pages/AIReadabilityPage.tsx'));
@@ -274,6 +275,12 @@ function AppRoutes({ apiKey, onAuth }) {
           <Route path="/blog/:slug" element={<LandingWrapper><BlogPost /></LandingWrapper>} />
           <Route path="/ai-readability" element={<LandingWrapper><AIReadabilityPage /></LandingWrapper>} />
           <Route path="/how-we-score" element={<LandingWrapper><HowWeScorePage /></LandingWrapper>} />
+          <Route path="/analyze" element={<LandingWrapper><ToolPage slug="content-optimizer" /></LandingWrapper>} />
+          <Route path="/url-scanner" element={<LandingWrapper><ToolPage slug="url-scanner" /></LandingWrapper>} />
+          <Route path="/repo-analysis" element={<LandingWrapper><ToolPage slug="repo-analysis" /></LandingWrapper>} />
+          <Route path="/citation-monitor" element={<LandingWrapper><ToolPage slug="citation-monitor" /></LandingWrapper>} />
+          <Route path="/share-of-voice" element={<LandingWrapper><ToolPage slug="share-of-voice" /></LandingWrapper>} />
+          <Route path="/brand-visibility" element={<LandingWrapper><ToolPage slug="brand-visibility" /></LandingWrapper>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
