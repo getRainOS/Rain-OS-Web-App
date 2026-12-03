@@ -895,7 +895,7 @@ function DrawnGrid() {
         }}
         initial={{ opacity: 0 }}
         animate={reduce || inView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 18, ease: 'easeOut' }}
+        transition={{ duration: 30, ease: 'easeOut' }}
       />
     </div>
   );
@@ -906,13 +906,6 @@ export default function Home() {
   const engines = useLiveEngines();
   const navigate = useNavigate();
   const start = () => navigate('/login');
-  const [glowOn, setGlowOn] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setGlowOn(true), 1000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <div className="relative min-h-screen bg-black text-white antialiased">
       <RainBackground />
@@ -922,13 +915,7 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-[960px] z-[1]"
-            style={{ background: 'radial-gradient(75% 60% at 50% 0%, rgba(255,255,255,0.09), rgba(255,255,255,0.025) 40%, transparent 75%)', maskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)' }}
-          />
-          {/* One shade brighter after a second on the page, then a slow breath. */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 top-0 h-[960px] z-[1] transition-opacity duration-[1500ms] ease-out hero-glow-live ${glowOn ? 'opacity-100' : 'opacity-0'}`}
-            style={{ background: 'radial-gradient(75% 60% at 50% 0%, rgba(255,255,255,0.05), rgba(255,255,255,0.015) 40%, transparent 75%)', maskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)' }}
+            style={{ background: 'radial-gradient(75% 60% at 50% 0%, rgba(255,255,255,0.06), rgba(255,255,255,0.015) 40%, transparent 75%)', maskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, #000 40%, transparent 100%)' }}
           />
           <div className="relative z-10 max-w-[1288px] mx-auto px-6 pt-28 md:pt-24 pb-16 flex flex-col items-center gap-16">
             <motion.div className="text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
