@@ -109,7 +109,7 @@ export default function ProductSellers() {
                   className="text-transparent bg-clip-text"
                   style={{ backgroundImage: 'linear-gradient(135deg, #e5e5e5, #e5e5e5)' }}
                 >
-                  Discovered by AI.
+                  Ready for AI shopping.
                 </span>
               </h1>
 
