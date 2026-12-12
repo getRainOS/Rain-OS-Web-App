@@ -895,7 +895,7 @@ function DrawnGrid() {
         }}
         initial={{ opacity: 0 }}
         animate={reduce || inView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 60, ease: 'easeOut' }}
+        transition={{ duration: 30, ease: 'easeOut' }}
       />
     </div>
   );
