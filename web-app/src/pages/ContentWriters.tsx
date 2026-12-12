@@ -307,7 +307,7 @@ export default function ContentWriters() {
               <h2 className="text-3xl md:text-5xl font-semibold text-white">From draft to cited or mentioned in three steps</h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
               {steps.map((s, i) => (
                 <motion.div
                   key={s.num}
@@ -317,9 +317,9 @@ export default function ContentWriters() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="text-center"
                 >
-                  <span className="text-5xl font-bold text-white/[0.06] block mb-4">{s.num}</span>
-                  <h3 className="text-base font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">{s.desc}</p>
+                  <span className="text-7xl md:text-8xl font-bold text-white/[0.08] block mb-6">{s.num}</span>
+                  <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">{s.title}</h3>
+                  <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
