@@ -26,6 +26,55 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'google-ai-click-data',
+    audience: 'everyone',
+    title: 'Google’s AI click data: who gains and who loses',
+    subtitle: 'Google now shows site owners how often AI summaries send clicks their way. Early reading says the result depends on what your business sells.',
+    date: '2026-12-12',
+    readTime: '5 min read',
+    category: 'Industry',
+    image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&q=80',
+    author: 'rain OS Team',
+    authorRole: 'Product',
+    body: `Google has started showing site owners how often people click through to their pages from AI summaries. Until now it has shared impressions, which show how often a page appears in AI features. The new click data shows what happens after that.
+
+**What Google says**
+
+Google reports that about half of the websites appearing in AI features get a higher click-through rate than they do in search overall.
+
+**What independent researchers found**
+
+Kevin Indig, a search researcher, found a similar figure of 48% in his own analysis. He argues that this number misses the point, because total traffic for many sites is still falling. In a study of nine websites over six months, clicks from AI features grew 6.8%, while regular search clicks fell 16.7%. Total clicks fell 14.6%. Google told Business Insider that the study used a flawed method.
+
+**Why the numbers differ**
+
+- AI summaries sit at the top of the page, so comparing them with all of search is not like for like.
+- One AI summary can cite several sources, so a page can gain impressions without gaining clicks.
+- Click-through rates vary widely by site and by query.
+
+**Which businesses see the clicks**
+
+The clearest pattern is intent. Queries that lead to a purchase, a discount or a booking get more clicks from AI summaries than queries that only look for information. Experts say the same holds when accuracy matters most, such as medical or financial questions.
+
+**What it means for informational sites**
+
+Google's search chief, Liz Reid, has said that some information is becoming a commodity in AI search. Her example was "the millionth page on how to tie a tie." Blogs and reference sites that depend on advertising face the biggest risk. A food blogger told Business Insider she opted out of AI features after her traffic fell about 30% over several months, and she said the clicks she had from them were small.
+
+**What rain OS can and cannot tell you**
+
+rain OS tracks whether AI names your business or links to your pages, and how it describes you. We do not yet track clicks from Google's AI features. We also cannot promise that improving your pages will bring clicks back. Each AI tool decides what to show, so we show you what it actually said, check by check.
+
+**What to do with this**
+
+- Check whether your pages answer the questions a customer asks before they buy, book or visit. Those are the questions most likely to keep a click.
+- Make sure the key details are clear on the page: products, prices, hours and how to book.
+- Check the same questions over time. One result is a snapshot, not a trend.
+
+Start with a check of your own pages. The How we score page explains how each item is measured, and the post on readability, mentions and citations explains the difference between the three.
+
+Based on reporting by Business Insider (Hugh Langley) and Google's published blog post, December 2026.`,
+  },
+  {
     slug: 'readability-mentions-citations',
     audience: 'everyone',
     title: 'Readability, Mentions and Citations: What Each One Means',
