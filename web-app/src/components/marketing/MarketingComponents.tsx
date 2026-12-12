@@ -1,6 +1,6 @@
 import { useLiveEngines, joinNames } from '@/lib/liveEngines';
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { 
   BrainCircuit, ShieldCheck, MousePointerClick, SearchCheck, Network, Target, 
   Sparkles, FileJson, Layers, Cpu, Users, Globe2, AlertTriangle, Shield,
@@ -10,6 +10,7 @@ import {
 import { Button } from '@/components/ui/button';
 
 export const HybridFuture = () => {
+  const reduce = useReducedMotion();
   return (
     <section id="hybrid-future" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-6">
@@ -17,28 +18,69 @@ export const HybridFuture = () => {
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
           className="flex flex-col items-center mb-24 relative"
         >
-          <div className="relative flex items-center justify-center w-full max-w-2xl mx-auto">
-            <div className="w-48 h-48 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center absolute -translate-x-16 z-10">
-              <Users className="w-8 h-8 text-white" />
-            </div>
-            <div className="absolute -translate-x-16 -translate-y-28 z-20 flex flex-col items-center">
-              <span className="text-white font-bold tracking-wider text-sm uppercase" style={{ textShadow: '0 0 10px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.7)' }}>Humans</span>
-            </div>
+          <div className="relative flex h-[300px] w-full max-w-2xl items-center justify-center mx-auto">
+            {/* Slow orbit behind everything; still for reduced-motion visitors. */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute h-[300px] w-[300px] rounded-full border border-dashed border-white/10"
+              animate={reduce ? undefined : { rotate: 360 }}
+              transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+            />
 
-            <div className="w-48 h-48 rounded-full border border-white/10 bg-white/[0.03] flex items-center justify-center absolute translate-x-16 z-10">
-              <Cpu className="w-8 h-8 text-white" />
-            </div>
-            <div className="absolute translate-x-16 -translate-y-28 z-20 flex flex-col items-center">
-              <span className="text-white font-bold tracking-wider text-sm uppercase" style={{ textShadow: '0 0 10px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.7)' }}>Machines</span>
-            </div>
-            
-            <div className="z-20 flex flex-col items-center justify-center w-24 h-24 rounded-full bg-gradient-to-b from-[#262626] to-[#0a0a0a] border border-white/10 backdrop-blur-sm">
-              <span className="text-sm font-bold leading-none">
-                <span className="text-white">rain</span>
-                <span className="text-white"> OS</span>
-              </span>
-              <div className="w-10 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent my-1.5" />
-              <Sparkles className="w-3.5 h-3.5 text-white" />
+            {/* Soft glow where the two circles overlap. */}
+            <div
+              aria-hidden="true"
+              className="absolute h-44 w-44 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.14), rgba(255,255,255,0) 70%)', filter: 'blur(6px)' }}
+            />
+
+            <motion.div
+              initial={reduce ? false : { x: -90, opacity: 0 }}
+              whileInView={{ x: -64, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute z-10 flex h-48 w-48 items-center justify-center rounded-full border border-white/15"
+              style={{ background: 'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 70%)', boxShadow: '0 0 60px rgba(255,255,255,0.05)' }}
+            >
+              <Users className="h-8 w-8 text-neutral-200" strokeWidth={1.5} />
+            </motion.div>
+            <motion.div
+              initial={reduce ? false : { x: -90, opacity: 0 }}
+              whileInView={{ x: -64, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.2, delay: 0.9 }}
+              className="pointer-events-none absolute -translate-y-32 z-20 flex flex-col items-center"
+            >
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-400" style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>Humans</span>
+            </motion.div>
+
+            <motion.div
+              initial={reduce ? false : { x: 90, opacity: 0 }}
+              whileInView={{ x: 64, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute z-10 flex h-48 w-48 items-center justify-center rounded-full border border-white/15"
+              style={{ background: 'radial-gradient(circle at 70% 25%, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 70%)', boxShadow: '0 0 60px rgba(255,255,255,0.05)' }}
+            >
+              <Cpu className="h-8 w-8 text-neutral-200" strokeWidth={1.5} />
+            </motion.div>
+            <motion.div
+              initial={reduce ? false : { x: 90, opacity: 0 }}
+              whileInView={{ x: 64, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.2, delay: 0.9 }}
+              className="pointer-events-none absolute -translate-y-32 z-20 flex flex-col items-center"
+            >
+              <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-400" style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>Machines</span>
+            </motion.div>
+
+            <div
+              className="relative z-30 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-white/25"
+              style={{ background: 'radial-gradient(circle at 50% 30%, #3a3a3a, #0a0a0a 75%)', boxShadow: '0 0 40px rgba(255,255,255,0.18), inset 0 1px 0 rgba(255,255,255,0.12)' }}
+            >
+              <span className="text-sm font-bold leading-none text-white">rain OS</span>
+              <div className="my-1.5 h-px w-10 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+              <Sparkles className="h-3.5 w-3.5 text-white" />
             </div>
           </div>
         </motion.div>
