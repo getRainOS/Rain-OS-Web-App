@@ -114,7 +114,7 @@ export default function ProductSellers() {
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Shopping bots can't recommend what they can't parse. If your pricing, variants, and availability aren't in structured data, AI shopping assistants skip you for a competitor who is. rain OS scores your product pages against exactly what agentic commerce needs — then shows you what to fix.
+                AI shopping assistants can only recommend products they can read. rain OS checks your pricing, variants and availability, and shows what to fix.
               </p>
             </motion.div>
 
