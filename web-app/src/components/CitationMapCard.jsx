@@ -1,11 +1,12 @@
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
+import { Suspense, useEffect, useMemo, useState } from 'react';
+import { lazyWithRetry } from '../lib/lazyWithRetry.js';
 import { Link } from 'react-router-dom';
 import { api } from '../api/client.js';
 import { buildCompetitorMap } from '../lib/citationHistory.js';
 import { enginesOf } from '../lib/engines.js';
 import styles from './CitationMapCard.module.css';
 
-const CitationWorldMap = lazy(() => import('./CitationWorldMap.jsx'));
+const CitationWorldMap = lazyWithRetry(() => import('./CitationWorldMap.jsx'));
 
 // Dashboard map of where the cited websites are based, for whichever KPI card
 // is selected above it (Cited by AI, Mentioned by AI or Share of Voice), using that card's

@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, lazy, Suspense } from 'react';
+import { useState, useEffect, useRef, Suspense } from 'react';
+import { lazyWithRetry } from './lib/lazyWithRetry.js';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { getApiKey, setApiKey, clearApiKey, api } from './api/client.js';
 import { supabase } from './lib/supabase.js';
@@ -27,23 +28,23 @@ import Settings from './pages/Settings.jsx';
 import ConfirmEmail from './pages/ConfirmEmail.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 
-const Home = lazy(() => import('./pages/Home.tsx'));
-const LocalBusinessPage = lazy(() => import('./pages/LocalBusinessPage.tsx'));
-const ContentWriters = lazy(() => import('./pages/ContentWriters.tsx'));
-const VibeCoders = lazy(() => import('./pages/VibeCoders.tsx'));
-const PricingPage = lazy(() => import('./pages/PricingPage.tsx'));
-const ProductSellers = lazy(() => import('./pages/ProductSellers.tsx'));
-const Developers = lazy(() => import('./pages/Developers.tsx'));
-const DocsPage = lazy(() => import('./pages/DocsPage.tsx'));
-const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy.tsx'));
-const TrustPage = lazy(() => import('./pages/TrustPage.tsx'));
-const TermsOfService = lazy(() => import('./pages/TermsOfService.tsx'));
-const SupportPage = lazy(() => import('./pages/SupportPage.tsx'));
-const ToolPage = lazy(() => import('./pages/ToolPage.tsx'));
-const BlogIndex = lazy(() => import('./pages/BlogIndex.tsx'));
-const BlogPost = lazy(() => import('./pages/BlogPost.tsx'));
-const AIReadabilityPage = lazy(() => import('./pages/AIReadabilityPage.tsx'));
-const HowWeScorePage = lazy(() => import('./pages/HowWeScorePage.tsx'));
+const Home = lazyWithRetry(() => import('./pages/Home.tsx'));
+const LocalBusinessPage = lazyWithRetry(() => import('./pages/LocalBusinessPage.tsx'));
+const ContentWriters = lazyWithRetry(() => import('./pages/ContentWriters.tsx'));
+const VibeCoders = lazyWithRetry(() => import('./pages/VibeCoders.tsx'));
+const PricingPage = lazyWithRetry(() => import('./pages/PricingPage.tsx'));
+const ProductSellers = lazyWithRetry(() => import('./pages/ProductSellers.tsx'));
+const Developers = lazyWithRetry(() => import('./pages/Developers.tsx'));
+const DocsPage = lazyWithRetry(() => import('./pages/DocsPage.tsx'));
+const PrivacyPolicy = lazyWithRetry(() => import('./pages/PrivacyPolicy.tsx'));
+const TrustPage = lazyWithRetry(() => import('./pages/TrustPage.tsx'));
+const TermsOfService = lazyWithRetry(() => import('./pages/TermsOfService.tsx'));
+const SupportPage = lazyWithRetry(() => import('./pages/SupportPage.tsx'));
+const ToolPage = lazyWithRetry(() => import('./pages/ToolPage.tsx'));
+const BlogIndex = lazyWithRetry(() => import('./pages/BlogIndex.tsx'));
+const BlogPost = lazyWithRetry(() => import('./pages/BlogPost.tsx'));
+const AIReadabilityPage = lazyWithRetry(() => import('./pages/AIReadabilityPage.tsx'));
+const HowWeScorePage = lazyWithRetry(() => import('./pages/HowWeScorePage.tsx'));
 
 const BASE_API = 'https://api.getrainos.com';
 
