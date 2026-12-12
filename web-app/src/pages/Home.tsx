@@ -590,7 +590,7 @@ function EngineBox() {
       step += 1;
       setIdx(step % ENGINE_OPTIONS.length);
       if (step >= ENGINE_OPTIONS.length) { window.clearInterval(t); setOpen(false); setDone(true); }
-    }, 350);
+    }, 600);
     return () => window.clearInterval(t);
   }, [inView, reduce]);
   return (
