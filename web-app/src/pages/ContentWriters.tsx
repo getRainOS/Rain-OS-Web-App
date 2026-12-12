@@ -317,7 +317,7 @@ export default function ContentWriters() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="text-center"
                 >
-                  <span className="text-7xl md:text-8xl font-bold text-white/[0.08] block mb-6">{s.num}</span>
+                  <span className="text-5xl md:text-6xl font-bold text-white/[0.08] block mb-6">{s.num}</span>
                   <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">{s.title}</h3>
                   <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
