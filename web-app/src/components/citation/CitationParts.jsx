@@ -1,4 +1,5 @@
-import { lazy, Suspense } from 'react';
+import { Suspense } from 'react';
+import { lazyWithRetry } from '../../lib/lazyWithRetry.js';
 import { Link } from 'react-router-dom';
 import { ExternalLink, CheckCircle2, AlertCircle, Map as MapIcon, Trophy, Trash2, Globe, Layers, History as HistoryIcon, Search } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
@@ -7,7 +8,7 @@ import { isSharedPlatform } from '../../lib/sharedPlatforms.js';
 import { TrackWeeklyButton } from '../TrackedQueries.jsx';
 import styles from '../../pages/CitationMonitor.module.css';
 
-export const CitationWorldMap = lazy(() => import('../CitationWorldMap.jsx'));
+export const CitationWorldMap = lazyWithRetry(() => import('../CitationWorldMap.jsx'));
 
 export const EXAMPLE_TOPICS = [
   'best AI content optimizer for bloggers',
