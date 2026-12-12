@@ -57,7 +57,7 @@ export default function AIReadabilityPage() {
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <span className="mb-4 block text-xs font-bold uppercase tracking-wider text-white">AI readability</span>
-          <h1 className="mb-4 text-3xl font-bold leading-tight text-white md:text-4xl">
+          <h1 className="mb-4 text-4xl font-bold leading-tight text-white md:text-5xl">
             Make your business easy for AI to find and use
           </h1>
           <p className="mb-6 text-lg leading-relaxed text-neutral-400">

@@ -41,7 +41,7 @@ export default function BlogIndex() {
           <span className="text-white font-bold tracking-wider text-xs uppercase mb-4 block">
             Founders Mode
           </span>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
             Notes on AI search, building in public, and why technology should serve everyone.
           </h1>
         </motion.div>

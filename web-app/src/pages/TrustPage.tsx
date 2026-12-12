@@ -57,7 +57,7 @@ export default function TrustPage() {
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-36 pb-24">
         <div className="mb-12">
           <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Trust</span>
-          <h1 className="text-4xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Security and data handling</h1>
+          <h1 className="text-4xl md:text-5xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Security and data handling</h1>
           <p className="text-neutral-500 text-sm">Last updated: {LAST_UPDATED}</p>
           <p className="text-neutral-400 mt-4 leading-relaxed max-w-2xl">
             What we store, where it lives, who processes it, and what you control. If something here is unclear,
@@ -69,7 +69,7 @@ export default function TrustPage() {
           {GLANCE.map(g => (
             <div key={g.title} className="bg-black p-6">
               <h2 className="text-sm font-semibold text-white mb-2">{g.title}</h2>
-              <p className="text-sm text-neutral-400 leading-relaxed">{g.body}</p>
+              <p className="text-base text-neutral-400 leading-relaxed">{g.body}</p>
             </div>
           ))}
         </div>
@@ -109,7 +109,7 @@ export default function TrustPage() {
         </Section>
         <Section title="What we don’t have yet"><List items={NOT_YET} /></Section>
         <Section title="Report a vulnerability">
-          <p className="text-sm text-neutral-400 leading-relaxed">
+          <p className="text-base text-neutral-400 leading-relaxed">
             Email support@getrainos.com with the details. Please give us a reasonable chance to fix it before sharing it publicly.
           </p>
         </Section>
@@ -133,7 +133,7 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map(t => (
-        <li key={t} className="text-neutral-400 leading-relaxed text-sm pl-4 border-l border-white/10">{t}</li>
+        <li key={t} className="text-neutral-400 leading-relaxed text-base pl-4 border-l border-white/10">{t}</li>
       ))}
     </ul>
   );
