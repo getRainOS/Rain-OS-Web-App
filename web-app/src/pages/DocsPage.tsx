@@ -86,7 +86,7 @@ export default function DocsPage() {
             <main className="flex-grow min-w-0 space-y-16">
               <div className="mb-12">
                 <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Documentation</span>
-                <h1 className="text-4xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
+                <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
                   rain OS Documentation
                 </h1>
                 <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl">

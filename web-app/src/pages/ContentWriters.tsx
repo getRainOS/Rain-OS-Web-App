@@ -141,7 +141,7 @@ export default function ContentWriters() {
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="text-center">
               {/* The column is as wide as the one-line headline; the paragraph takes that width. */}
               <div className="mx-auto w-fit max-w-full space-y-6">
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-semibold leading-[1.05] text-white"
+              <h1 className="text-4xl md:text-5xl font-semibold leading-[1.05] text-white"
                 style={{ letterSpacing: '-0.04em', fontFeatureSettings: '"cv11" on, "ss01" on, "calt" on' }}>
                 Write content that{' '}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-white/40 to-white/20">
@@ -213,7 +213,7 @@ export default function ContentWriters() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 SEO alone won't get you cited or mentioned
               </h2>
               <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
@@ -263,7 +263,7 @@ export default function ContentWriters() {
               className="mb-12"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">How we score</span>
-              <h2 className="text-3xl md:text-5xl font-semibold text-white mb-3">Four core pillars. One Rain Score.</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Four core pillars. One Rain Score.</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
                 Every analysis returns a weighted score across the dimensions that determine whether AI tools cite or mention your content.
               </p>
@@ -304,7 +304,7 @@ export default function ContentWriters() {
               className="text-center mb-14"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
-              <h2 className="text-3xl md:text-5xl font-semibold text-white">From draft to cited or mentioned in three steps</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">From draft to cited or mentioned in three steps</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
@@ -337,7 +337,7 @@ export default function ContentWriters() {
               className="mb-12"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Everything included</span>
-              <h2 className="text-3xl md:text-5xl font-semibold text-white">Built for content writers</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">Built for content writers</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -377,7 +377,7 @@ export default function ContentWriters() {
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
             >
-              <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 See how AI reads your writing
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">

@@ -436,7 +436,7 @@ function PillarBand() {
     <section className="relative z-10 py-28 border-t border-white/[0.06]">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Eyebrow>The pillars</Eyebrow>
-        <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance">What we measure: four core pillars, plus two</h2>
+        <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">What we measure: four core pillars, plus two</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-400">Four core scores, built on a detailed scoring model that reads your pages the way AI does, plus two extra scores for specific kinds of business.</p>
         <div className="mt-14 grid grid-cols-1 md:grid-cols-4 border-t border-b border-white/10">
           {CORE_PILLARS.map((c, i) => (
@@ -632,7 +632,7 @@ function ToolsSection({ lane }: { lane: number }) {
             <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-black">Analysis tools</span>
             <span className="text-[14px] text-neutral-400">Scores your content before AI reads it.</span>
           </div>
-          <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">
+          <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">
             See what AI can read. Fix what it can’t.
           </h2></div>
         </Reveal>
@@ -681,7 +681,7 @@ function ToolsSection({ lane }: { lane: number }) {
             <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-[12px] font-semibold text-white">Monitoring tools</span>
             <span className="text-[14px] text-neutral-400">Follows what AI says about you, over weeks.</span>
           </div>
-          <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">Watch how AI answers change over time</h2></div>
+          <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">Watch how AI answers change over time</h2></div>
           <p className="mt-6 text-neutral-400 text-lg leading-relaxed max-w-2xl">Keep checking what AI says and where it links, over time, so you can see how things change.</p>
           <p className="mt-4 text-[15px] leading-relaxed text-neutral-500 max-w-2xl">Monitoring is most useful over time. New content often shows &ldquo;not cited&rdquo; at first, and changes take weeks to show.</p>
         </Reveal>
@@ -741,7 +741,7 @@ function WhoSection({ onStart }: { onStart: () => void }) {
     <section id="who" className="relative z-10 py-28 border-t border-white/[0.06] scroll-mt-16">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal className="text-center">
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance">
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">
             What are you working on?
           </h2>
           <p className="mt-4 text-neutral-400 text-lg max-w-xl mx-auto leading-relaxed">
@@ -797,7 +797,7 @@ function HowItWorks() {
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
           <Eyebrow>How it works</Eyebrow>
-          <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance">Three steps. No setup.</h2>
+          <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">Three steps. No setup.</h2>
         </Reveal>
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-3">
           {steps.map((st, k) => (
@@ -921,7 +921,7 @@ export default function Home() {
             <motion.div className="text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               {/* The subtitle takes the headline's width: w-0 + min-w-full stops it widening the block. */}
               <div className="mx-auto flex w-fit max-w-full flex-col items-center px-2 text-center">
-              <h1 className="mt-7 max-w-full text-[clamp(26px,3.5vw,48px)] leading-[1.02] font-semibold tracking-[-0.045em] md:whitespace-nowrap">
+              <h1 className="mt-7 max-w-full text-[clamp(26px,3.5vw,42px)] leading-[1.02] font-semibold tracking-[-0.045em] md:whitespace-nowrap">
                 Are You Invisible to AI? Be readable by
               </h1>
               <EngineCycle names={engines} />
@@ -952,7 +952,7 @@ export default function Home() {
           <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
             <Reveal>
               <Eyebrow>The shift</Eyebrow>
-              <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance">
+              <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">
                 <span style={{ color: '#A8203E' }}>Search is becoming an answer.</span> And being readable to artificial intelligence is now the new standard for your online presence.
               </h2>
               <p className="mt-5 text-lg md:text-xl font-medium text-white leading-relaxed max-w-xl">
@@ -987,7 +987,7 @@ export default function Home() {
               <Eyebrow>Where AI gets its answers</Eyebrow>
               <ScrollWords
                 text="Each answer comes from websites and content AI can actually read."
-                className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance"
+                className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance"
               />
             </Reveal>
             <div className="relative mt-24 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
