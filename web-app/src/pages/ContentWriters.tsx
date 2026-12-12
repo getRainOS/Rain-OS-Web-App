@@ -6,6 +6,7 @@ import {
   ShieldCheck, MousePointerClick, SearchCheck, Layers, Radar
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { getApiKey } from '@/api/client.js';
 import { HybridFuture, FeatureGrid, ReadabilityIntelligence, ComparisonTable, FAQ } from '@/components/marketing/MarketingComponents';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
@@ -106,6 +107,11 @@ export default function ContentWriters() {
   // Sign-in keeps the text and hands it to the analyzer once the account is ready.
   const startAnalysis = () => {
     if (!content.trim()) return;
+    // Signed-in visitors go straight to the analysis; everyone else signs in first.
+    if (getApiKey()) {
+      navigate('/analyze', { state: { pendingContent: content.trim() } });
+      return;
+    }
     navigate('/login', { state: { pendingContent: content.trim() } });
   };
 
@@ -209,7 +215,7 @@ export default function ContentWriters() {
                 SEO alone won't get you cited or mentioned
               </h2>
               <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                When someone asks ChatGPT or Perplexity a question, AI tools select sources based on structure, authority, and clarity — not keyword density. Most content fails these checks invisibly, even content that ranks well on Google.
+                AI tools choose sources by structure, authority and clarity, not keyword density. Content that ranks well on Google can still fail these checks.
               </p>
             </motion.div>
 
