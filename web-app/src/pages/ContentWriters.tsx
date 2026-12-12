@@ -269,7 +269,7 @@ export default function ContentWriters() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {pillars.map((p, i) => (
                 <motion.div
                   key={p.name}
@@ -277,15 +277,15 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 transition-colors"
+                  className="flex items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10 hover:border-white/20 transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                  <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
                     style={{ background: p.bg, border: `1px solid ${p.border}` }}>
-                    <p.Icon className="w-5 h-5" style={{ color: p.color }} />
+                    <p.Icon className="w-6 h-6" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-xl md:text-2xl font-semibold text-white mb-2">{p.name}</h3>
+                    <p className="text-base text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
