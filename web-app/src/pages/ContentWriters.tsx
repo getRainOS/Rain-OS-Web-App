@@ -6,6 +6,7 @@ import {
   ShieldCheck, MousePointerClick, SearchCheck, Layers, Radar
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { getApiKey } from '@/api/client.js';
 import { HybridFuture, FeatureGrid, ReadabilityIntelligence, ComparisonTable, FAQ } from '@/components/marketing/MarketingComponents';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
@@ -106,6 +107,11 @@ export default function ContentWriters() {
   // Sign-in keeps the text and hands it to the analyzer once the account is ready.
   const startAnalysis = () => {
     if (!content.trim()) return;
+    // Signed-in visitors go straight to the analysis; everyone else signs in first.
+    if (getApiKey()) {
+      navigate('/analyze', { state: { pendingContent: content.trim() } });
+      return;
+    }
     navigate('/login', { state: { pendingContent: content.trim() } });
   };
 
