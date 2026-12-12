@@ -590,7 +590,7 @@ function EngineBox() {
       step += 1;
       setIdx(step % ENGINE_OPTIONS.length);
       if (step >= ENGINE_OPTIONS.length) { window.clearInterval(t); setOpen(false); setDone(true); }
-    }, 350);
+    }, 600);
     return () => window.clearInterval(t);
   }, [inView, reduce]);
   return (
@@ -895,7 +895,7 @@ function DrawnGrid() {
         }}
         initial={{ opacity: 0 }}
         animate={reduce || inView ? { opacity: 1 } : { opacity: 0 }}
-        transition={{ duration: 7, ease: 'easeOut' }}
+        transition={{ duration: 60, ease: 'easeOut' }}
       />
     </div>
   );
@@ -906,13 +906,6 @@ export default function Home() {
   const engines = useLiveEngines();
   const navigate = useNavigate();
   const start = () => navigate('/login');
-  const [glowOn, setGlowOn] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setGlowOn(true), 1000);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
     <div className="relative min-h-screen bg-black text-white antialiased">
       <RainBackground />
@@ -922,20 +915,14 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div
             className="pointer-events-none absolute inset-x-0 top-0 h-[960px] z-[1]"
-            style={{ background: 'radial-gradient(75% 60% at 50% 0%, rgba(255,255,255,0.16), rgba(255,255,255,0.05) 45%, transparent 75%)', maskImage: 'linear-gradient(to bottom, #000 20%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 20%, transparent 100%)' }}
-          />
-          {/* One shade brighter after a second on the page, then a slow breath. */}
-          <div
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-x-0 top-0 h-[960px] z-[1] transition-opacity duration-[1500ms] ease-out hero-glow-live ${glowOn ? 'opacity-100' : 'opacity-0'}`}
-            style={{ background: 'radial-gradient(75% 60% at 50% 0%, rgba(255,255,255,0.1), rgba(255,255,255,0.03) 45%, transparent 75%)', maskImage: 'linear-gradient(to bottom, #000 20%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 20%, transparent 100%)' }}
+            style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.012) 35%, transparent 65%)' }}
           />
           <div className="relative z-10 max-w-[1288px] mx-auto px-6 pt-28 md:pt-24 pb-16 flex flex-col items-center gap-16">
             <motion.div className="text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               {/* The subtitle takes the headline's width: w-0 + min-w-full stops it widening the block. */}
               <div className="mx-auto flex w-fit max-w-full flex-col items-center px-2 text-center">
               <h1 className="mt-7 max-w-full text-[clamp(26px,3.5vw,48px)] leading-[1.02] font-semibold tracking-[-0.045em] md:whitespace-nowrap">
-                Are You Invisible to AI? <span className="text-neutral-500">Be readable by</span>
+                Are You Invisible to AI? Be readable by
               </h1>
               <EngineCycle names={engines} />
               <div className="mt-7 w-0 min-w-full space-y-4 text-lg md:text-xl text-neutral-400 leading-relaxed text-center">

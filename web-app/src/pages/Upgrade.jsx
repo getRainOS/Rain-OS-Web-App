@@ -9,7 +9,7 @@ import styles from './Upgrade.module.css';
 
 const PLANS = [
   {
-    name: 'Free',
+    name: 'Trial',
     price: '$0',
     period: '',
     priceId: PRICE_IDS.FREE,
@@ -34,13 +34,13 @@ const PLANS = [
     price: '$29',
     period: '/ month',
     priceId: PRICE_IDS.PRO,
-    description: 'Everything in Free, plus the full set of checks for writers, sellers and small businesses.',
+    description: 'Everything in Trial, plus the full set of checks for writers, sellers and small businesses.',
     color: 'var(--text)',
     featured: true,
     limit: '200 analyses / month',
     features: [
       { label: '200 analyses / month', included: true },
-      { label: 'Everything in Free', included: true },
+      { label: 'Everything in Trial', included: true },
       { label: 'Check My Writing', included: true },
       { label: 'Check a Web Page', included: true },
       { label: 'GitHub Code Check', included: true },
@@ -82,8 +82,8 @@ export default function Upgrade() {
   const currentPriceId = user?.stripePriceId ?? null;
 
   function getCurrentPlanName() {
-    if (!currentPriceId) return 'Free';
-    return PRICE_TO_PLAN[currentPriceId] ?? 'Free';
+    const name = PRICE_TO_PLAN[currentPriceId];
+    return !currentPriceId || !name || name === 'Free' ? 'Trial' : name;
   }
 
   const currentPlan = getCurrentPlanName();
@@ -192,7 +192,7 @@ export default function Upgrade() {
                 {isCurrent ? (
                   <span className={styles.currentBadge}>Current Plan</span>
                 ) : plan.priceId === 'price_1SeCHg3NMjs4uYdguOgkr3SQ' ? (
-                  <span className={styles.currentBadge} style={{ opacity: 0.5 }}>Free Tier</span>
+                  <span className={styles.currentBadge} style={{ opacity: 0.5 }}>Trial</span>
                 ) : (
                   <button
                     className={isLower ? `btn btn-ghost ${styles.ctaBtn}` : styles.ctaBtn}

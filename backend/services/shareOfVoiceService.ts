@@ -1,5 +1,5 @@
 import { askEngine } from './engines/run';
-import { engineLabel } from './engines';
+import { engineLabel, availableEngines } from './engines';
 import { EngineError } from './engines/engineError';
 import { generateContentWithRetry } from './geminiRetry';
 // services/shareOfVoiceService.ts — rain OS AI Share of Voice
@@ -446,4 +446,31 @@ export async function runShareOfVoice(
     summary: buildSummary(b, t, mentionedCount, domainSharePercent, domainCitedCount, domainSourceCount, engineName, modelResults.length),
     engine,
   };
+}
+
+// Runs Share of Voice on every AI engine that is switched on. Engines that fail
+// are left out, and the check only fails when none of them answers. `primary` is
+// the Gemini answer when there is one, otherwise the first engine that answered.
+export async function runShareOfVoiceAcrossEngines(
+  brand: string,
+  topic: string,
+  url: string | null,
+  rivals: string[],
+  location: { country?: string; state?: string | null } = {}
+): Promise<{ primary: { engine: string; result: SovResult }; perEngine: { engine: string; result: SovResult }[] }> {
+  const engines = availableEngines().map(e => e.id);
+  // One engine at a time: running them together overloads the engines' concurrency limits.
+  const perEngine: { engine: string; result: SovResult }[] = [];
+  const failures: unknown[] = [];
+  for (const engine of engines) {
+    try {
+      const result = await runShareOfVoice(brand, topic, url, rivals, engine, location);
+      perEngine.push({ engine, result });
+    } catch (err) {
+      failures.push(err);
+    }
+  }
+  if (!perEngine.length) throw failures[0] ?? new Error('No AI engine is available for this check.');
+  const primary = perEngine.find(p => p.engine === 'gemini') ?? perEngine[0];
+  return { primary, perEngine };
 }
