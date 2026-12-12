@@ -341,7 +341,7 @@ export default function ContentWriters() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white">Built for content writers</h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {features.map((f, i) => (
                 <motion.div
                   key={f.title}
@@ -349,13 +349,17 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.07 }}
-                  className="rounded-2xl border border-white/8 bg-white/[0.02] p-6 hover:border-white/10 hover:bg-white/[0.04] transition-all"
+                  whileHover={{ y: -4 }}
+                  className="group relative flex min-h-[260px] flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-white/25 hover:bg-white/[0.04] md:p-10"
                 >
-                  <div className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-white mb-4">
-                    <f.Icon className="w-4.5 h-4.5" />
+                  <div className="relative flex items-center justify-between">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.10] to-white/[0.02] text-white transition-transform duration-300 group-hover:scale-105">
+                      <f.Icon className="h-6 w-6" strokeWidth={1.5} />
+                    </div>
+                    <span className="text-[12px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <h3 className="text-sm font-semibold text-white mb-2">{f.title}</h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">{f.desc}</p>
+                  <h3 className="mt-8 text-xl font-semibold text-white md:text-2xl">{f.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-neutral-400">{f.desc}</p>
                 </motion.div>
               ))}
             </div>
