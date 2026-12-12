@@ -21,10 +21,10 @@ export const HybridFuture = () => {
           <div className="mb-14 max-w-2xl text-center">
             <h2 className="mb-4 text-3xl font-semibold text-white md:text-5xl">Write for people and for machines</h2>
             <p className="leading-relaxed text-neutral-400">
-              Content writers have always written for people. AI tools read your page too: they pull out facts, names and the reasoning behind a claim before they decide what to cite. rain OS shows how machines read your content, and what to change so it still reads well to people.
+              AI tools read your page for facts, names and reasoning before they cite it. rain OS shows what to change so it reads well to machines and people.
             </p>
             <p className="mt-4 leading-relaxed text-neutral-400">
-              Good AI-readable content is good SEO. Clear structure, direct answers and named facts help search engines and AI tools alike. rain OS does not replace SEO. It covers the part that keyword tools do not measure.
+              Good AI-readable content is good SEO. rain OS covers what keyword tools miss.
             </p>
           </div>
 
