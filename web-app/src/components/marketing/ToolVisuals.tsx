@@ -472,10 +472,10 @@ export function DescribeCard({ data }: { data: DescribeData }) {
 
       <div className="mt-6 flex items-center gap-3">
         <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${data.mentioned ? 'border-white/60 text-white' : 'border-white/15 text-neutral-500'}`}>
-          {data.mentioned ? 'Named by AI' : 'Not named'}
+          {data.mentioned ? 'Mentioned by AI' : 'Not mentioned'}
         </span>
         {data.tone && (
-          <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${TONE_CLASS[data.tone]}`}>{data.tone} tone</span>
+          <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${TONE_CLASS[data.tone]}`}>{data.tone}</span>
         )}
       </div>
 
@@ -485,7 +485,7 @@ export function DescribeCard({ data }: { data: DescribeData }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
       >
-        <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>WHAT {data.engine.toUpperCase()} SAID</div>
+        <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>WHAT AI SAID</div>
         <p className="mt-2 text-[16px] leading-relaxed text-neutral-100">&ldquo;{data.wording}&rdquo;</p>
       </motion.div>
     </div>
