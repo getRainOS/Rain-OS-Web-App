@@ -12,6 +12,8 @@ import MarketingNav from '@/components/marketing/MarketingNav';
 import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
 
 import SiteFooter from '@/components/marketing/SiteFooter';
+
+const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 const pillars = [
   {
     color: '#e5e5e5',
@@ -219,11 +221,11 @@ export default function ContentWriters() {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { label: 'The old approach', body: 'Optimize for keyword rankings. Wait for traffic. Hope it converts.', dim: true },
-                { label: 'What\'s changed', body: 'AI answers questions directly. The sources it cites get the traffic — everything else is invisible.', highlight: true },
-                { label: 'The rain OS approach', body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', dim: false },
+                { n: '01', label: 'The old approach', body: 'Optimize for keyword rankings. Wait for traffic. Hope it converts.', dim: true },
+                { n: '02', label: 'What\'s changed', body: 'AI answers questions directly. The sources it cites get the traffic — everything else is invisible.' },
+                { n: '03', label: 'The rain OS approach', body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
               ].map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -231,18 +233,19 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`rounded-2xl border p-6 ${
-                    c.highlight
-                      ? 'border-white/10 bg-white/[0.03]'
+                  className={`relative flex min-h-[260px] flex-col rounded-2xl border p-8 md:p-10 ${
+                    c.featured
+                      ? 'border-white/30 bg-gradient-to-b from-white/[0.09] to-white/[0.02] shadow-[0_30px_80px_-30px_rgba(255,255,255,0.25)]'
                       : c.dim
-                      ? 'border-white/5 bg-white/[0.02]'
-                      : 'border-white/10 bg-white/[0.03]'
+                      ? 'border-white/[0.06] bg-white/[0.015]'
+                      : 'border-white/15 bg-white/[0.04]'
                   }`}
                 >
-                  <p className={`text-sm font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <span className="text-[12px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{c.n}</span>
+                  <p className={`mt-6 text-xl md:text-2xl font-semibold leading-snug ${c.dim ? 'text-neutral-500' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-sm leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`mt-4 text-base leading-relaxed ${c.dim ? 'text-neutral-600' : c.featured ? 'text-neutral-200' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
