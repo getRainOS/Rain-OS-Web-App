@@ -18,6 +18,16 @@ export const HybridFuture = () => {
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}
           className="flex flex-col items-center mb-24 relative"
         >
+          <div className="mb-14 max-w-2xl text-center">
+            <h2 className="mb-4 text-3xl font-semibold text-white md:text-5xl">Write for people and for machines</h2>
+            <p className="leading-relaxed text-neutral-400">
+              Content writers have always written for people. AI tools read your page too: they pull out facts, names and the reasoning behind a claim before they decide what to cite. rain OS shows how machines read your content, and what to change so it still reads well to people.
+            </p>
+            <p className="mt-4 leading-relaxed text-neutral-400">
+              Good AI-readable content is good SEO. Clear structure, direct answers and named facts help search engines and AI tools alike. rain OS does not replace SEO. It covers the part that keyword tools do not measure.
+            </p>
+          </div>
+
           <div className="relative flex h-[300px] w-full max-w-2xl items-center justify-center mx-auto">
             {/* Slow orbit behind everything; still for reduced-motion visitors. */}
             <motion.div
