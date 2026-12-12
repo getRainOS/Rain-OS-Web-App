@@ -215,7 +215,7 @@ export default function ContentWriters() {
                 SEO alone won't get you cited or mentioned
               </h2>
               <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                When someone asks ChatGPT or Perplexity a question, AI tools select sources based on structure, authority, and clarity — not keyword density. Most content fails these checks invisibly, even content that ranks well on Google.
+                AI tools choose sources by structure, authority and clarity, not keyword density. Content that ranks well on Google can still fail these checks.
               </p>
             </motion.div>
 
