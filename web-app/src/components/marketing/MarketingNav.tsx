@@ -111,12 +111,12 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
           <a href="/" className={"font-bold text-2xl tracking-tighter shrink-0 text-white"}>
             <span className="flex flex-col items-start leading-none">
               <Logo size={22} />
-              <span className="mt-1 text-[10px] font-normal tracking-normal text-neutral-500">Optimization Systems</span>
+              <span className="mt-1 text-lg font-normal tracking-normal text-neutral-500">Optimization Systems</span>
             </span>
           </a>
 
           {/* Desktop nav */}
-          <nav className={"hidden md:flex items-center gap-8 text-[14px] text-neutral-300"}>
+          <nav className={"hidden md:flex items-center gap-8 text-lg text-neutral-300"}>
             <div
               className="relative"
               onMouseEnter={() => setSolutionsOpen(true)}
@@ -158,8 +158,8 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                               <Icon className="w-4 h-4" />
                             </span>
                             <span className="flex flex-col">
-                              <span className="text-sm font-medium text-white">{s.label}</span>
-                              <span className="mt-0.5 text-xs leading-relaxed text-neutral-400">{s.plain}</span>
+                              <span className="text-lg font-medium text-white">{s.label}</span>
+                              <span className="mt-0.5 text-lg leading-relaxed text-neutral-400">{s.plain}</span>
                             </span>
                           </a>
                         );
@@ -167,7 +167,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                     </div>
                     <a
                       href="/login"
-                      className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-xs text-neutral-300 hover:text-white"
+                      className="flex items-center justify-between border-t border-white/10 px-5 py-3 text-lg text-neutral-300 hover:text-white"
                     >
                       <span>Not sure which fits? Check your site free.</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -191,13 +191,13 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
           <div className="flex items-center gap-3 md:gap-4">
             <button
               onClick={handleLogin}
-              className={"text-sm font-medium transition-colors hidden sm:block text-neutral-400 hover:text-white"}
+              className={"text-lg font-medium transition-colors hidden sm:block text-neutral-400 hover:text-white"}
             >
               Login
             </button>
             <button
               onClick={handleGetStarted}
-              className="text-black rounded-md px-4 h-9 text-sm font-medium transition-colors"
+              className="text-black rounded-md px-4 h-9 text-lg font-medium transition-colors"
               style={{ background: 'var(--cyan)' }}
               onMouseEnter={(e) => { e.currentTarget.style.background = '#d4d4d4'; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--cyan)'; }}
@@ -258,7 +258,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
               <div className="flex-1 overflow-y-auto py-4">
                 {/* Solutions section */}
                 <div className="px-5 mb-2">
-                  <span className={"text-[10px] font-bold uppercase tracking-widest text-neutral-500"}>
+                  <span className={"text-lg font-bold uppercase tracking-widest text-neutral-500"}>
                     Solutions
                   </span>
                 </div>
@@ -274,8 +274,8 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                       style={{ background: s.color }}
                     />
                     <div>
-                      <div className={"text-sm font-medium text-white"}>{s.label}</div>
-                      <div className={"text-xs text-neutral-500"}>{s.plain}</div>
+                      <div className={"text-lg font-medium text-white"}>{s.label}</div>
+                      <div className={"text-lg text-neutral-500"}>{s.plain}</div>
                     </div>
                   </a>
                 ))}
@@ -285,7 +285,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
 
                 {/* Main links */}
                 <div className="px-5 mb-2">
-                  <span className={"text-[10px] font-bold uppercase tracking-widest text-neutral-500"}>
+                  <span className={"text-lg font-bold uppercase tracking-widest text-neutral-500"}>
                     Pages
                   </span>
                 </div>
@@ -294,7 +294,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                     key={link.href}
                     href={link.href}
                     onClick={() => setMobileOpen(false)}
-                    className={"flex items-center px-5 py-3 text-sm font-medium transition-colors text-white hover:text-white hover:bg-white/[0.03]"}
+                    className={"flex items-center px-5 py-3 text-lg font-medium transition-colors text-white hover:text-white hover:bg-white/[0.03]"}
                   >
                     {link.label}
                   </a>
@@ -306,13 +306,13 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                 {/* Auth links */}
                 <button
                   onClick={handleLogin}
-                  className={"flex items-center px-5 py-3 text-sm font-medium transition-colors w-full text-left text-neutral-400 hover:text-white hover:bg-white/[0.03]"}
+                  className={"flex items-center px-5 py-3 text-lg font-medium transition-colors w-full text-left text-neutral-400 hover:text-white hover:bg-white/[0.03]"}
                 >
                   Login
                 </button>
                 <button
                   onClick={handleGetStarted}
-                  className="mx-5 mt-2 text-black rounded-xl px-5 py-3 text-sm font-semibold transition-all active:scale-95"
+                  className="mx-5 mt-2 text-black rounded-xl px-5 py-3 text-lg font-semibold transition-all active:scale-95"
                   style={{ background: 'var(--cyan)' }}
                   onMouseEnter={(e) => { e.currentTarget.style.background = '#d4d4d4'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--cyan)'; }}

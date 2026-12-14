@@ -59,18 +59,18 @@ export default function SiteFooter() {
             <Link to="/" className="block w-fit leading-none text-white" aria-label="Rain OS home">
               <Logo size={22} />
             </Link>
-            <p className="mt-1 text-[12px] text-neutral-500 leading-none">Optimization Systems</p>
-            <p className="mt-2 text-[13px] text-neutral-500 leading-snug max-w-[240px]">
+            <p className="mt-1 text-lg text-neutral-500 leading-none">Optimization Systems</p>
+            <p className="mt-2 text-lg text-neutral-500 leading-snug max-w-[240px]">
               Be <span className="text-white">Seen.</span>
             </p>
           </div>
           {COLUMNS.map(col => (
             <div key={col.title}>
-              <div className="text-[12px] font-medium text-neutral-300 mb-4">{col.title}</div>
+              <div className="text-lg font-medium text-neutral-300 mb-4">{col.title}</div>
               <ul className="space-y-2.5">
                 {col.links.map(l => (
                   <li key={l.label}>
-                    <Link to={l.to} className="text-[13px] text-neutral-500 hover:text-white transition-colors">
+                    <Link to={l.to} className="text-lg text-neutral-500 hover:text-white transition-colors">
                       {l.label}
                     </Link>
                   </li>
@@ -79,7 +79,7 @@ export default function SiteFooter() {
             </div>
           ))}
         </div>
-        <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-[12px] text-neutral-600">
+        <div className="mt-14 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row gap-3 sm:items-center justify-between text-lg text-neutral-600">
           <span>© {new Date().getFullYear()} Rain OS. All rights reserved.</span>
           <span>support@getrainos.com</span>
         </div>

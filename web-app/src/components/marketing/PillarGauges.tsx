@@ -26,7 +26,7 @@ function Gauge({ label, value, color, mini }: { label: string; value: number; co
   const shown = Math.round(value);
   return (
     <figure className="min-w-0 text-center">
-      {!mini && <div className="text-[11px] text-neutral-400 mb-1 leading-tight">{label}</div>}
+      {!mini && <div className="text-lg text-neutral-400 mb-1 leading-tight">{label}</div>}
       <svg viewBox="0 0 120 76" className="w-full h-auto block" role="img" aria-label={`${label}: ${shown} out of 100`}>
         <path d={arc} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={8} strokeLinecap="round" />
         <motion.path
@@ -51,8 +51,8 @@ function Gauge({ label, value, color, mini }: { label: string; value: number; co
         <text x={cx - r} y={cy + 9} textAnchor="middle" fontSize={6} fill="#737373" style={{ fontFamily: MONO }}>0</text>
         <text x={cx + r} y={cy + 9} textAnchor="middle" fontSize={6} fill="#737373" style={{ fontFamily: MONO }}>100</text>
       </svg>
-      <div className={`-mt-1 font-semibold text-white tabular-nums ${mini ? 'text-[14px]' : 'text-[20px]'}`}>{shown}</div>
-      {!mini && <div className="text-[11px] text-neutral-400">{scoreBand(value)}</div>}
+      <div className={`-mt-1 font-semibold text-white tabular-nums ${mini ? 'text-lg' : 'text-[20px]'}`}>{shown}</div>
+      {!mini && <div className="text-lg text-neutral-400">{scoreBand(value)}</div>}
     </figure>
   );
 }
@@ -68,7 +68,7 @@ export default function PillarGauges({ week = WEEKS - 1 }: { week?: number }) {
   const current = reduce ? WEEKS - 1 : week;
   return (
     <div className="flex h-full flex-col rounded-md border border-white/[0.07] bg-black p-4">
-      <div className="mb-3 text-[11px] text-neutral-500" style={{ fontFamily: MONO }}>LATEST SCORE BY PILLAR</div>
+      <div className="mb-3 text-lg text-neutral-500" style={{ fontFamily: MONO }}>LATEST SCORE BY PILLAR</div>
       <div className="grid grid-cols-2 gap-x-3 gap-y-3">
         {CORE.map(({ s, i }) => (
           <Gauge key={s.key} label={s.label} value={valueAt(s.start, s.end, current, i)} color={PILLAR_CHART_COLORS[s.key]} />
@@ -79,7 +79,7 @@ export default function PillarGauges({ week = WEEKS - 1 }: { week?: number }) {
           const i = SERIES.findIndex(x => x.key === n.key);
           const s = SERIES[i];
           return (
-            <li key={n.key} className="flex items-center gap-3 text-[12px] leading-relaxed text-neutral-300">
+            <li key={n.key} className="flex items-center gap-3 text-lg leading-relaxed text-neutral-300">
               <div className="w-14 shrink-0">
                 <Gauge label={s.label} value={valueAt(s.start, s.end, current, i)} color={PILLAR_CHART_COLORS[s.key]} mini />
               </div>

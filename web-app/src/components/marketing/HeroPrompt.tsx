@@ -128,13 +128,13 @@ export default function HeroPrompt() {
         {/* Top bar: which AI is answering */}
         <div className="flex items-center justify-between px-5 h-12 border-b border-white/[0.07]">
           <AnimatePresence mode="wait">
-            <motion.div key={s.engine} className="flex items-center gap-2 text-[13px] text-neutral-200"
+            <motion.div key={s.engine} className="flex items-center gap-2 text-lg text-neutral-200"
               initial={{ opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }}>
               <span className="w-2 h-2 rounded-full" style={{ background: s.dot }} />
               {s.engine}
             </motion.div>
           </AnimatePresence>
-          <span className="text-[10px] text-neutral-600" style={MONO}>EXAMPLE</span>
+          <span className="text-lg text-neutral-600" style={MONO}>EXAMPLE</span>
         </div>
 
         <div className="px-5 sm:px-7 py-6 min-h-[440px] flex flex-col" style={{ transformStyle: 'preserve-3d' }}>
@@ -147,7 +147,7 @@ export default function HeroPrompt() {
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                 className="flex justify-end"
               >
-                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-white/[0.07] px-4 py-2.5 text-[15px] text-white">
+                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-white/[0.07] px-4 py-2.5 text-lg text-white">
                   {s.prompt}
                 </div>
               </motion.div>
@@ -178,7 +178,7 @@ export default function HeroPrompt() {
               )}
               {(phase === 'answer' || revealed) && (
                 <>
-                  <p className="text-[14px] text-neutral-300">{s.intro}</p>
+                  <p className="text-lg text-neutral-300">{s.intro}</p>
                   <ol className="mt-3 space-y-2" style={{ transformStyle: 'preserve-3d' }}>
                     {s.items.slice(0, shown).map((it, k) => {
                       const pop = false; // no business is singled out as the winner
@@ -196,12 +196,12 @@ export default function HeroPrompt() {
                           className={`relative flex items-start gap-3 rounded-xl border px-3.5 py-3 ${pop ? 'border-[#ffffff] bg-[#0f1a26]' : 'border-white/[0.07] bg-white/[0.02]'}`}
                           style={pop ? { boxShadow: '0 24px 60px -12px rgba(255,255,255,0.55)' } : undefined}
                         >
-                          <span className="text-[12px] text-neutral-500 pt-0.5 w-4" style={MONO}>{k + 1}</span>
+                          <span className="text-lg text-neutral-500 pt-0.5 w-4" style={MONO}>{k + 1}</span>
                           <div className="min-w-0 flex-1">
-                            <div className="text-[14.5px] text-white font-medium">{it.name}</div>
-                            <div className="text-[13px] text-neutral-400 truncate">{it.why}</div>
+                            <div className="text-lg text-white font-medium">{it.name}</div>
+                            <div className="text-lg text-neutral-400 truncate">{it.why}</div>
                           </div>
-                          <span className="text-[11px] text-neutral-500 pt-1 hidden sm:inline" style={MONO}>{it.source}</span>
+                          <span className="text-lg text-neutral-500 pt-1 hidden sm:inline" style={MONO}>{it.source}</span>
                         </motion.li>
                       );
                     })}
@@ -235,7 +235,7 @@ export default function HeroPrompt() {
               </motion.svg>
             </div>
             <div className="relative flex items-center gap-3 rounded-2xl border border-white/10 bg-[#0b0b0c]/85 px-4 py-3">
-              <div className="min-w-0 flex-1 text-[15px] text-white">
+              <div className="min-w-0 flex-1 text-lg text-white">
                 {phase === 'typing' ? (
                   <>
                     {s.prompt.slice(0, typed)}

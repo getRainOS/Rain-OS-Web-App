@@ -22,7 +22,7 @@ const MONO: React.CSSProperties = { fontFamily: "'Geist Mono', ui-monospace, SFM
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>
+    <div className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>
       {children}
     </div>
   );
@@ -132,8 +132,8 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
         <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-        <span className="ml-3 text-[11px] text-neutral-500 truncate" style={MONO}>getrainos.com/analyze</span>
-        <span className="ml-auto text-[10px] text-neutral-600 hidden sm:inline" style={MONO}>ILLUSTRATIVE</span>
+        <span className="ml-3 text-lg text-neutral-500 truncate" style={MONO}>getrainos.com/analyze</span>
+        <span className="ml-auto text-lg text-neutral-600 hidden sm:inline" style={MONO}>ILLUSTRATIVE</span>
       </div>
       <div className="p-6 md:p-8">
         {/* Lanes: the ones the running analyzer is for are lit */}
@@ -143,7 +143,7 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
             const Icon = lane.icon;
             return (
               <span key={lane.name}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] transition-colors duration-500 ${
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-lg transition-colors duration-500 ${
                   on ? 'border-white/80 text-white' : 'border-white/[0.08] text-neutral-700'
                 }`}>
                 <Icon className="w-3 h-3" />
@@ -152,7 +152,7 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
             );
           })}
         </div>
-        <div className="text-[15px] font-medium text-white mb-6">Analyzing your content</div>
+        <div className="text-lg font-medium text-white mb-6">Analyzing your content</div>
         <ul className="space-y-4">
           {ANALYZE_STEPS.map((label, k) => {
             const isDone = k < done;
@@ -166,7 +166,7 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
                 >
                   {isActive && <span className="h-2 w-2 rounded-full bg-white animate-pulse" />}
                 </span>
-                <span className={`text-[14px] ${isDone || isActive ? 'text-neutral-100' : 'text-neutral-600'}`}>{label}</span>
+                <span className={`text-lg ${isDone || isActive ? 'text-neutral-100' : 'text-neutral-600'}`}>{label}</span>
               </li>
             );
           })}
@@ -179,10 +179,10 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
         </div>
         {!compact && (
         <div className="mt-7">
-          <div className="mb-3 text-[11px] text-neutral-500" style={MONO}>THE FIXES</div>
+          <div className="mb-3 text-lg text-neutral-500" style={MONO}>THE FIXES</div>
           <div className="relative flex gap-5 border-b border-white/[0.07] mb-4">
             {FIX_MODES.map((m, k) => (
-              <span key={m.label} className={`relative pb-2.5 text-[13px] transition-colors duration-300 ${k === shown ? 'text-white' : 'text-neutral-600'}`}>
+              <span key={m.label} className={`relative pb-2.5 text-lg transition-colors duration-300 ${k === shown ? 'text-white' : 'text-neutral-600'}`}>
                 {m.label}
                 {k === shown && (
                   <motion.span layoutId="fix-tab" className="absolute left-0 right-0 -bottom-px h-px bg-white shadow-[0_0_10px_rgba(255,255,255,0.9)]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
@@ -195,10 +195,10 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
             {shownMode.rows.map((r, k) => (
               <motion.li key={r.now} initial={reduce ? false : { opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 * k, duration: 0.35 }}
                 className="flex items-start gap-3 rounded-lg border border-white/[0.08] bg-gradient-to-r from-white/[0.05] to-transparent px-3.5 py-2.5">
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-black text-[11px] font-semibold" style={MONO}>{k + 1}</span>
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white text-black text-lg font-semibold" style={MONO}>{k + 1}</span>
                 <div className="min-w-0">
-                  <div className="text-[12px] text-neutral-600 line-through decoration-neutral-700">{r.was}</div>
-                  <div className="text-[14px] text-white">{r.now}</div>
+                  <div className="text-lg text-neutral-600 line-through decoration-neutral-700">{r.was}</div>
+                  <div className="text-lg text-white">{r.now}</div>
                 </div>
               </motion.li>
             ))}
@@ -266,7 +266,7 @@ const TOOLS = [
 // Filled numbered circle that marks the order of the steps on the page.
 function StepBadge({ n }: { n: number }) {
   return (
-    <span aria-hidden className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-black">{n}</span>
+    <span aria-hidden className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-lg font-semibold text-black">{n}</span>
   );
 }
 
@@ -355,8 +355,8 @@ function WaysList({ ways }: { ways: { label: string; href: string; note: string 
             to={w.href}
             className={`group flex items-baseline justify-between gap-4 rounded-lg border px-4 py-3 transition-colors duration-500 ${lit === i ? 'border-white/40 bg-white/[0.06]' : 'border-white/[0.07] hover:bg-white/[0.02]'}`}
           >
-            <span className="text-[14px] text-white font-medium">{w.label}</span>
-            <span className="text-[13px] text-neutral-500 group-hover:text-neutral-300 transition-colors">{w.note}</span>
+            <span className="text-lg text-white font-medium">{w.label}</span>
+            <span className="text-lg text-neutral-500 group-hover:text-neutral-300 transition-colors">{w.note}</span>
           </Link>
         </li>
       ))}
@@ -373,7 +373,7 @@ function TrackRow() {
           <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.035em] leading-[1.02] text-white">See your progress over your most recent analysis</h2>
         </div>
         <p className="mt-6 text-xl md:text-2xl font-semibold tracking-[-0.02em] text-white">See each pillar move, one analysis at a time</p>
-        <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">Every analysis adds a point to each pillar, so you can see what changed after a fix.</p>
+        <p className="mt-4 text-lg leading-relaxed text-neutral-400">Every analysis adds a point to each pillar, so you can see what changed after a fix.</p>
       </div>
       <div className="mt-12">
         <TrackDemo />
@@ -417,14 +417,14 @@ function PillarCell({ name, meaning, tag, dashed }: { name: string; meaning: str
     >
       <div className="flex items-start justify-between gap-4">
         <div>
-          {tag && <div className="mb-3 text-[11px] text-neutral-500" style={MONO}>{tag}</div>}
+          {tag && <div className="mb-3 text-lg text-neutral-500" style={MONO}>{tag}</div>}
           <div className="text-[18px] font-medium text-white">{name}</div>
         </div>
         <span style={{ color: "#A8203E" }} className={`text-[20px] leading-none transition-transform duration-500 group-hover:rotate-45 group-focus-visible:rotate-45 ${open ? 'rotate-45' : ''}`}>+</span>
       </div>
       <div className={`grid transition-[grid-template-rows] duration-700 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr] ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
         <div className="overflow-hidden">
-          <p className="mt-4 text-[14px] leading-relaxed text-neutral-400">{meaning}</p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-400">{meaning}</p>
         </div>
       </div>
     </button>
@@ -445,7 +445,7 @@ function PillarBand() {
             </div>
           ))}
         </div>
-        <div className="mt-10 mb-4 text-[11px] uppercase tracking-[0.14em] text-neutral-500" style={MONO}>Additionally</div>
+        <div className="mt-10 mb-4 text-lg uppercase tracking-[0.14em] text-neutral-500" style={MONO}>Additionally</div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {LANE_PILLARS.map(l => (
             <PillarCell key={l.name} name={l.name} meaning={l.meaning} tag={l.lane} dashed />
@@ -527,7 +527,7 @@ function AnalysisFlow() {
         <div className="mb-6 flex items-center gap-3"><StepBadge n={1} /><ToolTitle text="Run an analysis" /></div>
         {intro ? (
           <div>
-            <div className="text-[12px] text-neutral-500" style={MONO}>FEATURES</div>
+            <div className="text-lg text-neutral-500" style={MONO}>FEATURES</div>
             <WaysList ways={ANALYSIS_WAYS} />
           </div>
         ) : (
@@ -535,10 +535,10 @@ function AnalysisFlow() {
         )}
       </div>
       <div>
-        <div className="mb-4 text-[11px] uppercase tracking-[0.14em] text-neutral-500" style={MONO}>What to change · {LANE_TABS[lane]}</div>
+        <div className="mb-4 text-lg uppercase tracking-[0.14em] text-neutral-500" style={MONO}>What to change · {LANE_TABS[lane]}</div>
         {!results ? (
           <div className="flex h-[260px] items-center gap-2">
-            <span className="text-[12px] text-neutral-500" style={MONO}>Analysing</span>
+            <span className="text-lg text-neutral-500" style={MONO}>Analysing</span>
             {[0, 1, 2].map(d => (
               <motion.span
                 key={d}
@@ -558,8 +558,8 @@ function AnalysisFlow() {
                 transition={{ duration: 0.5, delay: reduce ? 0 : i * 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="flex gap-4 py-4">
-                  <span className="text-[12px] text-neutral-500" style={MONO}>{String(i + 1).padStart(2, '0')}</span>
-                  <span className="text-[16px] leading-relaxed text-neutral-200">{r}</span>
+                  <span className="text-lg text-neutral-500" style={MONO}>{String(i + 1).padStart(2, '0')}</span>
+                  <span className="text-lg leading-relaxed text-neutral-200">{r}</span>
                 </div>
               </motion.li>
             ))}
@@ -596,13 +596,13 @@ function EngineBox() {
   return (
     <div ref={ref} className={`mt-20 md:mt-24 rounded-xl border p-6 md:p-8 transition-colors duration-300 ${done ? 'border-dashed border-white/15' : 'border-transparent'}`}>
       <div className="mb-5 flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center rounded-full border border-dashed border-white/30 px-3 py-1 text-[12px] font-semibold text-neutral-300">AI engines</span>
-        <span className="text-[14px] text-neutral-400">Every monitoring check runs on one engine or all of them.</span>
+        <span className="inline-flex items-center rounded-full border border-dashed border-white/30 px-3 py-1 text-lg font-semibold text-neutral-300">AI engines</span>
+        <span className="text-lg text-neutral-400">Every monitoring check runs on one engine or all of them.</span>
       </div>
       <div className="mt-8 max-w-md">
-        <div className="mb-2 text-[11px] uppercase tracking-[0.14em] text-neutral-500" style={MONO}>AI engine</div>
+        <div className="mb-2 text-lg uppercase tracking-[0.14em] text-neutral-500" style={MONO}>AI engine</div>
         <div className="rounded-lg border border-white/20 bg-black">
-          <div className="flex items-center justify-between px-4 py-3 text-[14px] text-white">
+          <div className="flex items-center justify-between px-4 py-3 text-lg text-white">
             <span>{ENGINE_OPTIONS[idx]}</span>
             <span className="text-neutral-500">{open ? '▴' : '▾'}</span>
           </div>
@@ -610,7 +610,7 @@ function EngineBox() {
             <ul className="border-t border-white/10 py-1" role="listbox" aria-label="AI engine">
               {ENGINE_OPTIONS.map((e, i) => (
                 <li key={e} role="option" aria-selected={i === idx}
-                  className={`px-4 py-2 text-[14px] transition-colors duration-200 ${i === idx ? 'bg-white/[0.08] text-white' : 'text-neutral-500'}`}>
+                  className={`px-4 py-2 text-lg transition-colors duration-200 ${i === idx ? 'bg-white/[0.08] text-white' : 'text-neutral-500'}`}>
                   {e}
                 </li>
               ))}
@@ -629,15 +629,15 @@ function ToolsSection({ lane }: { lane: number }) {
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-black">Analysis tools</span>
-            <span className="text-[14px] text-neutral-400">Scores your content before AI reads it.</span>
+            <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-lg font-semibold text-black">Analysis tools</span>
+            <span className="text-lg text-neutral-400">Scores your content before AI reads it.</span>
           </div>
           <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">
             See what AI can read. Fix what it can’t.
           </h2></div>
         </Reveal>
         <Reveal>
-          <p className="mt-4 max-w-2xl text-[13px] text-neutral-500">The examples below are illustrative, not real results.</p>
+          <p className="mt-4 max-w-2xl text-lg text-neutral-500">The examples below are illustrative, not real results.</p>
         </Reveal>
         <AnalysisFlow />
         <div className="border-t border-white/10">
@@ -651,10 +651,10 @@ function ToolsSection({ lane }: { lane: number }) {
                     <ToolTitle text={t.eyebrow} />
                   </div>
                   {t.key !== 'analysis' && <p className="mt-6 text-xl md:text-2xl font-semibold tracking-[-0.02em] text-white">{t.title}</p>}
-                  {t.key !== 'analysis' && <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">{t.lead && <span className="font-medium text-white">{t.lead} </span>}{t.body}</p>}
+                  {t.key !== 'analysis' && <p className="mt-4 text-lg leading-relaxed text-neutral-400">{t.lead && <span className="font-medium text-white">{t.lead} </span>}{t.body}</p>}
                   {t.ways.length > 0 && (
                     <>
-                    <div className="mt-6 text-[12px] text-neutral-500" style={MONO}>FEATURES</div>
+                    <div className="mt-6 text-lg text-neutral-500" style={MONO}>FEATURES</div>
                     <WaysList ways={t.ways} />
                     </>
                   )}
@@ -678,12 +678,12 @@ function ToolsSection({ lane }: { lane: number }) {
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
           <div className="mt-28 mb-5 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-[12px] font-semibold text-white">Monitoring tools</span>
-            <span className="text-[14px] text-neutral-400">Follows what AI says about you, over weeks.</span>
+            <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-lg font-semibold text-white">Monitoring tools</span>
+            <span className="text-lg text-neutral-400">Follows what AI says about you, over weeks.</span>
           </div>
           <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">Watch how AI answers change over time</h2></div>
           <p className="mt-6 text-neutral-400 text-lg leading-relaxed max-w-2xl">Keep checking what AI says and where it links, over time, so you can see how things change.</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-neutral-500 max-w-2xl">Monitoring is most useful over time. New content often shows &ldquo;not cited&rdquo; at first, and changes take weeks to show.</p>
+          <p className="mt-4 text-lg leading-relaxed text-neutral-500 max-w-2xl">Monitoring is most useful over time. New content often shows &ldquo;not cited&rdquo; at first, and changes take weeks to show.</p>
         </Reveal>
         <Reveal>
           <EngineBox />
@@ -702,10 +702,10 @@ function ToolsSection({ lane }: { lane: number }) {
                     <ToolTitle text={t.eyebrow} />
                   </div>
                   {t.key !== 'analysis' && <p className="mt-6 text-xl md:text-2xl font-semibold tracking-[-0.02em] text-white">{t.title}</p>}
-                  {t.key !== 'analysis' && <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">{t.lead && <span className="font-medium text-white">{t.lead} </span>}{t.body}</p>}
+                  {t.key !== 'analysis' && <p className="mt-4 text-lg leading-relaxed text-neutral-400">{t.lead && <span className="font-medium text-white">{t.lead} </span>}{t.body}</p>}
                   {t.ways.length > 0 && (
                     <>
-                    <div className="mt-6 text-[12px] text-neutral-500" style={MONO}>FEATURES</div>
+                    <div className="mt-6 text-lg text-neutral-500" style={MONO}>FEATURES</div>
                     <WaysList ways={t.ways} />
                     </>
                   )}
@@ -761,8 +761,8 @@ function WhoSection({ onStart }: { onStart: () => void }) {
                   </span>
                   <ArrowRight className="w-4 h-4 text-neutral-600 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                 </div>
-                <div className="mt-5 text-[17px] font-medium text-white">{w.title}</div>
-                <p className="mt-1.5 text-[14px] text-neutral-400 leading-relaxed">{w.body}</p>
+                <div className="mt-5 text-lg font-medium text-white">{w.title}</div>
+                <p className="mt-1.5 text-lg text-neutral-400 leading-relaxed">{w.body}</p>
               </Link>
             </Reveal>
           ))}
@@ -774,8 +774,8 @@ function WhoSection({ onStart }: { onStart: () => void }) {
               <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10">
                 <HelpCircle className="w-4 h-4 text-neutral-400" />
               </span>
-              <div className="mt-5 text-[17px] font-medium text-white">Not sure?</div>
-              <p className="mt-1.5 text-[14px] text-neutral-400 leading-relaxed">Start free and choose inside the app. You can switch any time.</p>
+              <div className="mt-5 text-lg font-medium text-white">Not sure?</div>
+              <p className="mt-1.5 text-lg text-neutral-400 leading-relaxed">Start free and choose inside the app. You can switch any time.</p>
             </button>
           </Reveal>
         </div>
@@ -803,9 +803,9 @@ function HowItWorks() {
           {steps.map((st, k) => (
             <Reveal key={st.n} delay={0.06 * k}>
               <div className="h-full rounded-xl border border-white/10 bg-[#0a0a0a] p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ffffff]/15 text-[13px] font-medium text-[#bdbdbd]">{st.n}</span>
-                <div className="mt-5 text-[17px] font-medium text-white">{st.title}</div>
-                <p className="mt-1.5 text-[14px] text-neutral-400 leading-relaxed">{st.body}</p>
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ffffff]/15 text-lg font-medium text-[#bdbdbd]">{st.n}</span>
+                <div className="mt-5 text-lg font-medium text-white">{st.title}</div>
+                <p className="mt-1.5 text-lg text-neutral-400 leading-relaxed">{st.body}</p>
               </div>
             </Reveal>
           ))}
@@ -930,7 +930,7 @@ export default function Home() {
               </div>
               </div>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onClick={start} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <button onClick={start} className="h-11 px-6 rounded-md bg-white text-black text-lg font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Check my site free <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -972,8 +972,8 @@ export default function Home() {
                   <DrawnGrid />
                   <div className="relative z-10 rounded-xl border border-white/10 bg-[#0a0a0a] p-8">
                 <div className="text-7xl md:text-8xl font-semibold tracking-[-0.05em] tabular-nums" style={{ color: '#A8203E' }}>47%</div>
-                <p className="mt-3 text-[15px] text-neutral-300 leading-relaxed">Fewer people click through to websites when Google AI Overviews shows an answer.</p>
-                <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-[12px] text-neutral-500 hover:text-neutral-300" style={MONO}>
+                <p className="mt-3 text-lg text-neutral-300 leading-relaxed">Fewer people click through to websites when Google AI Overviews shows an answer.</p>
+                <a href="https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/" target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-lg text-neutral-500 hover:text-neutral-300" style={MONO}>
                   PEW RESEARCH CENTER, JULY 2025 <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
@@ -1025,7 +1025,7 @@ export default function Home() {
           <div className="relative max-w-4xl mx-auto px-6 py-32 text-center">
             <h2 className="text-4xl md:text-7xl font-semibold tracking-[-0.045em] text-balance">Get ready for AI.</h2>
             <p className="mt-6 text-lg text-neutral-400 max-w-xl mx-auto">Run your first analysis today. Five are free, no card required.</p>
-            <button onClick={start} className="mt-10 h-12 px-7 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2">
+            <button onClick={start} className="mt-10 h-12 px-7 rounded-md bg-white text-black text-lg font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2">
               Start free <ArrowRight className="w-4 h-4" />
             </button>
           </div>
