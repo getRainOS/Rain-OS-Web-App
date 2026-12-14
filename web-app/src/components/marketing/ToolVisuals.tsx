@@ -88,7 +88,7 @@ export const AFTER: PillarData = {
 };
 
 export function IllustrativeTag() {
-  return <div className="mt-4 text-[18px] uppercase tracking-wider text-neutral-500" style={{ fontFamily: MONO }}>Illustrative example, not a real result</div>;
+  return <div className="mt-4 text-[11px] uppercase tracking-wider text-neutral-500" style={{ fontFamily: MONO }}>Illustrative example, not a real result</div>;
 }
 
 // The score counts up from the earlier value to the later one, over the same time the
@@ -107,7 +107,7 @@ function ScoreTally({ from, to }: { from: number; to: number }) {
   return (
     <span ref={ref} className="inline-flex items-baseline gap-2 tabular-nums">
       <span className="text-4xl font-semibold text-white">{val}</span>
-      <span className="text-[18px] font-semibold text-[#3B82F6]">+{val - from}</span>
+      <span className="text-[13px] font-semibold text-[#3B82F6]">+{val - from}</span>
     </span>
   );
 }
@@ -118,26 +118,26 @@ export function PillarVisual({ result = BEFORE, label, before }: { result?: Pill
     <div className={`${frame} h-full`}>
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
-          {label && <div className="mb-1 text-[18px] text-neutral-400" style={{ fontFamily: MONO }}>{label.toUpperCase()}</div>}
-          <div className="flex min-w-0 items-center gap-2"><span className="truncate text-[18px] font-semibold text-white">{result.business}</span>{result.laneName && <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[18px] text-neutral-300">{result.laneName}</span>}</div>
-          <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>{result.page.toUpperCase()}</div>
+          {label && <div className="mb-1 text-[11px] text-neutral-400" style={{ fontFamily: MONO }}>{label.toUpperCase()}</div>}
+          <div className="flex min-w-0 items-center gap-2"><span className="truncate text-[15px] font-semibold text-white">{result.business}</span>{result.laneName && <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{result.laneName}</span>}</div>
+          <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>{result.page.toUpperCase()}</div>
         </div>
         <div className="shrink-0 text-right">
-          <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>AI Readability Score</div>
+          <div className="text-[11px] text-neutral-500" style={{ fontFamily: MONO }}>AI Readability Score</div>
           {before !== undefined ? (
             <div className="flex items-baseline justify-end gap-2 tabular-nums">
               <span className="text-2xl font-semibold text-neutral-500 line-through decoration-neutral-600">{before}</span>
               <ScoreTally from={before} to={result.overall} />
             </div>
           ) : (
-            <div className="text-4xl font-semibold tabular-nums text-white">{result.overall}<span className="text-[18px] text-neutral-500">/100</span></div>
+            <div className="text-4xl font-semibold tabular-nums text-white">{result.overall}<span className="text-lg text-neutral-500">/100</span></div>
           )}
         </div>
       </div>
       <div className="mt-6 grid h-64 items-end gap-3" style={{ gridTemplateColumns: `repeat(${result.pillars.length}, minmax(0, 1fr))` }}>
         {result.pillars.map((p, i) => (
           <div key={String(p.key)} className="flex h-full min-w-0 flex-col justify-end">
-            <div className="mb-1.5 text-center text-[18px] font-semibold tabular-nums text-white">{p.value}</div>
+            <div className="mb-1.5 text-center text-[13px] font-semibold tabular-nums text-white">{p.value}</div>
             <motion.div
               className="mx-auto w-[22px] rounded-t-sm"
               style={{ background: PILLAR_CHART_COLORS[p.key], height: `${p.value}%`, originY: 1 }}
@@ -146,7 +146,7 @@ export function PillarVisual({ result = BEFORE, label, before }: { result?: Pill
               viewport={view}
               transition={{ duration: 3.5, delay: i * 0.2, ease: EASE }}
             />
-            <div className="mt-2 text-center text-[18px] leading-tight text-neutral-400">{p.label}</div>
+            <div className="mt-2 text-center text-[11px] leading-tight text-neutral-400">{p.label}</div>
           </div>
         ))}
       </div>
@@ -282,17 +282,17 @@ export function CitationPanel({ data }: { data: CitingData }) {
     <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-[18px] font-semibold text-white">{data.business}</div>
+          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
         </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[18px] text-neutral-300">{data.laneName}</span>
+        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
       </div>
 
-      <div className="mt-6 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
-      <div className="mt-1 text-[18px] text-white">{data.question}</div>
+      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+      <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-end justify-between gap-6">
         <div>
-          <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>YOUR RANK</div>
+          <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>YOUR RANK</div>
           <motion.div
             className="mt-1 text-6xl font-semibold tabular-nums text-white"
             initial={reduce ? false : { opacity: 0, y: 14 }}
@@ -303,8 +303,8 @@ export function CitationPanel({ data }: { data: CitingData }) {
           </motion.div>
         </div>
         <div className="pb-2 text-right">
-          <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>FIRST SOURCE CITED</div>
-          <div className="mt-1 text-[18px] text-neutral-200">{data.firstCited}</div>
+          <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>FIRST SOURCE CITED</div>
+          <div className="mt-1 text-[15px] text-neutral-200">{data.firstCited}</div>
         </div>
       </div>
 
@@ -317,12 +317,12 @@ export function CitationPanel({ data }: { data: CitingData }) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.15 + i * 0.16, ease: EASE }}
           >
-            <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>{h.date}</div>
-            <div className={`mt-1 text-[18px] font-medium ${h.cited ? 'text-white' : 'text-[#F87171]'}`}>{h.result}</div>
+            <div className="text-[11px] text-neutral-500" style={{ fontFamily: MONO }}>{h.date}</div>
+            <div className={`mt-1 text-[14px] font-medium ${h.cited ? 'text-white' : 'text-[#F87171]'}`}>{h.result}</div>
           </motion.div>
         ))}
       </div>
-      <div className="mt-4 text-[18px] text-neutral-500">Each card is one check on the same question, over time. Results vary between checks.</div>
+      <div className="mt-4 text-[12px] text-neutral-500">Each card is one check on the same question, over time. Results vary between checks.</div>
     </div>
   );
 }
@@ -383,13 +383,13 @@ export function ShareCard({ data }: { data: ShareData }) {
     <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-[18px] font-semibold text-white">{data.business}</div>
+          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
         </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[18px] text-neutral-300">{data.laneName}</span>
+        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
       </div>
 
-      <div className="mt-6 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
-      <div className="mt-1 text-[18px] text-white">{data.question}</div>
+      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+      <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-end gap-4">
         <motion.span
@@ -400,19 +400,19 @@ export function ShareCard({ data }: { data: ShareData }) {
         >
           {you.share}%
         </motion.span>
-        <span className="pb-2 text-[18px] text-neutral-500">Share of voice: your share of all brand mentions</span>
+        <span className="pb-2 text-[13px] text-neutral-500">Share of voice: your share of all brand mentions</span>
       </div>
-      <div className="mt-1 text-[18px] text-neutral-400">Mentioned in {you.mentions} of {data.answers} answers</div>
+      <div className="mt-1 text-[13px] text-neutral-400">Mentioned in {you.mentions} of {data.answers} answers</div>
 
       <div className="mt-7">
-        <div className="grid grid-cols-[1fr_1.4fr_auto] gap-4 border-b border-white/10 pb-2 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>
+        <div className="grid grid-cols-[1fr_1.4fr_auto] gap-4 border-b border-white/10 pb-2 text-[11px] text-neutral-500" style={{ fontFamily: MONO }}>
           <span>BRAND</span><span>SHARE OF VOICE</span><span>AVG. POSITION</span>
         </div>
         {rows.map(r => (
           <div key={r.name} className="grid grid-cols-[1fr_1.4fr_auto] items-center gap-4 border-b border-white/[0.06] py-3">
-            <span className={`flex items-center gap-2 text-[18px] ${r.you ? 'text-white' : 'text-neutral-400'}`}>
+            <span className={`flex items-center gap-2 text-[13px] ${r.you ? 'text-white' : 'text-neutral-400'}`}>
               {r.name}
-              {r.you && <span className="rounded-full border border-white/30 px-1.5 py-px text-[18px] text-white">You</span>}
+              {r.you && <span className="rounded-full border border-white/30 px-1.5 py-px text-[10px] text-white">You</span>}
             </span>
             <span className="flex items-center gap-3">
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-white/[0.06]">
@@ -424,9 +424,9 @@ export function ShareCard({ data }: { data: ShareData }) {
                   transition={{ duration: 0.9, ease: EASE }}
                 />
               </span>
-              <span className="w-9 text-right text-[18px] tabular-nums text-neutral-300">{r.share}%</span>
+              <span className="w-9 text-right text-[12px] tabular-nums text-neutral-300">{r.share}%</span>
             </span>
-            <span className="w-12 text-right text-[18px] tabular-nums text-neutral-400">{r.mentions ? r.avgPosition.toFixed(1) : '—'}</span>
+            <span className="w-12 text-right text-[12px] tabular-nums text-neutral-400">{r.mentions ? r.avgPosition.toFixed(1) : '—'}</span>
           </div>
         ))}
       </div>
@@ -462,20 +462,20 @@ export function DescribeCard({ data }: { data: DescribeData }) {
     <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <div className="truncate text-[18px] font-semibold text-white">{data.business}</div>
+          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
         </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[18px] text-neutral-300">{data.laneName}</span>
+        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
       </div>
 
-      <div className="mt-6 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
-      <div className="mt-1 text-[18px] text-white">{data.question}</div>
+      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+      <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-center gap-3">
-        <span className={`rounded-full border px-3 py-1 text-[18px] font-medium ${data.mentioned ? 'border-white/60 text-white' : 'border-white/15 text-neutral-500'}`}>
+        <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${data.mentioned ? 'border-white/60 text-white' : 'border-white/15 text-neutral-500'}`}>
           {data.mentioned ? 'Mentioned by AI' : 'Not mentioned'}
         </span>
         {data.tone && (
-          <span className={`rounded-full border px-3 py-1 text-[18px] font-medium ${TONE_CLASS[data.tone]}`}>{data.tone}</span>
+          <span className={`rounded-full border px-3 py-1 text-[12px] font-medium ${TONE_CLASS[data.tone]}`}>{data.tone}</span>
         )}
       </div>
 
@@ -485,8 +485,8 @@ export function DescribeCard({ data }: { data: DescribeData }) {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2, ease: EASE }}
       >
-        <div className="text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>WHAT AI SAID</div>
-        <p className="mt-2 text-[18px] leading-relaxed text-neutral-100">&ldquo;{data.wording}&rdquo;</p>
+        <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>WHAT AI SAID</div>
+        <p className="mt-2 text-[16px] leading-relaxed text-neutral-100">&ldquo;{data.wording}&rdquo;</p>
       </motion.div>
     </div>
   );

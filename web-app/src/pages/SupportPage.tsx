@@ -13,7 +13,7 @@ function AccordionItem({ question, answer }: { question: string; answer: string 
         onClick={() => setOpen(!open)}
         className="w-full py-5 flex items-center justify-between text-left group"
       >
-        <span className="text-[18px] font-medium text-white pr-6 group-hover:text-white transition-colors">{question}</span>
+        <span className="text-base font-medium text-white pr-6 group-hover:text-white transition-colors">{question}</span>
         <div className={`shrink-0 w-7 h-7 rounded-full border flex items-center justify-center transition-all ${open ? 'bg-white border-white/20 text-black' : 'border-white/10 text-neutral-400'}`}>
           {open ? <Minus className="w-3.5 h-3.5" /> : <Plus className="w-3.5 h-3.5" />}
         </div>
@@ -27,7 +27,7 @@ function AccordionItem({ question, answer }: { question: string; answer: string 
             transition={{ duration: 0.22 }}
             className="overflow-hidden"
           >
-            <p className="pb-5 text-neutral-400 leading-relaxed text-[18px]">{answer}</p>
+            <p className="pb-5 text-neutral-400 leading-relaxed text-sm">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -149,7 +149,7 @@ export default function SupportPage() {
 
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-white font-bold tracking-wider text-[18px] uppercase mb-3 block">Help Center</span>
+          <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Help Center</span>
           <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>How can we help?</h1>
           <p className="text-neutral-400 max-w-xl mx-auto">Find answers to common questions, or reach out directly. We respond to all support emails within one business day.</p>
         </div>
@@ -167,12 +167,12 @@ export default function SupportPage() {
                 <c.icon className="w-5 h-5" style={{ color: c.color }} />
               </div>
               <div>
-                <div className="font-semibold text-white text-[18px] mb-1">{c.title}</div>
-                <div className="text-neutral-500 text-[18px] leading-relaxed">{c.desc}</div>
+                <div className="font-semibold text-white text-sm mb-1">{c.title}</div>
+                <div className="text-neutral-500 text-xs leading-relaxed">{c.desc}</div>
               </div>
               <div className="mt-auto">
-                <div className="text-[18px] font-medium group-hover:underline" style={{ color: c.color }}>{c.cta}</div>
-                <div className="text-[18px] text-neutral-600 mt-1">{c.response}</div>
+                <div className="text-sm font-medium group-hover:underline" style={{ color: c.color }}>{c.cta}</div>
+                <div className="text-xs text-neutral-600 mt-1">{c.response}</div>
               </div>
             </a>
           ))}
@@ -181,7 +181,7 @@ export default function SupportPage() {
         {/* FAQ groups */}
         {faqGroups.map((group) => (
           <div key={group.label} className="mb-12">
-            <h2 className="text-[18px] font-bold uppercase tracking-widest text-white mb-4">{group.label}</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-white mb-4">{group.label}</h2>
             <div>
               {group.items.map((item, i) => (
                 <AccordionItem key={i} question={item.q} answer={item.a} />
@@ -193,13 +193,13 @@ export default function SupportPage() {
         {/* Still stuck */}
         <div className="mt-16 p-8 rounded-2xl border border-white/[0.08] bg-white/[0.02] text-center">
           <MessageSquare className="w-8 h-8 text-white mx-auto mb-4" />
-          <h3 className="text-[18px] font-semibold text-white mb-2">Still stuck?</h3>
-          <p className="text-neutral-400 text-[18px] mb-6 max-w-md mx-auto">
+          <h3 className="text-lg font-semibold text-white mb-2">Still stuck?</h3>
+          <p className="text-neutral-400 text-sm mb-6 max-w-md mx-auto">
             If you can not find an answer here, send us an email and include your account email address and a description of the issue. Screenshots are helpful.
           </p>
           <a
             href="mailto:support@getrainos.com"
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-white text-[18px] font-semibold hover:bg-white/[0.05] hover:border-white/10 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-white text-sm font-semibold hover:bg-white/[0.05] hover:border-white/10 transition-all"
           >
             <Mail className="w-4 h-4" />
             Email support@getrainos.com

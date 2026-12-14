@@ -56,9 +56,9 @@ export default function TrustPage() {
 
       <main className="relative z-10 max-w-4xl mx-auto px-6 pt-36 pb-24">
         <div className="mb-12">
-          <span className="text-white font-bold tracking-wider text-[18px] uppercase mb-3 block">Trust</span>
+          <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Trust</span>
           <h1 className="text-4xl md:text-5xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Security and data handling</h1>
-          <p className="text-neutral-500 text-[18px]">Last updated: {LAST_UPDATED}</p>
+          <p className="text-neutral-500 text-sm">Last updated: {LAST_UPDATED}</p>
           <p className="text-neutral-400 mt-4 leading-relaxed max-w-2xl">
             What we store, where it lives, who processes it, and what you control. If something here is unclear,
             email support@getrainos.com.
@@ -68,17 +68,17 @@ export default function TrustPage() {
         <div className="grid sm:grid-cols-2 gap-px bg-white/[0.07] border border-white/[0.07] rounded-lg overflow-hidden mb-14">
           {GLANCE.map(g => (
             <div key={g.title} className="bg-black p-6">
-              <h2 className="text-[18px] font-semibold text-white mb-2">{g.title}</h2>
-              <p className="text-[18px] text-neutral-400 leading-relaxed">{g.body}</p>
+              <h2 className="text-sm font-semibold text-white mb-2">{g.title}</h2>
+              <p className="text-base text-neutral-400 leading-relaxed">{g.body}</p>
             </div>
           ))}
         </div>
 
         <Section title="Who processes your data">
           <div className="overflow-x-auto">
-            <table className="w-full text-[18px]">
+            <table className="w-full text-sm">
               <thead>
-                <tr className="text-left text-[18px] uppercase tracking-wider text-neutral-500">
+                <tr className="text-left text-xs uppercase tracking-wider text-neutral-500">
                   <th className="py-2 pr-4 font-medium">Provider</th>
                   <th className="py-2 pr-4 font-medium">What for</th>
                   <th className="py-2 font-medium">Data involved</th>
@@ -95,7 +95,7 @@ export default function TrustPage() {
               </tbody>
             </table>
           </div>
-          <p className="text-[18px] text-neutral-500 mt-4">We do not sell or share your data for advertising.</p>
+          <p className="text-sm text-neutral-500 mt-4">We do not sell or share your data for advertising.</p>
         </Section>
 
         <Section title="What we store"><List items={STORED} /></Section>
@@ -109,7 +109,7 @@ export default function TrustPage() {
         </Section>
         <Section title="What we don’t have yet"><List items={NOT_YET} /></Section>
         <Section title="Report a vulnerability">
-          <p className="text-[18px] text-neutral-400 leading-relaxed">
+          <p className="text-base text-neutral-400 leading-relaxed">
             Email support@getrainos.com with the details. Please give us a reasonable chance to fix it before sharing it publicly.
           </p>
         </Section>
@@ -123,7 +123,7 @@ export default function TrustPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-t border-white/[0.07] pt-8 mb-10">
-      <h2 className="text-[18px] font-semibold text-white mb-4">{title}</h2>
+      <h2 className="text-lg font-semibold text-white mb-4">{title}</h2>
       {children}
     </section>
   );
@@ -133,7 +133,7 @@ function List({ items }: { items: string[] }) {
   return (
     <ul className="space-y-3">
       {items.map(t => (
-        <li key={t} className="text-neutral-400 leading-relaxed text-[18px] pl-4 border-l border-white/10">{t}</li>
+        <li key={t} className="text-neutral-400 leading-relaxed text-base pl-4 border-l border-white/10">{t}</li>
       ))}
     </ul>
   );

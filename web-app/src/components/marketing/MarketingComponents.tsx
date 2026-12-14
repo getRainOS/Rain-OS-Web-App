@@ -97,7 +97,7 @@ export const LocalBusinessBadge = () => {
   return (
     <a
       href="/local-business"
-      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[18px] font-bold text-black transition-all hover:scale-105 active:scale-95"
+      className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-black transition-all hover:scale-105 active:scale-95"
       style={{ background: 'var(--cyan)' }}
     >
       <MapPin className="w-4 h-4" />
@@ -170,7 +170,7 @@ export const FourPillars = () => {
     <section id="five-pillars" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Your AI Built Your Product Or Website</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Your AI Built Your Product Or Website</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Now Optimize For AI Search</h2>
           <p className="text-neutral-400 max-w-2xl mx-auto">The Structure pillar measures how easily ChatGPT, Perplexity, and Gemini can extract answers from your raw content. It is the #1 factor in whether AI cites you or skips you. We score it — plus Authority and Conversion — so you own the answers that matter.</p>
         </div>
@@ -189,16 +189,16 @@ export const FourPillars = () => {
                 <div className={`w-12 h-12 rounded-2xl ${p.bgColor} flex items-center justify-center`}>
                   <p.Icon className={`w-6 h-6 text-${p.color}`} />
                 </div>
-                <span className={`text-[18px] font-bold text-${p.color} bg-${p.color.replace('400','500')}/10 border border-${p.color.replace('400','500')}/20 px-3 py-1 rounded-full`}>{p.weight}</span>
+                <span className={`text-xs font-bold text-${p.color} bg-${p.color.replace('400','500')}/10 border border-${p.color.replace('400','500')}/20 px-3 py-1 rounded-full`}>{p.weight}</span>
               </div>
 
               <h3 className={`text-2xl font-bold text-${p.color} mb-1`}>{p.name}</h3>
-              <p className="text-neutral-500 text-[18px] font-medium mb-4 italic">{p.tagline}</p>
-              <p className="text-neutral-400 mb-6 leading-relaxed text-[18px]">{p.description}</p>
+              <p className="text-neutral-500 text-sm font-medium mb-4 italic">{p.tagline}</p>
+              <p className="text-neutral-400 mb-6 leading-relaxed text-sm">{p.description}</p>
 
               <ul className="space-y-2">
                 {p.scores.map((s, j) => (
-                  <li key={j} className="flex items-center text-[18px] text-neutral-300">
+                  <li key={j} className="flex items-center text-sm text-neutral-300">
                     <span className={`w-1.5 h-1.5 rounded-full ${p.dotColor} mr-3 shrink-0`} /> {s}
                   </li>
                 ))}
@@ -216,7 +216,7 @@ export const FeatureGrid = () => {
     <section id="features" className="py-24 relative z-10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-16">
-          <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Under the Hood</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Under the Hood</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Deeper signals we check</h2>
           <p className="text-neutral-400 max-w-2xl mx-auto">Rain OS also checks signals that sit beneath the four pillars, from how clearly each sentence states a fact to how well your content matches the questions people ask.</p>
         </div>
@@ -228,33 +228,33 @@ export const FeatureGrid = () => {
             <h3 className="text-2xl font-bold text-white mb-4 relative z-10">Clear facts</h3>
             <p className="text-neutral-400 mb-6 relative z-10 max-w-md">AI pulls out facts, not feelings. We score how clear each sentence is, and flag the vague ones that are hard to cite.</p>
             <div className="bg-midnight/50 rounded-xl p-4 border border-white/5 relative z-10">
-              <div className="flex items-center gap-2 text-[18px] text-white line-through mb-2"><span className="w-2 h-2 rounded-full bg-white" /> "We've seen some really significant growth recently"</div>
-              <div className="flex items-center gap-2 text-[18px] text-white"><span className="w-2 h-2 rounded-full bg-white" /> "Revenue grew 34% quarter-over-quarter in Q2 2025"</div>
+              <div className="flex items-center gap-2 text-sm text-white line-through mb-2"><span className="w-2 h-2 rounded-full bg-white" /> "We've seen some really significant growth recently"</div>
+              <div className="flex items-center gap-2 text-sm text-white"><span className="w-2 h-2 rounded-full bg-white" /> "Revenue grew 34% quarter-over-quarter in Q2 2025"</div>
             </div>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="bg-surface/40 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
             <Layers className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-[18px] font-bold text-white mb-4">Clean sections</h3>
-            <p className="text-neutral-400 text-[18px]">Most AI systems read content in pieces. We score whether each section stands on its own and answers one thing.</p>
+            <h3 className="text-xl font-bold text-white mb-4">Clean sections</h3>
+            <p className="text-neutral-400 text-sm">Most AI systems read content in pieces. We score whether each section stands on its own and answers one thing.</p>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="bg-surface/40 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
             <SearchCheck className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-[18px] font-bold text-white mb-4">New information</h3>
-            <p className="text-neutral-400 text-[18px]">AI already knows what's common. We score how much new, specific information your content adds. The more it adds, the more likely AI is to name and link you over a generic source.</p>
+            <h3 className="text-xl font-bold text-white mb-4">New information</h3>
+            <p className="text-neutral-400 text-sm">AI already knows what's common. We score how much new, specific information your content adds. The more it adds, the more likely AI is to name and link you over a generic source.</p>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="bg-surface/40 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
             <Network className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-[18px] font-bold text-white mb-4">Matches real questions</h3>
-            <p className="text-neutral-400 text-[18px]">We compare your content with the questions people ask AI about your topic. If it doesn't match those questions, AI is less likely to find it.</p>
+            <h3 className="text-xl font-bold text-white mb-4">Matches real questions</h3>
+            <p className="text-neutral-400 text-sm">We compare your content with the questions people ask AI about your topic. If it doesn't match those questions, AI is less likely to find it.</p>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.4 }} className="bg-surface/40 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
             <Target className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-[18px] font-bold text-white mb-4">Less repetition</h3>
-            <p className="text-neutral-400 text-[18px]">Repeated or padded writing makes it harder for AI to tell what you mean. We score how much repetition there is, so you can cut it.</p>
+            <h3 className="text-xl font-bold text-white mb-4">Less repetition</h3>
+            <p className="text-neutral-400 text-sm">Repeated or padded writing makes it harder for AI to tell what you mean. We score how much repetition there is, so you can cut it.</p>
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.5 }} className="md:col-span-2 bg-gradient-to-br from-white/20/[0.05] to-surface/50 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
@@ -265,8 +265,8 @@ export const FeatureGrid = () => {
 
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.6 }} className="bg-surface/40 border border-white/10 backdrop-blur-sm rounded-3xl p-8 hover:border-white/10 transition-all duration-300">
             <FileJson className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-[18px] font-bold text-white mb-4">Images explained</h3>
-            <p className="text-neutral-400 text-[18px]">AI can't see images or tables unless they're described in text. We check that each one has a description AI can read.</p>
+            <h3 className="text-xl font-bold text-white mb-4">Images explained</h3>
+            <p className="text-neutral-400 text-sm">AI can't see images or tables unless they're described in text. We check that each one has a description AI can read.</p>
           </motion.div>
         </div>
       </div>
@@ -280,7 +280,7 @@ export const ReadabilityIntelligence = () => {
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
-            <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block flex items-center gap-2">
+            <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block flex items-center gap-2">
               <Layers className="w-4 h-4" /> Readability Intelligence
             </span>
             <h2 className="text-3xl md:text-5xl font-semibold text-white mb-6 leading-[1.1]">
@@ -293,30 +293,30 @@ export const ReadabilityIntelligence = () => {
               <div className="flex items-center gap-2 text-white font-medium mb-2">
                 <Sparkles className="w-4 h-4 text-white" /> Clear pages make good SEO and good AI readability.
               </div>
-              <p className="text-neutral-400 text-[18px]">When you optimize for machine extraction, human readability naturally improves. It's a win-win.</p>
+              <p className="text-neutral-400 text-sm">When you optimize for machine extraction, human readability naturally improves. It's a win-win.</p>
             </div>
 
             <div className="space-y-6">
               <div>
-                <div className="flex justify-between text-[18px] mb-2">
+                <div className="flex justify-between text-sm mb-2">
                   <span className="text-neutral-300">Standard Content (Fluff)</span>
                   <span className="text-white font-mono">32% confidence</span>
                 </div>
                 <div className="w-full bg-white/5 rounded-full h-2 mb-2">
                   <div className="bg-white/[0.08] h-2 rounded-full" style={{ width: '32%' }} />
                 </div>
-                <p className="text-[18px] text-neutral-500 italic">"We saw some significant growth recently..."</p>
+                <p className="text-xs text-neutral-500 italic">"We saw some significant growth recently..."</p>
               </div>
               
               <div>
-                <div className="flex justify-between text-[18px] mb-2">
+                <div className="flex justify-between text-sm mb-2">
                   <span className="text-white font-medium">Rain OS Optimized (Facts)</span>
                   <span className="text-white font-mono font-bold">98% confidence</span>
                 </div>
                 <div className="w-full bg-white/5 rounded-full h-2 mb-2 relative">
                   <div className="bg-white h-2 rounded-full" style={{ width: '98%' }} />
                 </div>
-                <p className="text-[18px] text-neutral-300 font-medium flex items-center gap-2">
+                <p className="text-xs text-neutral-300 font-medium flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   "Revenue increased by 24% in Q3 2024."
                 </p>
@@ -329,16 +329,16 @@ export const ReadabilityIntelligence = () => {
             
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface border border-white/10 rounded-2xl p-4">
               <Search className="w-6 h-6 text-white" />
-              <div className="text-[18px] font-bold text-white mt-2 text-center">SEO</div>
+              <div className="text-xs font-bold text-white mt-2 text-center">SEO</div>
             </div>
 
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 bg-surface border border-white/10 rounded-2xl p-4">
               <BrainCircuit className="w-6 h-6 text-white" />
-              <div className="text-[18px] font-bold text-white mt-2 text-center">AEO</div>
+              <div className="text-xs font-bold text-white mt-2 text-center">AEO</div>
             </div>
 
             <div className="absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-              <div className="text-[18px] font-bold text-neutral-400 mb-2 uppercase tracking-wider">Feeds</div>
+              <div className="text-xs font-bold text-neutral-400 mb-2 uppercase tracking-wider">Feeds</div>
               <div className="w-px h-16 bg-gradient-to-b from-white to-white/20 relative">
                 <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-2 h-2 border-b-2 border-r-2 border-white/20 transform rotate-45" />
               </div>
@@ -348,11 +348,11 @@ export const ReadabilityIntelligence = () => {
               <div className="w-px h-16 bg-gradient-to-t from-white/20 to-white relative mb-2">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-2 h-2 border-t-2 border-l-2 border-white transform rotate-45" />
               </div>
-              <div className="text-[18px] font-bold text-neutral-400 uppercase tracking-wider">Strengthens</div>
+              <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Strengthens</div>
             </div>
 
             <div className="w-32 h-32 bg-white rounded-full flex flex-col items-center justify-center z-10">
-              <span className="font-bold text-midnight text-[18px]">Rain OS</span>
+              <span className="font-bold text-midnight text-lg">Rain OS</span>
               <div className="w-12 h-px bg-neutral-200 my-2" />
               <Sparkles className="w-5 h-5 text-white" />
             </div>
@@ -479,16 +479,16 @@ export const Pricing = () => {
               className={`relative bg-surface/40 border border-white/10 rounded-3xl p-8 backdrop-blur-sm flex flex-col h-full ${p.isPopular ? '-mt-4 mb-4 bg-neutral-700/10' : ''}`}
             >
               {p.isPopular && (
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-black text-[18px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10">Best Value</div>
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white text-black text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10">Best Value</div>
               )}
               
               <div className="relative z-10 flex-grow">
-                <h3 className="text-[18px] font-bold text-white mb-2">{p.plan}</h3>
+                <h3 className="text-xl font-bold text-white mb-2">{p.plan}</h3>
                 <div className="flex items-baseline gap-1 mb-4">
                   <span className="text-4xl font-bold text-white">{p.price}</span>
-                  {p.period && <span className="text-neutral-500 text-[18px]">{p.period}</span>}
+                  {p.period && <span className="text-neutral-500 text-sm">{p.period}</span>}
                 </div>
-                <p className="text-neutral-400 text-[18px] mb-6">{p.description}</p>
+                <p className="text-neutral-400 text-sm mb-6">{p.description}</p>
                 
                 <a
                   href="/login"
@@ -498,12 +498,12 @@ export const Pricing = () => {
                   {p.buttonText}
                 </a>
                 
-                <div className="text-[18px] font-semibold uppercase tracking-widest mb-6 px-3 py-1.5 rounded-md inline-block" style={{ color: p.accentColor, background: `${p.accentColor}18`, border: `1px solid ${p.accentColor}30` }}>
+                <div className="text-xs font-semibold uppercase tracking-widest mb-6 px-3 py-1.5 rounded-md inline-block" style={{ color: p.accentColor, background: `${p.accentColor}18`, border: `1px solid ${p.accentColor}30` }}>
                   {p.checkCount}
                 </div>
                 <ul className="space-y-3">
                   {p.features.map((f, j) => (
-                    <li key={j} className={`flex items-center text-[18px] ${f.included ? 'text-neutral-300' : 'text-neutral-600'}`}>
+                    <li key={j} className={`flex items-center text-sm ${f.included ? 'text-neutral-300' : 'text-neutral-600'}`}>
                       {f.included
                         ? <CheckCircle2 className="w-4 h-4 mr-3 shrink-0" style={{ color: p.accentColor }} />
                         : <Minus className="w-4 h-4 mr-3 shrink-0 text-neutral-700" />
@@ -526,7 +526,7 @@ export const AccordionItem = ({ question, answer }: { question: string, answer: 
   return (
     <div className="border-b border-white/10">
       <button onClick={() => setIsOpen(!isOpen)} className="w-full py-6 flex items-center justify-between text-left focus:outline-none group">
-        <span className="text-[18px] font-medium text-white pr-8 group-hover:text-white transition-colors">{question}</span>
+        <span className="text-lg font-medium text-white pr-8 group-hover:text-white transition-colors">{question}</span>
         <div className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${isOpen ? 'bg-white border-white text-black rotate-180' : 'border-white/10 text-neutral-400 group-hover:border-white/50 group-hover:text-white'}`}>
           {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
         </div>
@@ -540,7 +540,7 @@ export const AccordionItem = ({ question, answer }: { question: string, answer: 
             transition={{ duration: 0.3, ease: "easeInOut" }}
             className="overflow-hidden"
           >
-            <p className="pb-6 text-neutral-400 leading-relaxed text-[18px] font-light">{answer}</p>
+            <p className="pb-6 text-neutral-400 leading-relaxed text-lg font-light">{answer}</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -596,7 +596,7 @@ export const CTA = () => {
             <h2 className="text-4xl md:text-5xl font-semibold text-white mb-6 leading-[1.05]">
               Ready to <span className="text-transparent bg-clip-text bg-gradient-to-r from-neutral-100 via-white/40 to-white/20">grow</span> your reach?
             </h2>
-            <p className="text-[18px] text-neutral-400 max-w-2xl mx-auto mb-10">
+            <p className="text-lg text-neutral-400 max-w-2xl mx-auto mb-10">
               Start optimizing for the future of search today. Join thousands of creators ensuring their content survives the AI shift.
             </p>
             <a href="/login" className="text-black px-8 py-4 rounded-xl font-medium transition-all hover:scale-105" style={{ background: 'var(--cyan)' }}>
@@ -666,14 +666,14 @@ export const ThreeModesSection = ({ onGetStarted }: { onGetStarted?: () => void 
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="text-[18px] font-bold uppercase tracking-[0.2em] text-neutral-500 mb-3 block">Three ways to analyze</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-500 mb-3 block">Three ways to analyze</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
             One platform.{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white/40 to-white/20">
               Three analysis modes.
             </span>
           </h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto text-[18px] leading-relaxed">
+          <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
             Whatever you built and wherever it lives — Rain OS has the right tool. Each mode surfaces different signals, so use all three for complete coverage.
           </p>
         </motion.div>
@@ -697,23 +697,23 @@ export const ThreeModesSection = ({ onGetStarted }: { onGetStarted?: () => void 
                   style={{ background: `${m.accent}18`, border: `1px solid ${m.accent}30` }}>
                   <m.Icon className="w-5 h-5" style={{ color: m.accent }} />
                 </div>
-                <span className={`text-[18px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border ${m.tagColor}`}>
+                <span className={`text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border ${m.tagColor}`}>
                   {m.tag}
                 </span>
               </div>
 
               <div>
-                <h3 className="text-[18px] font-semibold text-white mb-2">{m.title}</h3>
-                <p className="text-[18px] text-neutral-400 leading-relaxed">{m.description}</p>
+                <h3 className="text-lg font-semibold text-white mb-2">{m.title}</h3>
+                <p className="text-sm text-neutral-400 leading-relaxed">{m.description}</p>
               </div>
 
-              <p className="text-[18px] text-neutral-600 leading-relaxed italic">{m.detail}</p>
+              <p className="text-xs text-neutral-600 leading-relaxed italic">{m.detail}</p>
 
               <div className="mt-auto pt-4 border-t border-white/[0.06]">
-                <span className="text-[18px] font-bold uppercase tracking-widest text-neutral-600 block mb-2">Available on</span>
+                <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-600 block mb-2">Available on</span>
                 <div className="flex flex-wrap gap-2">
                   {m.availability.map((a) => (
-                    <span key={a} className={`text-[18px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 ${m.availColor}`}>
+                    <span key={a} className={`text-xs font-semibold px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 ${m.availColor}`}>
                       {a}
                     </span>
                   ))}
@@ -727,7 +727,7 @@ export const ThreeModesSection = ({ onGetStarted }: { onGetStarted?: () => void 
           <div className="mt-12 text-center">
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-black text-[18px] font-bold transition-all hover:scale-105 active:scale-95"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-xl text-black text-sm font-bold transition-all hover:scale-105 active:scale-95"
               style={{ background: 'var(--cyan)' }}
             >
               Try all three free
@@ -745,7 +745,7 @@ export const AIRewriteTools = () => {
     <section className="py-20 relative z-10">
       <div className="max-w-7xl mx-auto px-6">
         <div className="text-center mb-12">
-          <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Built-in tools</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Built-in tools</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Fix it without leaving the dashboard</h2>
           <p className="text-neutral-400 max-w-2xl mx-auto">Don&apos;t just see the problem. Rain OS gives you one-click AI tools to rewrite, improve, and optimize the exact issues your score flags.</p>
         </div>
@@ -758,8 +758,8 @@ export const AIRewriteTools = () => {
           ].map((t, i) => (
             <motion.div key={t.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.1 }}
               className={`${t.bg} border border-white/10 ${t.border} rounded-2xl p-6 transition-all duration-300`}>
-              <h3 className={`text-[18px] font-bold ${t.color} mb-3`}>{t.title}</h3>
-              <p className="text-neutral-400 text-[18px] leading-relaxed">{t.body}</p>
+              <h3 className={`text-base font-bold ${t.color} mb-3`}>{t.title}</h3>
+              <p className="text-neutral-400 text-sm leading-relaxed">{t.body}</p>
             </motion.div>
           ))}
         </div>
@@ -786,7 +786,7 @@ export const VibeFAQ = () => {
     <section className="py-24 relative z-10">
       <div className="max-w-3xl mx-auto px-6">
         <div className="text-center mb-12">
-          <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Got questions?</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Got questions?</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Frequently Asked Questions</h2>
           <p className="text-neutral-400 max-w-xl mx-auto">Common questions from developers and vibe coders getting their sites AI-ready.</p>
         </div>
@@ -805,7 +805,7 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
       <div className="max-w-5xl mx-auto px-6 flex flex-col items-center text-center gap-6">
         <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5">
           <GitBranch className="w-3.5 h-3.5 text-white" />
-          <span className="text-[18px] font-bold uppercase tracking-[0.18em] text-white">For vibe coders</span>
+          <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white">For vibe coders</span>
         </div>
 
         <h2 className="text-3xl md:text-5xl font-semibold text-white leading-tight max-w-2xl" style={{ letterSpacing: '-0.03em' }}>
@@ -817,7 +817,7 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
           {platforms.map((p) => (
             <span
               key={p}
-              className="px-4 py-1.5 rounded-full text-[18px] font-medium text-neutral-300 bg-white/[0.04] border border-white/10 tracking-wide"
+              className="px-4 py-1.5 rounded-full text-sm font-medium text-neutral-300 bg-white/[0.04] border border-white/10 tracking-wide"
             >
               {p}
             </span>
@@ -825,10 +825,10 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
         </div>
 
         <div className="max-w-2xl space-y-3">
-          <p className="text-[18px] text-neutral-300 leading-relaxed">
+          <p className="text-base text-neutral-300 leading-relaxed">
             AI-generated sites have a blind spot: the rendered page looks fine, but the source is missing the signals that AI search engines actually look for — no llms.txt, no schema, JS-rendered content that crawlers can't parse.
           </p>
-          <p className="text-[18px] text-neutral-500 leading-relaxed">
+          <p className="text-sm text-neutral-500 leading-relaxed">
             Connect your GitHub repo and Rain OS reads your actual source files — README, package.json, robots.txt, index.html — and gives you a full AEO score at the code level. No URL parsing. No guessing. The real thing.
           </p>
         </div>
@@ -836,7 +836,7 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
         {onGetStarted && (
           <button
             onClick={onGetStarted}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-white text-[18px] font-semibold hover:bg-white/[0.05] hover:border-white/10 transition-all"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 text-white text-sm font-semibold hover:bg-white/[0.05] hover:border-white/10 transition-all"
           >
             <GitBranch className="w-4 h-4" />
             Connect your repo — it's free
