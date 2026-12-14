@@ -1,6 +1,6 @@
 import { useLiveEngines, joinNames } from '@/lib/liveEngines';
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
 import { 
   BrainCircuit, ShieldCheck, MousePointerClick, SearchCheck, Network, Target, 
   Sparkles, FileJson, Layers, Cpu, Users, Globe2, AlertTriangle, Shield,
@@ -8,6 +8,11 @@ import {
   FileText, Globe, GitBranch, ArrowRight, Lock, MapPin, BadgeCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+// Build-up for the humans and machines diagram: three parts, one after another.
+const partHumans: Variants = { hidden: { x: -90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] as const } } };
+const partMachines: Variants = { hidden: { x: 90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] as const } } };
+const partOverlap: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.8, delay: 0.9, ease: 'easeOut' } } };
 
 export const HybridFuture = () => {
   const reduce = useReducedMotion();
@@ -46,25 +51,29 @@ export const HybridFuture = () => {
                 </clipPath>
               </defs>
 
-              {/* Machines: solid black with a light outline. */}
-              <circle cx="400" cy="200" r="140" fill="#000000" stroke="#ffffff" strokeWidth="2" />
-              {/* Humans: white with a black outline. */}
-              <circle cx="260" cy="200" r="140" fill="#ffffff" stroke="#000000" strokeWidth="3" />
-              {/* The overlap, dotted. */}
-              <g clipPath="url(#rainHumansClip)">
-                <circle cx="400" cy="200" r="140" fill="url(#rainDots)" />
-              </g>
+              {/* Part 1: humans slide in from the left. */}
+              <motion.g variants={partHumans} initial={reduce ? false : 'hidden'} whileInView="show" viewport={{ once: true, amount: 0.4 }}>
+                <circle cx="260" cy="200" r="140" fill="#ffffff" stroke="#000000" strokeWidth="3" />
+                <text x="190" y="190" textAnchor="middle" fill="#000000" fontSize="24" fontWeight="700">Humans</text>
+                <text x="190" y="218" textAnchor="middle" fill="#000000" fontSize="18">Easy to read</text>
+              </motion.g>
 
-              {/* One label per region, each centred in its region. */}
-              <text x="190" y="190" textAnchor="middle" fill="#000000" fontSize="24" fontWeight="700">Humans</text>
-              <text x="190" y="218" textAnchor="middle" fill="#000000" fontSize="18">Easy to read</text>
+              {/* Part 2: machines slide in from the right. */}
+              <motion.g variants={partMachines} initial={reduce ? false : 'hidden'} whileInView="show" viewport={{ once: true, amount: 0.4 }}>
+                <circle cx="400" cy="200" r="140" fill="#000000" stroke="#ffffff" strokeWidth="2" />
+                <text x="470" y="190" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="700">Machines</text>
+                <text x="470" y="218" textAnchor="middle" fill="#ffffff" fontSize="18">Easy to parse</text>
+              </motion.g>
 
-              <rect x="262" y="168" width="136" height="64" rx="8" fill="#000000" stroke="#ffffff" strokeWidth="1.5" />
-              <text x="330" y="196" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="700">Rain OS</text>
-              <text x="330" y="220" textAnchor="middle" fill="#ffffff" fontSize="18">Clear to both</text>
-
-              <text x="470" y="190" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="700">Machines</text>
-              <text x="470" y="218" textAnchor="middle" fill="#ffffff" fontSize="18">Easy to parse</text>
+              {/* Part 3: the overlap fills in, then its label appears. */}
+              <motion.g variants={partOverlap} initial={reduce ? false : 'hidden'} whileInView="show" viewport={{ once: true, amount: 0.4 }}>
+                <g clipPath="url(#rainHumansClip)">
+                  <circle cx="400" cy="200" r="140" fill="url(#rainDots)" />
+                </g>
+                <rect x="262" y="168" width="136" height="64" rx="8" fill="#000000" stroke="#ffffff" strokeWidth="1.5" />
+                <text x="330" y="196" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="700">Rain OS</text>
+                <text x="330" y="220" textAnchor="middle" fill="#ffffff" fontSize="18">Clear to both</text>
+              </motion.g>
             </svg>
           </motion.div>
         </motion.div>
