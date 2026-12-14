@@ -57,7 +57,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               <span className="block leading-[1.02]">Does it name you?</span>
             </h1>
             <p className="text-neutral-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
-              More people ask ChatGPT, Google's AI answers, Perplexity and Claude who to call. rain OS checks what each one says about your business, and tells you what to change, in plain English.
+              More people ask ChatGPT, Google's AI answers, Perplexity and Claude who to call. Rain OS checks what each one says about your business, and tells you what to change, in plain English.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/login" style={{ color: '#000' }} className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 rounded-md px-7 py-3.5 text-sm font-medium transition-colors">
@@ -134,7 +134,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-sky-400 font-bold tracking-wider text-xs uppercase mb-3 block">How rain OS works for local businesses</span>
+            <span className="text-sky-400 font-bold tracking-wider text-xs uppercase mb-3 block">How Rain OS works for local businesses</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">From invisible to recommended in three steps</h2>
           </motion.div>
 
@@ -147,7 +147,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                 bgColor: 'bg-[#ffffff]/10',
                 icon: Search,
                 title: 'We read your website',
-                body: 'Paste your homepage text or enter your web address. rain OS reads your site the way an AI tool does, and checks the things AI uses to decide who to recommend.',
+                body: 'Paste your homepage text or enter your web address. Rain OS reads your site the way an AI tool does, and checks the things AI uses to decide who to recommend.',
                 detail: 'Works with simple sites built on Squarespace, Wix or WordPress.',
               },
               {
@@ -314,7 +314,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                 bg: 'rgba(14,165,233,0.05)',
                 title: 'Your Google Business Profile',
                 body: 'Your Google listing shows calls, directions and website clicks. Visitors who click through should find what the listing promises.',
-                insight: 'rain OS checks that your website backs up your listing.',
+                insight: 'Rain OS checks that your website backs up your listing.',
               },
               {
                 icon: Bot,
@@ -365,13 +365,13 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">What you get from rain OS</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">What you get from Rain OS</h2>
           </motion.div>
 
           <div className="bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden">
             <div className="grid grid-cols-2 border-b border-white/10 bg-white/5">
-              <div className="p-5 font-bold text-neutral-400 text-sm">Without rain OS</div>
-              <div className="p-5 font-bold text-[#bdbdbd] text-sm border-l border-white/5">With rain OS</div>
+              <div className="p-5 font-bold text-neutral-400 text-sm">Without Rain OS</div>
+              <div className="p-5 font-bold text-[#bdbdbd] text-sm border-l border-white/5">With Rain OS</div>
             </div>
             {[
               ['AI doesn\'t mention your business', 'See whether ChatGPT, Google, Perplexity and Claude name you'],
@@ -424,7 +424,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               Find out what AI says about your business
             </h2>
             <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-              Sign up, pick Local Businesses, and check your homepage. rain OS shows where you're missing out and what to fix first.
+              Sign up, pick Local Businesses, and check your homepage. Rain OS shows where you're missing out and what to fix first.
             </p>
             <a href="/login" className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 text-black rounded-md px-8 py-4 text-base font-medium transition-colors">
               Check my business free

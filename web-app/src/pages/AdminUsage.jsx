@@ -28,7 +28,7 @@ export default function AdminUsage() {
 
   return (
     <div className={styles.page}>
-      <PageHeader title="Usage" subtitle="Gemini calls that use Google Search, per day. Only rain OS staff can see this page." />
+      <PageHeader title="Usage" subtitle="Gemini calls that use Google Search, per day. Only Rain OS staff can see this page." />
       <div className={styles.kpis}>
         <Kpi label="Today" value={today ? today.total.toLocaleString() : '0'} note={`of ${data.freePerDay.toLocaleString()} free a day`} />
         <Kpi label="Busiest day (30 days)" value={peak.toLocaleString()} note={peak > data.freePerDay ? 'over the free allowance' : `${Math.round((peak / data.freePerDay) * 100)}% of the free allowance`} />

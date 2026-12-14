@@ -64,7 +64,7 @@ const problems = [
     highlight: true,
   },
   {
-    label: 'The rain OS approach',
+    label: 'The Rain OS approach',
     body: 'Score your product pages against the 5 AI shopping signals AI assistants actually check. Fix what\'s missing. Get recommended.',
     dim: false,
   },
@@ -114,7 +114,7 @@ export default function ProductSellers() {
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                AI shopping assistants can only recommend products they can read. rain OS checks your pricing, variants and availability, and shows what to fix.
+                AI shopping assistants can only recommend products they can read. Rain OS checks your pricing, variants and availability, and shows what to fix.
               </p>
             </motion.div>
 
@@ -295,7 +295,7 @@ export default function ProductSellers() {
             >
               <div className="text-center mb-10">
                 <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
-                  What rain OS checks that no one else does
+                  What Rain OS checks that no one else does
                 </h2>
               </div>
               <div className="bg-surface/40 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm">
@@ -303,7 +303,7 @@ export default function ProductSellers() {
                   <div className="p-5 font-bold text-white text-sm">Signal</div>
                   <div className="p-5 font-bold text-neutral-400 text-center text-sm">Standard SEO</div>
                   <div className="p-5 font-bold text-center text-sm border-x border-white/5" style={{ color: '#e5e5e5', background: 'rgba(255,255,255,0.05)' }}>
-                    rain OS
+                    Rain OS
                   </div>
                 </div>
                 {comparisons.map((f, i) => (

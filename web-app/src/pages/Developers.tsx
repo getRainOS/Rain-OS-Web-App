@@ -158,7 +158,7 @@ export default function Developers() {
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. rain OS scores your README, API references, and docs site against what actually earns a citation, so you stop losing traffic you already earned.
+                Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. Rain OS scores your README, API references, and docs site against what actually earns a citation, so you stop losing traffic you already earned.
               </p>
             </motion.div>
 
@@ -227,7 +227,7 @@ export default function Developers() {
               {[
                 { label: 'The old assumption', body: 'Developers read docs. Write them clearly and people will find them via search.', dim: true },
                 { label: 'What\'s changed', body: 'Vibe coders ask AI first — Cursor, Bolt, Lovable, Claude. AI reads your docs and cites what it understands. Bad docs = invisible products.', highlight: true },
-                { label: 'The rain OS approach', body: 'Score your README, API docs, and guides for AI readability. Fix structure, clarity, and snippet quality. Become the source AI points developers to.', dim: false },
+                { label: 'The Rain OS approach', body: 'Score your README, API docs, and guides for AI readability. Fix structure, clarity, and snippet quality. Become the source AI points developers to.', dim: false },
               ].map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -269,7 +269,7 @@ export default function Developers() {
                 Four core pillars, weighted equally, for developer docs.
               </h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
-                rain OS scores your docs using the same pillar scoring that powers all our analyses. For developer content, the scoring is tuned so structure and authority count most — exactly what AI needs to cite your README, API docs, and guides.
+                Rain OS scores your docs using the same pillar scoring that powers all our analyses. For developer content, the scoring is tuned so structure and authority count most — exactly what AI needs to cite your README, API docs, and guides.
               </p>
             </motion.div>
 

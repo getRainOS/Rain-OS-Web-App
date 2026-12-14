@@ -1032,7 +1032,7 @@ export default function Dashboard() {
                     </span>
                     <span className={styles.analysisDate}>{timeAgo(item.analyzed_at)}</span>
                     <a
-                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I scored ${item.overall_score ?? '—'}/100 on rain OS for ${item.title || item.url || 'my content'}. How does yours rank?`)}&url=${encodeURIComponent(window.location.origin + '/analyze')}`}
+                      href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I scored ${item.overall_score ?? '—'}/100 on Rain OS for ${item.title || item.url || 'my content'}. How does yours rank?`)}&url=${encodeURIComponent(window.location.origin + '/analyze')}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Share to X"

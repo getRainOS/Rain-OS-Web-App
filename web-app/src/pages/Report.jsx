@@ -160,7 +160,7 @@ export default function Report() {
 
             {view.pillars.length > 0 && (
               <Exhibit n={1} title={`Scores by area: ${view.pillars.filter(p => p.score < STRONG).length ? `${view.pillars.filter(p => p.score < STRONG).length} of ${view.pillars.length} areas score below ${STRONG}` : `all ${view.pillars.length} areas score ${STRONG} or above`}`}
-                source={`Source: rain OS analysis of ${view.latest.url || view.latest.title || subject.name}, ${day(view.latest.analyzed_at)}. Dashed line marks ${STRONG}, the threshold we treat as strong.`}>
+                source={`Source: Rain OS analysis of ${view.latest.url || view.latest.title || subject.name}, ${day(view.latest.analyzed_at)}. Dashed line marks ${STRONG}, the threshold we treat as strong.`}>
                 <div className={styles.bars}>
                   {[...view.pillars].sort((a, b) => b.score - a.score).map(p => (
                     <div key={p.key} className={styles.barRow}>
@@ -178,7 +178,7 @@ export default function Report() {
 
             {view.sources.total > 0 && (
               <Exhibit n={2} title={`Where AI gets its answers: ${view.sources.types[0].label.toLowerCase()} lead${view.sources.ownCitations ? `, your own site supplies ${Math.round(view.sources.ownShare * 100)}%` : ', your own site is not among them'}`}
-                source={`Source: sources cited in ${view.citations.length} AI answers checked by rain OS (${[...new Set(view.citations.map(c => engineName(c.engine)))].join(', ')}). Share of all sources cited.`}>
+                source={`Source: sources cited in ${view.citations.length} AI answers checked by Rain OS (${[...new Set(view.citations.map(c => engineName(c.engine)))].join(', ')}). Share of all sources cited.`}>
                 <div className={styles.bars}>
                   {view.sources.ownCitations > 0 && (
                     <div className={styles.barRow}>

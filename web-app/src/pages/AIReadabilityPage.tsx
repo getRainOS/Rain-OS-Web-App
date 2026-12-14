@@ -5,7 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 
-// AI visibility: what it is, what it depends on, and how rain OS measures it.
+// AI visibility: what it is, what it depends on, and how Rain OS measures it.
 // AI Readability is named only where it is one of the pillars.
 
 const PILLARS = [
@@ -61,7 +61,7 @@ export default function AIReadabilityPage() {
             Make your business easy for AI to find and use
           </h1>
           <p className="mb-6 text-lg leading-relaxed text-neutral-400">
-            AI chatbots read your pages before they answer. If your pages are clear, structured and easy to quote from, the AI can understand what you offer. rain OS measures how readable your pages are, shows where they fall short, and tells you what to change.
+            AI chatbots read your pages before they answer. If your pages are clear, structured and easy to quote from, the AI can understand what you offer. Rain OS measures how readable your pages are, shows where they fall short, and tells you what to change.
           </p>
         </motion.div>
       </div>
@@ -70,7 +70,7 @@ export default function AIReadabilityPage() {
         <section>
           <h2 className="mb-3 text-xl font-semibold text-white">What we measure</h2>
           <p className="leading-relaxed text-neutral-400">
-            AI readability is how easily an AI can find, understand and use your pages. rain OS scores it on four core pillars, and you can act on the result at your next analysis. Readability is what you control; the pillars show where to improve it.
+            AI readability is how easily an AI can find, understand and use your pages. Rain OS scores it on four core pillars, and you can act on the result at your next analysis. Readability is what you control; the pillars show where to improve it.
           </p>
         </section>
 
@@ -87,7 +87,7 @@ export default function AIReadabilityPage() {
           <h2 className="mb-3 text-xl font-semibold text-white">From mention to citation</h2>
           <ul className="space-y-4 leading-relaxed text-neutral-400">
             <li><span className="font-medium text-white">Mentioned:</span> the AI names your business in its answer, without linking to one of your pages. A mention often comes first.</li>
-            <li><span className="font-medium text-white">Cited:</span> the AI links to one of your pages as a source for what it says. Mentions and citations go together, so rain OS tracks both.</li>
+            <li><span className="font-medium text-white">Cited:</span> the AI links to one of your pages as a source for what it says. Mentions and citations go together, so Rain OS tracks both.</li>
             <li><span className="font-medium text-white">Recommended:</span> the AI names you as a good choice when someone asks what to buy, hire or use.</li>
           </ul>
         </section>
@@ -127,7 +127,7 @@ export default function AIReadabilityPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">How rain OS measures it</h2>
+          <h2 className="mb-3 text-xl font-semibold text-white">How Rain OS measures it</h2>
           <div className="space-y-3">
             {MEASURES.map(m => (
               <div key={m.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">

@@ -152,7 +152,7 @@ export default function VibeCoders() {
                   highlight: true,
                 },
                 {
-                  label: 'The rain OS fix',
+                  label: 'The Rain OS fix',
                   body: 'Connect your repo or URL, scan in seconds, get a score, then copy a platform-specific prompt. Paste it back into your vibe builder and let AI fix what AI broke.',
                   dim: false,
                 },
@@ -252,7 +252,7 @@ export default function VibeCoders() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside rain OS</span>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Built for people who ship fast</h2>
               <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
                 You already watch your build's deploy logs. This is the same instinct, pointed at whether AI can actually read what you shipped — real trendlines, not a vibe check.
@@ -273,7 +273,7 @@ export default function VibeCoders() {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/dashboard</span>
               </div>
-              <img src="/screenshots/dashboard-chart.png" alt="rain OS pillar breakdown dashboard showing Structure, Digital Authority, Conversion Readiness, and Easy to Quote trendlines" className="w-full block" />
+              <img src="/screenshots/dashboard-chart.png" alt="Rain OS pillar breakdown dashboard showing Structure, Digital Authority, Conversion Readiness, and Easy to Quote trendlines" className="w-full block" />
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
@@ -291,7 +291,7 @@ export default function VibeCoders() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                   <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/citation-monitor</span>
                 </div>
-                <img src="/screenshots/citation-map.png" alt="rain OS citation map showing which countries AI tools are citing your domain from" className="w-full block" />
+                <img src="/screenshots/citation-map.png" alt="Rain OS citation map showing which countries AI tools are citing your domain from" className="w-full block" />
               </motion.div>
 
               <motion.div

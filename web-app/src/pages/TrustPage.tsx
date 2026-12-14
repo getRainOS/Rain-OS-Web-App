@@ -7,7 +7,7 @@ const LAST_UPDATED = 'October 17, 2026';
 // Every statement here is checked against the code and our hosting setup.
 // Update this page whenever a provider, a storage rule or a control changes.
 const GLANCE = [
-  { title: 'Encrypted in transit', body: 'Every request to rain OS and its API travels over HTTPS.' },
+  { title: 'Encrypted in transit', body: 'Every request to Rain OS and its API travels over HTTPS.' },
   { title: 'Passwords are never stored', body: 'Only a salted scrypt hash is kept, so a password cannot be read back, even by us.' },
   { title: 'Keys and tokens protected', body: 'API keys are stored hashed. GitHub access tokens are encrypted with AES-256 before they are saved.' },
   { title: 'Not used for training', body: 'We do not use your content to train AI models.' },
@@ -18,8 +18,8 @@ const PROVIDERS = [
   ['cloro', 'Runs the ChatGPT visibility checks: asks ChatGPT your question and returns the answer and its sources.', 'The question being checked and the location chosen for it'],
   ['DataForSEO', 'Runs the Google AI Overviews, AI Mode, Perplexity and Claude checks, and Google Business Profile, review and Maps lookups.', 'The question being checked, the location chosen for it, and your business name for local lookups'],
   ['Google (sign-in)', 'Optional “Continue with Google” sign-in.', 'Your Google account email and name'],
-  ['Railway', 'Runs the rain OS API and hosts our Postgres database. App servers run in Railway’s US West region.', 'Your account and saved results'],
-  ['Vercel', 'Serves the rain OS website and app.', 'Standard web request data'],
+  ['Railway', 'Runs the Rain OS API and hosts our Postgres database. App servers run in Railway’s US West region.', 'Your account and saved results'],
+  ['Vercel', 'Serves the Rain OS website and app.', 'Standard web request data'],
   ['Supabase', 'Handles sign-in sessions.', 'Your email and sign-in details'],
   ['Stripe', 'Processes payments. We never see your full card number.', 'Billing details'],
   ['Resend', 'Sends account and alert emails.', 'Your email address and the email content'],
