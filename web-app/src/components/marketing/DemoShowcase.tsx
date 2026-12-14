@@ -181,7 +181,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                 {idx === 0 && (
                   <>
                     <h3 className="text-2xl font-semibold text-white mb-4 leading-snug">Your Bolt app is invisible to AI — here's why</h3>
-                    <p className="text-neutral-400 leading-relaxed mb-6">Connect your GitHub repo and rain OS reads the actual source files your AI tool generated. Most vibe-coded apps score below 40 before optimization — missing llms.txt, no schema, JS-only rendering.</p>
+                    <p className="text-neutral-400 leading-relaxed mb-6">Connect your GitHub repo and Rain OS reads the actual source files your AI tool generated. Most vibe-coded apps score below 40 before optimization — missing llms.txt, no schema, JS-only rendering.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <AlertTriangle className="w-5 h-5 text-white shrink-0" />
                       <span className="text-sm text-white">3 critical AEO gaps found in source</span>
@@ -191,7 +191,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                 {idx === 1 && (
                   <>
                     <h3 className="text-2xl font-semibold text-white mb-4 leading-snug">Same repo. Fixed in one pass. Score jumped 58 points.</h3>
-                    <p className="text-neutral-400 leading-relaxed mb-6">After acting on rain OS recommendations — adding llms.txt, schema markup, and a static HTML fallback — the same Bolt app went from invisible to highly citable.</p>
+                    <p className="text-neutral-400 leading-relaxed mb-6">After acting on Rain OS recommendations — adding llms.txt, schema markup, and a static HTML fallback — the same Bolt app went from invisible to highly citable.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
                       <span className="text-sm text-white">All critical gaps resolved</span>
@@ -201,7 +201,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                 {idx === 2 && (
                   <>
                     <h3 className="text-2xl font-semibold text-white mb-4 leading-snug">Scan any live URL and see every technical AEO signal</h3>
-                    <p className="text-neutral-400 leading-relaxed mb-6">Paste a URL and rain OS fetches the raw HTML — the same way AI crawlers see it. Surface missing schema, robots issues, open graph gaps, and llms.txt status in seconds.</p>
+                    <p className="text-neutral-400 leading-relaxed mb-6">Paste a URL and Rain OS fetches the raw HTML — the same way AI crawlers see it. Surface missing schema, robots issues, open graph gaps, and llms.txt status in seconds.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <Zap className="w-5 h-5 text-white shrink-0" />
                       <span className="text-sm text-white">2 fixable issues found — score impact: +18pts</span>
@@ -244,7 +244,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
                     <span className="flex h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: data.modeColor }} />
-                    <span className="text-xs font-semibold text-neutral-400">rain OS Analysis</span>
+                    <span className="text-xs font-semibold text-neutral-400">Rain OS Analysis</span>
                   </div>
                   <AnimatePresence mode="wait">
                     <motion.div

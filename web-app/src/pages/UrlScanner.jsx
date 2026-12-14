@@ -125,7 +125,7 @@ function buildFixPrompt(platform, recommendations, url, overallScore) {
     .filter(r => typeof r === 'object' && r !== null && r.artifact)
     .map(r => `${r.artifact.filename || r.artifact.type}:\n${r.artifact.content}`);
 
-  const scoreNote = overallScore ? `Current rain OS AI Readability Score: ${overallScore}/100.` : '';
+  const scoreNote = overallScore ? `Current Rain OS AI Readability Score: ${overallScore}/100.` : '';
 
   const prompt = `You are the AI assistant inside ${platformName}. I have a site at ${url || 'this URL'} that I built with your platform.
 
@@ -431,7 +431,7 @@ export default function UrlScanner() {
               <p className={styles.resultsUrl}>{result.url || url}</p>
             </div>
             <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I scanned ${result.url || url} on rain OS and scored ${overall ?? '—'}/100 for AI readability.`)}
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I scanned ${result.url || url} on Rain OS and scored ${overall ?? '—'}/100 for AI readability.`)}
 &url=${encodeURIComponent(window.location.origin + '/url-scanner')}`}
               target="_blank"
               rel="noopener noreferrer"

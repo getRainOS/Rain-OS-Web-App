@@ -150,7 +150,7 @@ export default function ContentWriters() {
               </h1>
 
               <p className="w-0 min-w-full text-neutral-400 text-base md:text-lg font-normal leading-relaxed">
-                rain OS shows you what to change so your writing is easier for AI to find and use, then checks whether AI is citing or mentioning you for the questions that matter.
+                Rain OS shows you what to change so your writing is easier for AI to find and use, then checks whether AI is citing or mentioning you for the questions that matter.
               </p>
               </div>
             </motion.div>
@@ -225,7 +225,7 @@ export default function ContentWriters() {
               {[
                 { n: '01', label: 'The old approach', body: 'Optimize for keyword rankings. Wait for traffic. Hope it converts.', dim: true },
                 { n: '02', label: 'What\'s changed', body: 'AI answers questions directly. The sources it cites get the traffic — everything else is invisible.' },
-                { n: '03', label: 'The rain OS approach', body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
+                { n: '03', label: 'The Rain OS approach', body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
               ].map((c, i) => (
                 <motion.div
                   key={c.label}

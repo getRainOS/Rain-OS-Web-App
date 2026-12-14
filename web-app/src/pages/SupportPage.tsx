@@ -48,7 +48,7 @@ const faqGroups = [
         a: 'First, check that you are copying the full key without extra spaces. If the issue persists, try signing out and back in on the web app — your key is shown fresh on the Settings page. If you still cannot authenticate, email support@getrainos.com with your account email and we will look it up within one business day.',
       },
       {
-        q: 'Can I try rain OS before paying?',
+        q: 'Can I try Rain OS before paying?',
         a: 'Yes. The trial includes 5 analyses in total across Content Optimizer, URL Scanner, and Repo Analysis. No credit card is required to start. You can also use the live demo on the homepage (no sign-in required) to see how the scoring works before creating an account.',
       },
     ],

@@ -21,10 +21,10 @@ export const HybridFuture = () => {
           <div className="mb-14 max-w-2xl text-center">
             <h2 className="mb-4 text-3xl font-semibold text-white md:text-5xl">Write for people and for machines</h2>
             <p className="leading-relaxed text-neutral-400">
-              AI tools read your page for facts, names and reasoning before they cite it. rain OS shows what to change so it reads well to machines and people.
+              AI tools read your page for facts, names and reasoning before they cite it. Rain OS shows what to change so it reads well to machines and people.
             </p>
             <p className="mt-4 leading-relaxed text-neutral-400">
-              Good AI-readable content is good SEO. rain OS covers what keyword tools miss.
+              Good AI-readable content is good SEO. Rain OS covers what keyword tools miss.
             </p>
           </div>
 
@@ -88,7 +88,7 @@ export const HybridFuture = () => {
               className="relative z-30 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-white/25"
               style={{ background: 'radial-gradient(circle at 50% 30%, #3a3a3a, #0a0a0a 75%)', boxShadow: '0 0 40px rgba(255,255,255,0.18), inset 0 1px 0 rgba(255,255,255,0.12)' }}
             >
-              <span className="text-sm font-bold leading-none text-white">rain OS</span>
+              <span className="text-sm font-bold leading-none text-white">Rain OS</span>
               <div className="my-1.5 h-px w-10 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
               <Sparkles className="h-3.5 w-3.5 text-white" />
             </div>
@@ -110,7 +110,7 @@ export const HybridFuture = () => {
           
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="card-gradient rounded-3xl p-8 hover:border-white/30 transition-all">
             <Shield className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-4">The rain OS Standard</h3>
+            <h3 className="text-2xl font-bold text-white mb-4">The Rain OS Standard</h3>
             <p className="text-neutral-400 leading-relaxed">We bridge the gap. We check that your content is structured for AI extraction, and show what to fix, while keeping the traditional SEO benefits.</p>
           </motion.div>
         </div>
@@ -244,7 +244,7 @@ export const FeatureGrid = () => {
         <div className="text-center mb-16">
           <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Under the Hood</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Deeper signals we check</h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto">rain OS also checks signals that sit beneath the four pillars, from how clearly each sentence states a fact to how well your content matches the questions people ask.</p>
+          <p className="text-neutral-400 max-w-2xl mx-auto">Rain OS also checks signals that sit beneath the four pillars, from how clearly each sentence states a fact to how well your content matches the questions people ask.</p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -336,7 +336,7 @@ export const ReadabilityIntelligence = () => {
               
               <div>
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-white font-medium">rain OS Optimized (Facts)</span>
+                  <span className="text-white font-medium">Rain OS Optimized (Facts)</span>
                   <span className="text-white font-mono font-bold">98% confidence</span>
                 </div>
                 <div className="w-full bg-white/5 rounded-full h-2 mb-2 relative">
@@ -378,7 +378,7 @@ export const ReadabilityIntelligence = () => {
             </div>
 
             <div className="w-32 h-32 bg-white rounded-full flex flex-col items-center justify-center z-10">
-              <span className="font-bold text-midnight text-lg">rain OS</span>
+              <span className="font-bold text-midnight text-lg">Rain OS</span>
               <div className="w-12 h-px bg-neutral-200 my-2" />
               <Sparkles className="w-5 h-5 text-white" />
             </div>
@@ -411,7 +411,7 @@ export const ComparisonTable = () => {
             <div className="grid grid-cols-3 border-b border-white/10 bg-white/5">
               <div className="p-6 font-bold text-white">Feature</div>
               <div className="p-6 font-bold text-neutral-400 text-center">Traditional SEO</div>
-              <div className="p-6 font-bold text-white text-center bg-white/5 border-x border-white/5">rain OS</div>
+              <div className="p-6 font-bold text-white text-center bg-white/5 border-x border-white/5">Rain OS</div>
             </div>
             
             {features.map((f, i) => (
@@ -445,7 +445,7 @@ export const Pricing = () => {
     {
       plan: "Free", price: "$0", checkCount: "5 analyses to start",
       accentColor: "#a3a3a3",
-      description: "Try rain OS and see how AI reads your content — no credit card needed.",
+      description: "Try Rain OS and see how AI reads your content — no credit card needed.",
       buttonText: "Get Started",
       features: [
         { label: "Content Optimizer", included: true },
@@ -700,7 +700,7 @@ export const ThreeModesSection = ({ onGetStarted }: { onGetStarted?: () => void 
             </span>
           </h2>
           <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
-            Whatever you built and wherever it lives — rain OS has the right tool. Each mode surfaces different signals, so use all three for complete coverage.
+            Whatever you built and wherever it lives — Rain OS has the right tool. Each mode surfaces different signals, so use all three for complete coverage.
           </p>
         </motion.div>
 
@@ -773,7 +773,7 @@ export const AIRewriteTools = () => {
         <div className="text-center mb-12">
           <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Built-in tools</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4">Fix it without leaving the dashboard</h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto">Don&apos;t just see the problem. rain OS gives you one-click AI tools to rewrite, improve, and optimize the exact issues your score flags.</p>
+          <p className="text-neutral-400 max-w-2xl mx-auto">Don&apos;t just see the problem. Rain OS gives you one-click AI tools to rewrite, improve, and optimize the exact issues your score flags.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {[
@@ -855,7 +855,7 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
             AI-generated sites have a blind spot: the rendered page looks fine, but the source is missing the signals that AI search engines actually look for — no llms.txt, no schema, JS-rendered content that crawlers can't parse.
           </p>
           <p className="text-sm text-neutral-500 leading-relaxed">
-            Connect your GitHub repo and rain OS reads your actual source files — README, package.json, robots.txt, index.html — and gives you a full AEO score at the code level. No URL parsing. No guessing. The real thing.
+            Connect your GitHub repo and Rain OS reads your actual source files — README, package.json, robots.txt, index.html — and gives you a full AEO score at the code level. No URL parsing. No guessing. The real thing.
           </p>
         </div>
 

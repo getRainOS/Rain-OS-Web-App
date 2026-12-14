@@ -8,14 +8,14 @@ const sections = [
   {
     title: 'Acceptance of Terms',
     body: [
-      'By creating an account or using the rain OS service (the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, do not use the Service.',
+      'By creating an account or using the Rain OS service (the "Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree, do not use the Service.',
       'We may update these Terms at any time. Continued use of the Service after changes are posted constitutes your acceptance of the revised Terms. We will notify you of material changes by email.',
     ],
   },
   {
     title: 'Description of Service',
     body: [
-      'rain OS provides Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) analysis tools that score your content, URLs, and source code repositories for AI readability, citation authority, and conversion readiness.',
+      'Rain OS provides Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) analysis tools that score your content, URLs, and source code repositories for AI readability, citation authority, and conversion readiness.',
       'The Service is offered as a web application at getrainos.com. These Terms apply to all clients and access methods.',
     ],
   },
@@ -41,7 +41,7 @@ const sections = [
     title: 'Content You Submit',
     body: [
       'You retain full ownership of any content you submit to the Service for analysis.',
-      'By submitting content, you grant rain OS a limited, non-exclusive, royalty-free license to process that content solely for the purpose of returning analysis results to you.',
+      'By submitting content, you grant Rain OS a limited, non-exclusive, royalty-free license to process that content solely for the purpose of returning analysis results to you.',
       'We do not claim ownership of your content, use it for training AI models, or share it with third parties beyond what is described in our Privacy Policy.',
       'You are solely responsible for ensuring that any content you submit does not violate applicable law or the intellectual property rights of others.',
       'You may not submit content that is unlawful, harmful, or intended to facilitate illegal activity.',
@@ -73,7 +73,7 @@ const sections = [
   {
     title: 'Limitation of Liability',
     body: [
-      'To the fullest extent permitted by law, rain OS and its affiliates, officers, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of revenue, loss of data, or loss of business opportunity, arising out of or relating to your use of the Service.',
+      'To the fullest extent permitted by law, Rain OS and its affiliates, officers, employees, and agents shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of revenue, loss of data, or loss of business opportunity, arising out of or relating to your use of the Service.',
       'Our total liability to you for any claim arising out of or relating to these Terms or the Service, regardless of the form of the action, shall not exceed the amount you paid us in the twelve months preceding the claim.',
     ],
   },
@@ -117,7 +117,7 @@ export default function TermsOfService() {
           <h1 className="text-4xl md:text-5xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Terms of Service</h1>
           <p className="text-neutral-500 text-sm">Last updated: {LAST_UPDATED}</p>
           <p className="text-neutral-400 mt-4 leading-relaxed">
-            Please read these Terms carefully before using rain OS. They govern your access to and use of our analysis
+            Please read these Terms carefully before using Rain OS. They govern your access to and use of our analysis
             tools, API, and all other parts of the Service.
           </p>
         </div>

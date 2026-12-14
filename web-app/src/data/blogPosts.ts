@@ -34,7 +34,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '5 min read',
     category: 'Industry',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `Google has started showing site owners how often people click through to their pages from AI summaries. Until now it has shared impressions, which show how often a page appears in AI features. The new click data shows what happens after that.
 
@@ -60,9 +60,9 @@ The clearest pattern is intent. Queries that lead to a purchase, a discount or a
 
 Google's search chief, Liz Reid, has said that some information is becoming a commodity in AI search. Her example was "the millionth page on how to tie a tie." Blogs and reference sites that depend on advertising face the biggest risk. A food blogger told Business Insider she opted out of AI features after her traffic fell about 30% over several months, and she said the clicks she had from them were small.
 
-**What rain OS can and cannot tell you**
+**What Rain OS can and cannot tell you**
 
-rain OS tracks whether AI names your business or links to your pages, and how it describes you. We do not yet track clicks from Google's AI features. We also cannot promise that improving your pages will bring clicks back. Each AI tool decides what to show, so we show you what it actually said, check by check.
+Rain OS tracks whether AI names your business or links to your pages, and how it describes you. We do not yet track clicks from Google's AI features. We also cannot promise that improving your pages will bring clicks back. Each AI tool decides what to show, so we show you what it actually said, check by check.
 
 **What to do with this**
 
@@ -83,13 +83,13 @@ Based on reporting by Business Insider (Hugh Langley) and Google's published blo
     readTime: '4 min read',
     category: 'Education',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `When people talk about getting found by AI, three terms come up: readability, mentions and citations. They describe different things, and it helps to keep them apart.
 
 **AI readability is what you can improve**
 
-AI readability is how easily an AI can find, understand and use your pages. Clear headings, direct answers, specific facts and structured data all make a page more readable. rain OS scores this on four core pillars and shows what to fix. You can act on the result at your next analysis.
+AI readability is how easily an AI can find, understand and use your pages. Clear headings, direct answers, specific facts and structured data all make a page more readable. Rain OS scores this on four core pillars and shows what to fix. You can act on the result at your next analysis.
 
 **Mentions and citations are what AI does with your pages**
 
@@ -97,7 +97,7 @@ A **mention** is when an AI names your business in an answer, without linking to
 
 A **citation** is when an AI links to one of your pages as a source.
 
-These depend on the AI tool and the question, so you cannot set them directly. rain OS tracks them over time, so you can see whether they change. Each check is a snapshot of one answer.
+These depend on the AI tool and the question, so you cannot set them directly. Rain OS tracks them over time, so you can see whether they change. Each check is a snapshot of one answer.
 
 **Recommendations are the strongest form of mention**
 
@@ -105,7 +105,7 @@ Sometimes an AI names you as the choice: "for a plumber in Austin, try Brightsid
 
 **Why they are kept apart**
 
-Readability is something you control, and rain OS measures it directly. Mentions and citations are outside your control, and they move more slowly and less predictably. Treating one as proof of the other would be misleading, so rain OS reports them separately.
+Readability is something you control, and Rain OS measures it directly. Mentions and citations are outside your control, and they move more slowly and less predictably. Treating one as proof of the other would be misleading, so Rain OS reports them separately.
 
 **What we cannot promise**
 
@@ -120,7 +120,7 @@ Better readability improves your chances of being mentioned or cited. It does no
     readTime: '4 min read',
     category: 'Education',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `When an AI answers a question, your business can show up in two different ways. People often use the words interchangeably, but they are not the same.
 
@@ -136,9 +136,9 @@ A mention puts your name in front of someone who is asking. A citation also send
 
 If an AI already names your business, it has found your business useful enough to talk about. Turning that into a citation usually depends on whether your pages make the specific fact easy to use: a clear price, a stated licence, a product page with its warranty, or a docs page that explains a setup step.
 
-**How rain OS tracks both**
+**How Rain OS tracks both**
 
-rain OS asks each AI the questions you choose and records two things: whether your business is mentioned, and whether one of your pages is cited. These are snapshots. Each check shows what an AI said at that time, and answers can change from one check to the next.
+Rain OS asks each AI the questions you choose and records two things: whether your business is mentioned, and whether one of your pages is cited. These are snapshots. Each check shows what an AI said at that time, and answers can change from one check to the next.
 
 **What we cannot promise**
 
@@ -147,13 +147,13 @@ Better pages improve your chances of being mentioned or cited. They do not guara
   {
     slug: 'what-is-google-search-grounding',
     audience: 'everyone',
-    title: 'What Is Google Search Grounding? (And Why rain OS Is Built Around It)',
+    title: 'What Is Google Search Grounding? (And Why Rain OS Is Built Around It)',
     subtitle: 'Grounding is how Gemini checks live Google Search before it answers. Here is what that means for anyone trying to be found.',
     date: '2026-09-19',
     readTime: '4 min read',
     category: 'AI Search',
     image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Ask Gemini a question about a business and it does not always answer from memory. Often it goes and checks Google Search first, then writes its answer from what it finds. That step is called Google Search grounding.
 
@@ -165,7 +165,7 @@ A language model on its own answers from what it learned in training. That knowl
 
 If Gemini is grounded in Google Search, then the pages Google can find, read and trust are the pages Gemini can cite. Google AI Overviews are built on closely related technology, though there is no public tool that lets anyone check that exact product directly. The practical takeaway is the same either way: a page that is clear, well structured and easy for Google to index gives AI answers something solid to work with.
 
-**Why rain OS is built around it**
+**Why Rain OS is built around it**
 
 We check real Google Search grounding, not a simulation. Is AI Citing Me? asks Gemini about the topics you care about and shows whether it cites your brand, using live search data.
 
@@ -192,9 +192,9 @@ Run your most important page through the Content Optimizer, then use Is AI Citin
     readTime: '6 min read',
     category: 'Progressive Tech',
     image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
-    body: `When we started rain OS, we had one conviction: the shift to AI-powered search should not leave anyone behind.
+    body: `When we started Rain OS, we had one conviction: the shift to AI-powered search should not leave anyone behind.
 
 Search engines are changing. People no longer type keywords and click links. They ask ChatGPT, Perplexity, and Gemini questions in plain language — and those systems answer directly, often without ever sending a visitor to the source website.
 
@@ -204,7 +204,7 @@ This is a seismic shift. For creators, small businesses, nonprofits, and indepen
 
 AI readability is not a luxury for enterprise marketing teams. It is a basic requirement for anyone who wants their ideas, products, or services to be discoverable in the age of conversational search. A local bakery, a solo developer writing documentation, a teacher publishing lesson plans — all of them deserve to be found when someone asks an AI for help.
 
-That is why rain OS exists. We are building the infrastructure that makes AI optimization accessible to everyone, regardless of budget, technical skill, or team size. Our free tier gives you real analysis. Our pricing scales with your growth, not your desperation.
+That is why Rain OS exists. We are building the infrastructure that makes AI optimization accessible to everyone, regardless of budget, technical skill, or team size. Our free tier gives you real analysis. Our pricing scales with your growth, not your desperation.
 
 The internet was supposed to level the playing field. AI search can do the same — but only if the tools to compete are open, fair, and built for real people.`
   },
@@ -217,7 +217,7 @@ The internet was supposed to level the playing field. AI search can do the same 
     readTime: '5 min read',
     category: 'Philosophy',
     image: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `There is a dangerous assumption in tech: that complexity is a feature, and that only those who understand the complexity deserve the reward.
 
@@ -225,7 +225,7 @@ We reject that assumption entirely.
 
 Every day, millions of people create value on the internet. They write. They build. They serve their communities. They do not need to be SEO experts, structured data wizards, or prompt engineers to deserve to be found. They need tools that translate the complexity of AI search into clear, actionable guidance.
 
-That is the principle behind every feature we build at rain OS.
+That is the principle behind every feature we build at Rain OS.
 
 When you paste your content into our analyzer, you do not get a wall of technical metrics. You get a score, a breakdown of what matters, and specific recommendations written in plain English. When you scan your URL, you learn whether AI can read your page — not whether you passed some obscure crawler test.
 
@@ -244,7 +244,7 @@ If you are a developer, a writer, a shop owner, or a nonprofit organizer — thi
     readTime: '7 min read',
     category: 'Education',
     image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `Search is no longer a list of links. It is a conversation.
 
@@ -263,7 +263,7 @@ AI models are trained on the entire web. They know which sources are reliable. T
 **3. Conversational queries are the new keywords.**
 People ask *"Why does my sourdough collapse?"* not *"sourdough collapse troubleshooting."* Your content needs to match the way real humans ask questions.
 
-At rain OS, we built our scoring system around these realities. Our pillars — Structure, Digital Authority, Conversion Readiness, Easy to Quote, and the lane pillar for sellers and local businesses (Product Discoverability or Local Presence) — are designed to measure exactly what AI systems look for.
+At Rain OS, we built our scoring system around these realities. Our pillars — Structure, Digital Authority, Conversion Readiness, Easy to Quote, and the lane pillar for sellers and local businesses (Product Discoverability or Local Presence) — are designed to measure exactly what AI systems look for.
 
 If you want to be the answer, you need to optimize for the engine that delivers answers.`
   },
@@ -276,7 +276,7 @@ If you want to be the answer, you need to optimize for the engine that delivers 
     readTime: '6 min read',
     category: 'Local SEO',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `The local search game is changing fast.
 
@@ -300,7 +300,7 @@ Reviews still matter, but AI also looks for response patterns, years in business
 **Signal 4: Availability and action**
 AI favors businesses that make it easy to act. Click-to-call links, online booking, emergency service mentions, and clear service areas all increase the chance you get cited.
 
-At rain OS, we built our local business scoring lane specifically for this new reality. It scores Local Presence as one of five equally weighted pillars, because trust and findability signals matter a great deal in local search. It checks for NAP consistency, schema completeness, and pricing clarity — the exact things AI models look for when recommending a local service.
+At Rain OS, we built our local business scoring lane specifically for this new reality. It scores Local Presence as one of five equally weighted pillars, because trust and findability signals matter a great deal in local search. It checks for NAP consistency, schema completeness, and pricing clarity — the exact things AI models look for when recommending a local service.
 
 The businesses that adapt to AI search now will own local discovery for the next decade.`
   },
@@ -313,7 +313,7 @@ The businesses that adapt to AI search now will own local discovery for the next
     readTime: '8 min read',
     category: 'Trends',
     image: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `Google now answers many searches directly on the results page, often before a single link is shown.
 
@@ -338,22 +338,22 @@ The threat is clear: if AI answers the question without ever sending a user to y
 - Content that requires navigation to understand
 - Generic rewrites of content that already exists
 
-The shift to conversational search is not coming. It is here. rain OS helps you measure how ready your content is for this new world — and tells you exactly what to fix.`
+The shift to conversational search is not coming. It is here. Rain OS helps you measure how ready your content is for this new world — and tells you exactly what to fix.`
   },
   {
     slug: 'translation-vs-interpretation',
     audience: 'writers',
     title: 'Translation vs. Interpretation: Why Your Content Needs Both to Survive the AI Era',
-    subtitle: 'Understanding the difference between translation and interpretation is the key to understanding what rain OS does, why it works, and why optimizing for AI readability is not optional.',
+    subtitle: 'Understanding the difference between translation and interpretation is the key to understanding what Rain OS does, why it works, and why optimizing for AI readability is not optional.',
     date: '2026-05-28',
     readTime: '12 min read',
     category: 'Strategy',
     image: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Product',
     body: `There is an ancient and important distinction in linguistics that most people collapse into a single idea without realizing it. Translation and interpretation are not the same thing. They never were. And in the age of AI-powered search, that distinction has never mattered more — not just for linguists, but for every business that publishes content online and expects an AI to surface it accurately.
 
-Understanding the difference between these two acts is the key to understanding what rain OS does, why it works, and why optimizing for AI readability is not optional if you want your content to reach the people who are actively searching for it.
+Understanding the difference between these two acts is the key to understanding what Rain OS does, why it works, and why optimizing for AI readability is not optional if you want your content to reach the people who are actively searching for it.
 
 **The Oldest Profession in Communication**
 
@@ -385,13 +385,13 @@ When those signals are weak, noisy, or absent, the LLM either ignores your conte
 
 Your content is always being translated before it is interpreted. The question is whether it's translatable.
 
-**rain OS Is Your Translation Layer**
+**Rain OS Is Your Translation Layer**
 
-This is precisely what rain OS was built to do.
+This is precisely what Rain OS was built to do.
 
 We are not in the interpretation business. That is the LLM's job, and frankly, modern AI systems are extraordinarily good at it. You do not need to compete with that capability. You need to feed it.
 
-rain OS is the translation layer between your content and the AI that will interpret it.
+Rain OS is the translation layer between your content and the AI that will interpret it.
 
 We analyze your content across the pillars that matter for your lane — Structure, Digital Authority, Conversion Readiness, Easy to Quote, and one lane pillar for sellers and local businesses — not because these are arbitrary checkboxes, but because each one corresponds to a dimension of translatability. Each one asks: can an AI system read this content clearly, understand what it means, trust what it says, surface it in search, and retrieve it when it's relevant?
 
@@ -417,7 +417,7 @@ Here's the thing: the interpreter cannot do their job without the translator. If
 
 That is what happens to poorly optimized content in an AI-driven search environment, every single day.
 
-rain OS is the Latin scholar. We translate your content — your expertise, your authority, your carefully developed knowledge — into a form that the interpreter can work from accurately. We do not interpret for your users. That's the LLM's role. We make sure the LLM has something real and clean and trustworthy to interpret from.
+Rain OS is the Latin scholar. We translate your content — your expertise, your authority, your carefully developed knowledge — into a form that the interpreter can work from accurately. We do not interpret for your users. That's the LLM's role. We make sure the LLM has something real and clean and trustworthy to interpret from.
 
 Without us, the interpreter guesses.
 
@@ -431,13 +431,13 @@ Translation without interpretation is a library that no one can navigate. You ca
 
 Interpretation without translation is confident noise. An AI that interprets poorly sourced, ambiguously structured, semantically muddy content does not become less confident — it just becomes more confidently wrong. The hallucination problem in AI is, at its core, an interpretation problem caused by a translation failure.
 
-Your content needs both. The AI handles interpretation. You — with rain OS — handle translation.
+Your content needs both. The AI handles interpretation. You — with Rain OS — handle translation.
 
 This is not a passive arrangement. Translation is an active investment. It requires deliberate attention to how your content is written, structured, sourced, maintained, and presented to the machines that will carry it forward.
 
 The businesses that understand this now will not just survive the AI search transition. They will own it. Because when the interpreter trusts your translation, it references you. It cites you. It surfaces you. It becomes a megaphone for the work you've already done.
 
-**What rain OS Gives You**
+**What Rain OS Gives You**
 
 We give you confidence in your translation layer.
 
@@ -463,7 +463,7 @@ You are not in competition with AI. You are in partnership with it.
 
 Your job is to translate. Let the AI interpret.
 
-rain OS makes sure your translation is ready.`
+Rain OS makes sure your translation is ready.`
   },
   {
     slug: 'the-vibe-coding-trap',
@@ -474,7 +474,7 @@ rain OS makes sure your translation is ready.`
     readTime: '15 min read',
     category: 'Vibe Coding',
     image: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `There is a moment every vibe coder knows. You've typed a prompt, watched the tokens stream, and suddenly — there it is. Your idea, rendered. A dashboard with real charts. A landing page that looks like a YC startup. A SaaS product that, twenty minutes ago, existed only as a half-formed thought. You can click it. You can scroll it. You can show it to someone.
 
@@ -551,7 +551,7 @@ Build the business.`
     readTime: '12 min read',
     category: 'Vibe Coding',
     image: 'https://images.unsplash.com/photo-1552072092-7f9b8d63efcb?w=1200&h=630&fit=crop&q=80',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `In boxing, weight class exists for a brutal, simple reason: mismatched fights end badly, fast. A featherweight can train harder, want it more, study more tape than anyone in the gym — and still get overwhelmed in the ring by a heavyweight who barely trained at all, because mass and power don't care about effort. The sport doesn't pretend otherwise. It builds weight classes into its entire structure because somebody, a long time ago, learned the hard way that wanting to win a fight and being equipped to win that fight are two completely different things.
 
@@ -585,7 +585,7 @@ Every serious fighter has a corner. A trainer who's seen a thousand fights and r
 
 Vibe coding gives you none of this by default. The tool builds. It does not explain. It does not sit you down afterward and walk you through what it just did and why.
 
-So here is the technique I have used on rain OS, and it is the single most useful habit I have developed since starting to build this way: after the platform builds something, ask it to write a detailed, plain-English explanation of what it just built — the architecture, the data flow, the business logic, the risk points — as if explaining the business to someone who's never seen the code.
+So here is the technique I have used on Rain OS, and it is the single most useful habit I have developed since starting to build this way: after the platform builds something, ask it to write a detailed, plain-English explanation of what it just built — the architecture, the data flow, the business logic, the risk points — as if explaining the business to someone who's never seen the code.
 
 Then take that explanation and load it into Google's NotebookLM, and generate an Audio Overview — the feature that turns uploaded source material into an AI-generated discussion between two hosts. What comes out is genuinely a podcast about your own business. Two AI voices, talking through what your product does, how the system works, where the data flows, what the risk surfaces are.
 
@@ -617,7 +617,7 @@ Then go back and ask follow-up questions about whatever didn't make sense. Repea
 
 You will not walk away a senior engineer. That's not the goal. The goal is closing the most dangerous gap in the vibe coding era — the gap between what you've built and what you understand — one fight at a time, until the weight class you're punching in finally matches the one you're equipped to win.
 
-rain OS was built the same way — vibe coded, then understood, in that order, on purpose. If you're building something you're not sure you fully understand yet, that's not a reason to stop. It's a reason to start listening.`
+Rain OS was built the same way — vibe coded, then understood, in that order, on purpose. If you're building something you're not sure you fully understand yet, that's not a reason to stop. It's a reason to start listening.`
   },
   {
     slug: 'write-readme-for-ai-to-explain',
@@ -628,7 +628,7 @@ rain OS was built the same way — vibe coded, then understood, in that order, o
     readTime: '2 min read',
     category: "Developer docs",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `When a developer asks an AI assistant what your library does, how to install it, or whether it fits their stack, the answer is assembled from the text it can find. For most open source projects, the main source is the README.
 
@@ -665,7 +665,7 @@ Run the check yourself: ask an AI tool what your project does and whether it fit
     readTime: '2 min read',
     category: "Developer docs",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Developers now ask an AI to write the request for them. If your API reference is hard to parse, the assistant guesses at parameters, types and error codes, and the guess ends up in production code.
 
@@ -700,7 +700,7 @@ Test it: paste your reference page into an assistant and ask it to write a call 
     readTime: '2 min read',
     category: "Developer docs",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `A common support path now starts with an error message pasted into an assistant. If your docs do not contain that message, the assistant has to guess what it means, and it often guesses wrong.
 
@@ -735,7 +735,7 @@ Check it: take one error from your logs, paste it into an assistant, and see whe
     readTime: '2 min read',
     category: "Developer docs",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Some AI tools can read a short index file that points to a project's most important pages. The convention is proposed rather than standard, so it is a supplement, not a replacement, for good docs. It is cheap to add, and it helps most when your docs are large.
 
@@ -770,7 +770,7 @@ Check it: open the file in a browser and follow every link. If one is broken, fi
     readTime: '2 min read',
     category: "Developer docs",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Most developers who use an AI tool for code start from an example. If the example in your docs is incomplete, outdated or only works with a setup it does not mention, the assistant will reproduce that problem with confidence.
 
@@ -805,7 +805,7 @@ Check it: ask an assistant to adapt your example to a small change. Run what it 
     readTime: '2 min read',
     category: "Online sellers",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `A shopper who asks an AI "best waterproof travel wallet under $80" gets a short list, often with a price and a reason. The assistant only recommends products whose facts it can read and compare. A product page that says "premium quality" and "perfect for any journey" gives it nothing to work with.
 
@@ -840,7 +840,7 @@ Check it: ask an assistant to recommend a product in your category, then look at
     readTime: '2 min read',
     category: "Online sellers",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `When an assistant compares products, it needs numbers it can line up. Price, size, weight and capacity are the usual comparison points. If your page hides them behind a form or writes them as words, your product drops out of the comparison.
 
@@ -875,7 +875,7 @@ Check it: find your price on three pages of your site and on your marketplace li
     readTime: '2 min read',
     category: "Online sellers",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Product identifiers are the codes that tell one product from another. There are three you will meet most often. A SKU is your own internal code. A GTIN is the barcode number, such as a UPC or EAN. An MPN is the manufacturer's part number.
 
@@ -910,7 +910,7 @@ Check it: pick one product, search for its barcode number in a search engine, an
     readTime: '2 min read',
     category: "Online sellers",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Before buying, shoppers want to know how long delivery takes, what it costs, whether they can return the item and whether it is covered if it breaks. These answers decide many purchases. They are also the facts an assistant is most likely to be asked about.
 
@@ -945,7 +945,7 @@ Check it: ask an assistant "how long does shipping take from [your store] and ca
     readTime: '2 min read',
     category: "Online sellers",
     image: '',
-    author: 'rain OS Team',
+    author: 'Rain OS Team',
     authorRole: 'Founders',
     body: `Reviews are one of the strongest signals a shopper uses, and an assistant that recommends a product often mentions what buyers said. If your reviews are in a script that loads late, or only show an average star rating, the assistant has very little to repeat.
 

@@ -71,7 +71,7 @@ function buildFixPrompt(platform, result, repoUrl) {
     }
   }
 
-  const scoreNote = overallScore ? `Current rain OS AI Readability Score: ${overallScore}/100.` : '';
+  const scoreNote = overallScore ? `Current Rain OS AI Readability Score: ${overallScore}/100.` : '';
 
   const prompt = `You are the AI assistant inside ${platformName}. I have a project at ${repoUrl || 'this repo'} that I built with your platform.
 

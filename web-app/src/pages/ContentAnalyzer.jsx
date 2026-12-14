@@ -622,7 +622,7 @@ export default function ContentAnalyzer() {
             </div>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center' }}>
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I just scored ${result.overall_score ?? result.rain_score ?? '—'}/100 on rain OS for AI readability. How does your content rank?`)}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(`I just scored ${result.overall_score ?? result.rain_score ?? '—'}/100 on Rain OS for AI readability. How does your content rank?`)}
 &url=${encodeURIComponent(window.location.origin + '/analyze')}`}
                 target="_blank"
                 rel="noopener noreferrer"

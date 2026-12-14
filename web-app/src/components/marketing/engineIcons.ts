@@ -1,4 +1,4 @@
-// Brand marks for the AI tools rain OS checks, drawn on the network. Each path
+// Brand marks for the AI tools Rain OS checks, drawn on the network. Each path
 // is in a 24x24 box. Marks are simple-icons artwork (CC0); the trademarks belong
 // to their owners and are shown only to name the tool.
 export const ENGINE_ICONS: Record<string, { hex: string; path: string }> = {

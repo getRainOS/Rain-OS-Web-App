@@ -1,4 +1,4 @@
-// The AI engines rain OS checks, as named in marketing copy. This is the
+// The AI engines Rain OS checks, as named in marketing copy. This is the
 // launch line-up: ChatGPT through cloro; Google AI Overviews, AI Mode,
 // Perplexity and Claude through DataForSEO; Gemini direct. The app itself
 // reads GET /api/engines for what is switched on.

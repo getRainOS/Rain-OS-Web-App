@@ -56,9 +56,9 @@ const ANALYZE_STEPS = [
   'Writing your fixes',
 ];
 
-// Sample fixes, one set per way rain OS applies them. Each row shows the finding
+// Sample fixes, one set per way Rain OS applies them. Each row shows the finding
 // it was written for, then the fix. Illustrative wording, not output from a real scan.
-// The lanes rain OS serves. Each analyzer lists the lanes most likely to use it;
+// The lanes Rain OS serves. Each analyzer lists the lanes most likely to use it;
 // the other lanes stay visible, dimmer, because every analyzer helps all of them.
 const LANES = [
   { name: 'Local businesses', icon: MapPin },

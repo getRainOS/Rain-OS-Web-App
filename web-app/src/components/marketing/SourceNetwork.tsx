@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ENGINE_ICONS } from './engineIcons';
 
-// One question on the left, lines out to the AI tools rain OS checks, each
+// One question on the left, lines out to the AI tools Rain OS checks, each
 // marked by its brand mark and name at the end of the line. Scrolling lights the lines in
 // turn; a bright point travels along each lit line, forever. The layout is
 // fixed, so every visit draws the same picture.

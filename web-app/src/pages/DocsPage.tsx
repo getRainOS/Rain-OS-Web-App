@@ -87,7 +87,7 @@ export default function DocsPage() {
               <div className="mb-12">
                 <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Documentation</span>
                 <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
-                  rain OS Documentation
+                  Rain OS Documentation
                 </h1>
                 <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl">
                   Everything you need to get your content, products, and documentation scoring high for AI visibility.
@@ -97,7 +97,7 @@ export default function DocsPage() {
               <Section id="getting-started" title="Getting Started">
                 <div className="space-y-6 text-neutral-400 leading-relaxed">
                   <p>
-                    rain OS is an AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) platform.
+                    Rain OS is an AEO (Answer Engine Optimization) and GEO (Generative Engine Optimization) platform.
                     It analyzes your content against the widely documented signals AI assistants such as ChatGPT, Perplexity,
                     Gemini and Claude rely on. Its citation checks run on ChatGPT, Google AI Overviews, Google AI Mode, Gemini, Perplexity and Claude.
                   </p>
@@ -252,7 +252,7 @@ export default function DocsPage() {
               <Section id="solutions" title="Solution Modules">
                 <div className="space-y-6">
                   <p className="text-neutral-400 leading-relaxed">
-                    Beyond the six core pillars, rain OS offers specialized modules for specific use cases. Each module
+                    Beyond the six core pillars, Rain OS offers specialized modules for specific use cases. Each module
                     has its own weighted scoring system built for that content type.
                   </p>
 
@@ -321,7 +321,7 @@ export default function DocsPage() {
               <Section id="analysis-modes" title="Analysis Modes">
                 <div className="space-y-6">
                   <p className="text-neutral-400 leading-relaxed">
-                    rain OS offers three ways to analyze content, each surfacing different signals.
+                    Rain OS offers three ways to analyze content, each surfacing different signals.
                   </p>
 
                   <div className="space-y-4">

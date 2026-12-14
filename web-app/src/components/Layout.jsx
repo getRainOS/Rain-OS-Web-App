@@ -36,7 +36,7 @@ const TOOLS = {
   citation:   { to: '/citation-monitor', label: 'Is AI Citing Me?',    Icon: Radar,            tooltip: 'See whether AI links to your website when customers ask the questions you care about.' },
   visibility: { to: '/brand-visibility', label: 'How AI Describes Me',       Icon: Eye,              tooltip: 'See what AI says about your business: is it positive, and are the facts right?' },
   sov:        { to: '/share-of-voice',   label: 'Who AI Recommends',      Icon: BarChart2,        tooltip: 'See how often AI names your business compared with competitors when customers ask about your topic.' },
-  adminUsage: { to: '/admin/usage',      label: 'Usage (staff)',       Icon: Activity,         tooltip: 'Daily Google Search calls against the free allowance. Only rain OS staff see this.' },
+  adminUsage: { to: '/admin/usage',      label: 'Usage (staff)',       Icon: Activity,         tooltip: 'Daily Google Search calls against the free allowance. Only Rain OS staff see this.' },
   settings:   { to: '/settings',         label: 'Settings',            Icon: Settings,         tooltip: 'Change your business type, connections, and account details.' },
 };
 
@@ -155,7 +155,7 @@ export default function Layout({ children }) {
 
   const remaining = usage ? Math.max(0, usage.limit - usage.count) : null;
   const pct = usage ? Math.round((usage.count / usage.limit) * 100) : 0;
-  // rain OS staff get a staff allowance, not a paid plan.
+  // Rain OS staff get a staff allowance, not a paid plan.
   const tier = user?.isAdmin ? 'Staff' : (user?.subscriptionStatus === 'active' && user?.stripePriceId)
     ? (PRICE_TO_PLAN[user.stripePriceId] ?? 'Pro')
     : 'Free';

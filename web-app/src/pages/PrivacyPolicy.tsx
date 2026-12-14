@@ -113,7 +113,7 @@ export default function PrivacyPolicy() {
           <h1 className="text-4xl md:text-5xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Privacy Policy</h1>
           <p className="text-neutral-500 text-sm">Last updated: {LAST_UPDATED}</p>
           <p className="text-neutral-400 mt-4 leading-relaxed">
-            rain OS is built to help you improve how AI engines read and cite your content. We take data privacy seriously
+            Rain OS is built to help you improve how AI engines read and cite your content. We take data privacy seriously
             and try to collect only what is necessary to operate the service. This policy explains what we collect, why,
             and how you can control it.
           </p>
