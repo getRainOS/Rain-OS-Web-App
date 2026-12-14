@@ -14,12 +14,20 @@ import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
 import SiteFooter from '@/components/marketing/SiteFooter';
 
 const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
+// Faint grid for the few cards picked to carry it. Lines are very low contrast.
+const GRID_STYLE: React.CSSProperties = {
+  backgroundImage:
+    'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
+  backgroundSize: '32px 32px',
+};
+
 const pillars = [
   {
     color: '#e5e5e5',
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.25)',
     Icon: BrainCircuit,
+    grid: true,
     name: 'Structure',
     desc: 'How easily AI assistants can pull a clear answer out of your content.',
   },
@@ -44,6 +52,7 @@ const pillars = [
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.25)',
     Icon: Layers,
+    grid: true,
     name: 'Easy to Quote',
     desc: 'How easily AI can pull a single clear answer out of your content and use it.',
   },
@@ -225,7 +234,7 @@ export default function ContentWriters() {
               {[
                 { n: '01', label: 'The old approach', body: 'Optimize for keyword rankings. Wait for traffic. Hope it converts.', dim: true },
                 { n: '02', label: 'What\'s changed', body: 'AI answers questions directly. The sources it cites get the traffic — everything else is invisible.' },
-                { n: '03', label: 'The Rain OS approach', body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
+                { n: '03', label: 'The Rain OS approach', grid: true, body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
               ].map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -233,6 +242,7 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
+                  style={c.grid ? GRID_STYLE : undefined}
                   className={`relative flex min-h-[260px] flex-col rounded-2xl border p-8 md:p-10 ${
                     c.featured
                       ? 'border-white/30 bg-gradient-to-b from-white/[0.09] to-white/[0.02] shadow-[0_30px_80px_-30px_rgba(255,255,255,0.25)]'
@@ -277,6 +287,7 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
+                  style={p.grid ? GRID_STYLE : undefined}
                   className="flex items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10 hover:border-white/20 transition-colors"
                 >
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
@@ -349,6 +360,7 @@ export default function ContentWriters() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.07 }}
                   whileHover={{ y: -4 }}
+                  style={i === 0 || i === 3 ? GRID_STYLE : undefined}
                   className="group relative flex min-h-[260px] flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-white/25 hover:bg-white/[0.04] md:p-10"
                 >
                   <div className="relative flex items-center justify-between">
