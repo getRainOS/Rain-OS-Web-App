@@ -51,7 +51,7 @@ export default function VibeWorkflowDiagram() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="text-neutral-400 font-bold tracking-wider text-xs uppercase mb-3 block">
+          <span className="text-neutral-400 font-bold tracking-wider text-[18px] uppercase mb-3 block">
             The complete workflow
           </span>
           <h2 className="text-2xl md:text-3xl font-semibold text-white mb-3">
@@ -252,8 +252,8 @@ function WorkflowNode({
 
         {/* Text */}
         <div>
-          <div className="text-sm font-semibold text-white">{label}</div>
-          <div className="text-[10px] text-neutral-400">{description}</div>
+          <div className="text-[18px] font-semibold text-white">{label}</div>
+          <div className="text-[18px] text-neutral-400">{description}</div>
         </div>
 
         {/* Checkmark for completed steps */}

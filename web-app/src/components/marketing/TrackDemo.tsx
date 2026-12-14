@@ -54,10 +54,10 @@ export function Gauge({ label, value, color = '#ffffff', dim = false }: { label:
         )}
       </svg>
       <div className="-mt-1 text-[20px] font-semibold tabular-nums text-white">{dim ? '—' : Math.round(value)}</div>
-      <div className="mt-0.5 text-lg uppercase tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>
+      <div className="mt-0.5 text-[18px] uppercase tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>
         {dim ? 'Not used here' : bandLabel(value)}
       </div>
-      <div className="mt-1 text-lg leading-tight text-neutral-400">{label}</div>
+      <div className="mt-1 text-[18px] leading-tight text-neutral-400">{label}</div>
     </figure>
   );
 }
@@ -90,16 +90,16 @@ export default function TrackDemo() {
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_200px] lg:gap-0 items-stretch">
         <div className="min-w-0 lg:pr-8">
-          <div className="mb-4 text-lg text-neutral-500" style={{ fontFamily: MONO }}>PILLAR SCORES</div>
+          <div className="mb-4 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>PILLAR SCORES</div>
           <div className="mb-5 flex items-baseline gap-2">
             <span className="text-4xl font-semibold tabular-nums text-white">{overall}</span>
-            <span className="text-lg text-neutral-500">/100 overall</span>
+            <span className="text-[18px] text-neutral-500">/100 overall</span>
           </div>
           <div className="relative pl-7">
             {[0, 25, 50, 75, 100].map(v => (
               <span
                 key={v}
-                className="absolute left-0 -translate-y-1/2 text-lg text-neutral-600 tabular-nums"
+                className="absolute left-0 -translate-y-1/2 text-[18px] text-neutral-600 tabular-nums"
                 style={{ fontFamily: MONO, top: `${(y(v) / H) * 100}%` }}
               >
                 {v}
@@ -136,14 +136,14 @@ export default function TrackDemo() {
                 />
               ))}
             </svg>
-            <div className="mt-2 flex justify-between text-lg text-neutral-600" style={{ fontFamily: MONO }}>
+            <div className="mt-2 flex justify-between text-[18px] text-neutral-600" style={{ fontFamily: MONO }}>
               <span>Analysis 1</span>
               <span>Analysis {WEEKS}</span>
             </div>
           </div>
         </div>
         <div className="min-w-0 border-t border-white/10 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-          <div className="mb-4 text-lg text-neutral-500" style={{ fontFamily: MONO }}>LATEST SCORE BY PILLAR</div>
+          <div className="mb-4 text-[18px] text-neutral-500" style={{ fontFamily: MONO }}>LATEST SCORE BY PILLAR</div>
           <div className="grid grid-cols-2 gap-x-3 gap-y-4">
             {CORE.map(i => (
               <Gauge key={SERIES[i].key} label={SERIES[i].label} value={gaugeValue(i)} color={PILLAR_CHART_COLORS[SERIES[i].key]} />

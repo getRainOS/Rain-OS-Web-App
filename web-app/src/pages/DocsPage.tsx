@@ -30,9 +30,9 @@ function CodeBlock({ code, lang = 'bash' }: { code: string; lang?: string }) {
   return (
     <div className="rounded-xl border border-white/10 bg-[#06091a] overflow-hidden">
       <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/5">
-        <span className="text-lg font-mono text-neutral-500">{lang}</span>
+        <span className="text-[18px] font-mono text-neutral-500">{lang}</span>
       </div>
-      <pre className="p-4 text-lg font-mono text-neutral-300 overflow-x-auto leading-relaxed">
+      <pre className="p-4 text-[18px] font-mono text-neutral-300 overflow-x-auto leading-relaxed">
         <code>{code}</code>
       </pre>
     </div>
@@ -52,14 +52,14 @@ export default function DocsPage() {
           <div className="flex gap-12">
             <aside className="hidden lg:block w-56 shrink-0">
               <div className="sticky top-28">
-                <p className="text-lg font-bold text-neutral-500 uppercase tracking-widest mb-4">Documentation</p>
+                <p className="text-[18px] font-bold text-neutral-500 uppercase tracking-widest mb-4">Documentation</p>
                 <nav className="space-y-1">
                   {sections.map((s) => (
                     <a
                       key={s.id}
                       href={`#${s.id}`}
                       onClick={() => setActiveSection(s.id)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-lg transition-colors ${
+                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-[18px] transition-colors ${
                         activeSection === s.id
                           ? 'bg-white/[0.03] text-white border border-white/10'
                           : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
@@ -74,7 +74,7 @@ export default function DocsPage() {
                 <div className="mt-8 pt-8 border-t border-white/[0.06]">
                   <button
                     onClick={() => navigate('/login')}
-                    className="w-full text-black rounded-lg px-4 py-2.5 text-lg font-semibold transition-all"
+                    className="w-full text-black rounded-lg px-4 py-2.5 text-[18px] font-semibold transition-all"
                     style={{ background: 'var(--cyan)' }}
                   >
                     Get started free
@@ -85,11 +85,11 @@ export default function DocsPage() {
 
             <main className="flex-grow min-w-0 space-y-16">
               <div className="mb-12">
-                <span className="text-white font-bold tracking-wider text-lg uppercase mb-3 block">Documentation</span>
+                <span className="text-white font-bold tracking-wider text-[18px] uppercase mb-3 block">Documentation</span>
                 <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
                   Rain OS Documentation
                 </h1>
-                <p className="text-neutral-400 text-lg leading-relaxed max-w-2xl">
+                <p className="text-neutral-400 text-[18px] leading-relaxed max-w-2xl">
                   Everything you need to get your content, products, and documentation scoring high for AI visibility.
                 </p>
               </div>
@@ -110,8 +110,8 @@ export default function DocsPage() {
                     ].map((s) => (
                       <div key={s.num} className="rounded-xl border border-white/8 bg-white/[0.02] p-5">
                         <span className="text-3xl font-bold text-white/[0.07] block mb-3">{s.num}</span>
-                        <h3 className="text-lg font-semibold text-white mb-1.5">{s.title}</h3>
-                        <p className="text-lg text-neutral-500 leading-relaxed">{s.desc}</p>
+                        <h3 className="text-[18px] font-semibold text-white mb-1.5">{s.title}</h3>
+                        <p className="text-[18px] text-neutral-500 leading-relaxed">{s.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -221,16 +221,16 @@ export default function DocsPage() {
                           <p.Icon className="w-5 h-5" style={{ color: p.color }} />
                           <h3 className="font-semibold text-white">{p.name}</h3>
                           <span
-                            className="text-lg font-bold rounded-md px-2.5 py-0.5 ml-auto"
+                            className="text-[18px] font-bold rounded-md px-2.5 py-0.5 ml-auto"
                             style={{ color: p.color, background: `${p.bg}`, border: `1px solid ${p.border}` }}
                           >
                             {p.weight}
                           </span>
                         </div>
-                        <p className="text-neutral-400 text-lg leading-relaxed mb-4">{p.desc}</p>
+                        <p className="text-neutral-400 text-[18px] leading-relaxed mb-4">{p.desc}</p>
                         <div className="flex flex-wrap gap-2">
                           {p.subScores.map((s) => (
-                            <span key={s} className="text-lg px-2.5 py-1 rounded-lg text-neutral-300 bg-white/[0.04] border border-white/8">
+                            <span key={s} className="text-[18px] px-2.5 py-1 rounded-lg text-neutral-300 bg-white/[0.04] border border-white/8">
                               {s}
                             </span>
                           ))}
@@ -240,7 +240,7 @@ export default function DocsPage() {
                   </div>
 
                   <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
-                    <h3 className="text-lg font-semibold text-white mb-2">Overall Score Calculation</h3>
+                    <h3 className="text-[18px] font-semibold text-white mb-2">Overall Score Calculation</h3>
                     <CodeBlock
                       lang="formula"
                       code={`Rain Score = a weighted average of the pillars in your lane. Writers, developers and vibe coders score four core pillars. Online sellers and local businesses add their lane pillar.`}
@@ -303,11 +303,11 @@ export default function DocsPage() {
                         <div className="flex items-center gap-3 mb-3">
                           <s.Icon className="w-5 h-5" style={{ color: s.color }} />
                           <h3 className="font-semibold text-white">{s.name}</h3>
-                          <span className="text-lg text-neutral-500 bg-white/[0.04] border border-white/8 px-2.5 py-0.5 rounded-md ml-auto">
+                          <span className="text-[18px] text-neutral-500 bg-white/[0.04] border border-white/8 px-2.5 py-0.5 rounded-md ml-auto">
                             {s.badge}
                           </span>
                         </div>
-                        <p className="text-neutral-400 text-lg leading-relaxed mb-4">{s.desc}</p>
+                        <p className="text-neutral-400 text-[18px] leading-relaxed mb-4">{s.desc}</p>
                         <CodeBlock
                           lang="json"
                           code={`{ "action": "full_analysis", "content": "...", "module": "${s.module}" }`}
@@ -355,11 +355,11 @@ export default function DocsPage() {
                         <div className="flex items-center gap-3 mb-2">
                           <m.Icon className="w-5 h-5" style={{ color: m.color }} />
                           <h3 className="font-semibold text-white">{m.name}</h3>
-                          <code className="text-lg font-mono text-neutral-500 bg-white/[0.04] border border-white/8 px-2.5 py-0.5 rounded ml-auto">
+                          <code className="text-[18px] font-mono text-neutral-500 bg-white/[0.04] border border-white/8 px-2.5 py-0.5 rounded ml-auto">
                             {m.endpoint}
                           </code>
                         </div>
-                        <p className="text-neutral-400 text-lg leading-relaxed">{m.desc}</p>
+                        <p className="text-neutral-400 text-[18px] leading-relaxed">{m.desc}</p>
                       </div>
                     ))}
                   </div>
@@ -439,7 +439,7 @@ export default function DocsPage() {
                         <div key={ep.path} className="rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden">
                           <div className="flex items-center gap-3 px-5 py-4 border-b border-white/[0.06]">
                             <span
-                              className={`text-lg font-bold font-mono px-2 py-0.5 rounded ${
+                              className={`text-[18px] font-bold font-mono px-2 py-0.5 rounded ${
                                 ep.method === 'GET'
                                   ? 'bg-white/[0.03] text-white border border-white/10'
                                   : 'bg-white/[0.03] text-white border border-white/10'
@@ -447,19 +447,19 @@ export default function DocsPage() {
                             >
                               {ep.method}
                             </span>
-                            <code className="text-lg font-mono text-white">{ep.path}</code>
+                            <code className="text-[18px] font-mono text-white">{ep.path}</code>
                           </div>
                           <div className="p-5 space-y-4">
-                            <p className="text-lg leading-relaxed">{ep.desc}</p>
+                            <p className="text-[18px] leading-relaxed">{ep.desc}</p>
                             {ep.body && (
                               <div>
-                                <p className="text-lg font-bold text-neutral-500 uppercase tracking-widest mb-2">Request body</p>
+                                <p className="text-[18px] font-bold text-neutral-500 uppercase tracking-widest mb-2">Request body</p>
                                 <CodeBlock lang="json" code={ep.body} />
                               </div>
                             )}
                             {ep.response && (
                               <div>
-                                <p className="text-lg font-bold text-neutral-500 uppercase tracking-widest mb-2">Response</p>
+                                <p className="text-[18px] font-bold text-neutral-500 uppercase tracking-widest mb-2">Response</p>
                                 <CodeBlock lang="json" code={ep.response} />
                               </div>
                             )}
@@ -473,8 +473,8 @@ export default function DocsPage() {
                     <h3 className="text-white font-semibold mb-4">Response headers</h3>
                     <div className="rounded-xl border border-white/10 bg-white/[0.02] p-5">
                       <div className="flex items-start gap-4">
-                        <code className="text-lg font-mono text-white shrink-0">X-Usage-Info</code>
-                        <p className="text-lg">JSON object returned on every authenticated request containing <code className="text-lg font-mono text-neutral-300">count</code> and <code className="text-lg font-mono text-neutral-300">limit</code> for the current billing period.</p>
+                        <code className="text-[18px] font-mono text-white shrink-0">X-Usage-Info</code>
+                        <p className="text-[18px]">JSON object returned on every authenticated request containing <code className="text-[18px] font-mono text-neutral-300">count</code> and <code className="text-[18px] font-mono text-neutral-300">limit</code> for the current billing period.</p>
                       </div>
                     </div>
                   </div>

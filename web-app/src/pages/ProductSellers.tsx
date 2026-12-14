@@ -113,7 +113,7 @@ export default function ProductSellers() {
                 </span>
               </h1>
 
-              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-[18px] md:text-[18px] text-neutral-400 max-w-2xl mx-auto leading-relaxed">
                 AI shopping assistants can only recommend products they can read. Rain OS checks your pricing, variants and availability, and shows what to fix.
               </p>
             </motion.div>
@@ -128,7 +128,7 @@ export default function ProductSellers() {
                 (label) => (
                   <span
                     key={label}
-                    className="px-4 py-1.5 rounded-md text-lg font-semibold"
+                    className="px-4 py-1.5 rounded-md text-[18px] font-semibold"
                     style={{
                       background: 'rgba(255,255,255,0.08)',
                       border: '1px solid rgba(255,255,255,0.2)',
@@ -149,7 +149,7 @@ export default function ProductSellers() {
             >
               <button
                 onClick={() => navigate('/login')}
-                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
+                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-[18px] font-bold transition-all hover:scale-105 active:scale-95 group"
                 style={{ background: 'var(--cyan)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
                 onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--cyan)')}
@@ -194,10 +194,10 @@ export default function ProductSellers() {
                       : 'border-white/10 bg-white/[0.03]'
                   }`}
                 >
-                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-[18px] font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-[18px] leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -214,7 +214,7 @@ export default function ProductSellers() {
               className="mb-12"
             >
               <span
-                className="font-bold tracking-wider text-lg uppercase mb-3 block"
+                className="font-bold tracking-wider text-[18px] uppercase mb-3 block"
                 style={{ color: '#e5e5e5' }}
               >
                 Product Discoverability Module
@@ -244,8 +244,8 @@ export default function ProductSellers() {
                     <p.Icon className="w-5 h-5" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-[18px] font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-[18px] text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -262,7 +262,7 @@ export default function ProductSellers() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="font-bold tracking-wider text-lg uppercase mb-3 block text-white">Simple workflow</span>
+              <span className="font-bold tracking-wider text-[18px] uppercase mb-3 block text-white">Simple workflow</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white">From invisible to recommended in three steps</h2>
             </motion.div>
 
@@ -277,8 +277,8 @@ export default function ProductSellers() {
                   className="text-center"
                 >
                   <span className="text-5xl font-bold text-white/[0.06] block mb-4">{s.num}</span>
-                  <h3 className="text-lg font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-[18px] font-semibold text-white mb-2">{s.title}</h3>
+                  <p className="text-[18px] text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -300,15 +300,15 @@ export default function ProductSellers() {
               </div>
               <div className="bg-surface/40 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm">
                 <div className="grid grid-cols-3 border-b border-white/10 bg-white/5">
-                  <div className="p-5 font-bold text-white text-lg">Signal</div>
-                  <div className="p-5 font-bold text-neutral-400 text-center text-lg">Standard SEO</div>
-                  <div className="p-5 font-bold text-center text-lg border-x border-white/5" style={{ color: '#e5e5e5', background: 'rgba(255,255,255,0.05)' }}>
+                  <div className="p-5 font-bold text-white text-[18px]">Signal</div>
+                  <div className="p-5 font-bold text-neutral-400 text-center text-[18px]">Standard SEO</div>
+                  <div className="p-5 font-bold text-center text-[18px] border-x border-white/5" style={{ color: '#e5e5e5', background: 'rgba(255,255,255,0.05)' }}>
                     Rain OS
                   </div>
                 </div>
                 {comparisons.map((f, i) => (
                   <div key={i} className="grid grid-cols-3 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors">
-                    <div className="p-5 flex items-center text-neutral-300 text-lg">{f.signal}</div>
+                    <div className="p-5 flex items-center text-neutral-300 text-[18px]">{f.signal}</div>
                     <div className="p-5 flex items-center justify-center">
                       {f.standard ? <span className="text-neutral-500">✓</span> : <span className="text-neutral-700">✕</span>}
                     </div>
@@ -333,13 +333,13 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 Ready to get your products recommended?
               </h2>
-              <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
+              <p className="text-neutral-400 text-[18px] mb-8 leading-relaxed">
                 Paste your product page and get a full Product Discoverability score in seconds. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   onClick={() => navigate('/login')}
-                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
+                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-[18px] font-bold transition-all hover:scale-105 active:scale-95 group"
                   style={{ background: 'var(--cyan)' }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
                   onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--cyan)')}
