@@ -27,7 +27,6 @@ const pillars = [
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.25)',
     Icon: BrainCircuit,
-    grid: true,
     name: 'Structure',
     desc: 'How easily AI assistants can pull a clear answer out of your content.',
   },
@@ -52,7 +51,6 @@ const pillars = [
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.25)',
     Icon: Layers,
-    grid: true,
     name: 'Easy to Quote',
     desc: 'How easily AI can pull a single clear answer out of your content and use it.',
   },
@@ -287,7 +285,6 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  style={p.grid ? GRID_STYLE : undefined}
                   className="flex items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10 hover:border-white/20 transition-colors"
                 >
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
@@ -360,7 +357,6 @@ export default function ContentWriters() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.07 }}
                   whileHover={{ y: -4 }}
-                  style={i === 0 || i === 3 ? GRID_STYLE : undefined}
                   className="group relative flex min-h-[260px] flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8 transition-colors hover:border-white/25 hover:bg-white/[0.04] md:p-10"
                 >
                   <div className="relative flex items-center justify-between">
