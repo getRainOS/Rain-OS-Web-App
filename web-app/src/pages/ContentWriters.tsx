@@ -16,33 +16,33 @@ import SiteFooter from '@/components/marketing/SiteFooter';
 const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 const pillars = [
   {
-    color: '#EAB308',
-    bg: '#EAB30826',
-    border: '#EAB30866',
+    color: '#e5e5e5',
+    bg: 'rgba(255,255,255,0.1)',
+    border: 'rgba(255,255,255,0.25)',
     Icon: BrainCircuit,
     name: 'Structure',
     desc: 'How easily AI assistants can pull a clear answer out of your content.',
   },
   {
-    color: '#3B82F6',
-    bg: '#3B82F626',
-    border: '#3B82F666',
+    color: '#e5e5e5',
+    bg: 'rgba(255,255,255,0.1)',
+    border: 'rgba(255,255,255,0.25)',
     Icon: ShieldCheck,
     name: 'Digital Authority',
     desc: 'The trust signals that make AI tools choose your content over a competitor\'s.',
   },
   {
-    color: '#F97316',
-    bg: '#F9731626',
-    border: '#F9731666',
+    color: '#e5e5e5',
+    bg: 'rgba(255,255,255,0.1)',
+    border: 'rgba(255,255,255,0.25)',
     Icon: MousePointerClick,
     name: 'Conversion Readiness',
     desc: 'How effectively your content turns AI-referred readers into customers.',
   },
   {
-    color: '#14B8A6',
-    bg: '#14B8A626',
-    border: '#14B8A666',
+    color: '#e5e5e5',
+    bg: 'rgba(255,255,255,0.1)',
+    border: 'rgba(255,255,255,0.25)',
     Icon: Layers,
     name: 'Easy to Quote',
     desc: 'How easily AI can pull a single clear answer out of your content and use it.',
@@ -277,9 +277,8 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.08 }}
-                  className="relative flex items-start gap-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10 transition-colors hover:border-white/20"
+                  className="flex items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.02] p-8 md:p-10 hover:border-white/20 transition-colors"
                 >
-                  <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: p.color }} />
                   <div className="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0"
                     style={{ background: p.bg, border: `1px solid ${p.border}` }}>
                     <p.Icon className="w-6 h-6" style={{ color: p.color }} />
