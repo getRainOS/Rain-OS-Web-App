@@ -48,7 +48,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="pt-36 pb-20 px-6 relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#ffffff]/30 bg-[#ffffff]/10 px-4 py-1.5 text-[18px] font-bold uppercase tracking-[0.18em] text-[#bdbdbd] mb-6">
+            <div className="inline-flex items-center gap-2 rounded-md border border-[#ffffff]/30 bg-[#ffffff]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#bdbdbd] mb-6">
               <MapPin className="w-3.5 h-3.5" /> For Local Businesses
             </div>
             <h1 className="text-4xl md:text-5xl font-semibold leading-[1.05] mb-6" style={{ letterSpacing: '-0.04em' }}>
@@ -56,11 +56,11 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               <BusinessCycle />
               <span className="block leading-[1.02]">Does it name you?</span>
             </h1>
-            <p className="text-neutral-400 text-[18px] md:text-[18px] max-w-2xl mx-auto leading-relaxed mb-10">
+            <p className="text-neutral-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed mb-10">
               More people ask ChatGPT, Google's AI answers, Perplexity and Claude who to call. Rain OS checks what each one says about your business, and tells you what to change, in plain English.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a href="/login" style={{ color: '#000' }} className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 rounded-md px-7 py-3.5 text-[18px] font-medium transition-colors">
+              <a href="/login" style={{ color: '#000' }} className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 rounded-md px-7 py-3.5 text-sm font-medium transition-colors">
                 Check my business site free
                 <ArrowRight className="w-4 h-4" />
               </a>
@@ -85,9 +85,9 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-[#bdbdbd] font-bold tracking-wider text-[18px] uppercase mb-3 block">The new reality</span>
+            <span className="text-[#bdbdbd] font-bold tracking-wider text-xs uppercase mb-3 block">The new reality</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">People ask AI now, not just Google.</h2>
-            <p className="text-neutral-400 max-w-2xl mx-auto text-[18px] leading-relaxed">
+            <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
               Customers used to search Google and pick from a list. Now many ask an AI one question and get one answer. If your business isn't in that answer, they won't see you.
             </p>
           </motion.div>
@@ -122,8 +122,8 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
                 className={`rounded-2xl p-7 border ${card.border} ${card.bg}`}>
                 <card.icon className={`w-7 h-7 ${card.color} mb-4`} />
-                <h3 className="text-[18px] font-bold text-white mb-3">{card.title}</h3>
-                <p className="text-neutral-400 text-[18px] leading-relaxed">{card.body}</p>
+                <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
+                <p className="text-neutral-400 text-sm leading-relaxed">{card.body}</p>
               </motion.div>
             ))}
           </div>
@@ -134,7 +134,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-sky-400 font-bold tracking-wider text-[18px] uppercase mb-3 block">How Rain OS works for local businesses</span>
+            <span className="text-sky-400 font-bold tracking-wider text-xs uppercase mb-3 block">How Rain OS works for local businesses</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">From invisible to recommended in three steps</h2>
           </motion.div>
 
@@ -180,10 +180,10 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                   {i < 2 && <div className="w-px flex-1 bg-white/10 mt-3 min-h-[60px]" />}
                 </div>
                 <div className="pt-1 pb-8">
-                  <span className={`text-[18px] font-bold uppercase tracking-widest ${step.color} mb-2 block`}>Step {step.step}</span>
-                  <h3 className="text-[18px] font-bold text-white mb-3">{step.title}</h3>
+                  <span className={`text-xs font-bold uppercase tracking-widest ${step.color} mb-2 block`}>Step {step.step}</span>
+                  <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
                   <p className="text-neutral-400 leading-relaxed mb-3">{step.body}</p>
-                  <div className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[18px] text-neutral-400 ${step.bgColor} border ${step.borderColor}`}>
+                  <div className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-neutral-400 ${step.bgColor} border ${step.borderColor}`}>
                     <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: step.color.replace('text-', '') }} />
                     {step.detail}
                   </div>
@@ -198,7 +198,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <span className="text-neutral-500 font-bold tracking-wider text-[18px] uppercase mb-3 block">Who this is for</span>
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">Who this is for</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Built for local businesses of every size</h2>
             <p className="text-neutral-400 max-w-xl mx-auto">If customers search for your service in your area, this is for you.</p>
           </motion.div>
@@ -215,7 +215,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
                 className="flex flex-col items-center text-center gap-3 bg-white/[0.03] border border-white/[0.07] rounded-2xl p-5 hover:border-white/15 transition-all">
                 <type.icon className={`w-6 h-6 ${type.color}`} />
-                <span className="text-[18px] text-neutral-400 font-medium leading-tight">{type.label}</span>
+                <span className="text-xs text-neutral-400 font-medium leading-tight">{type.label}</span>
               </motion.div>
             ))}
           </div>
@@ -226,7 +226,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-[#bdbdbd] font-bold tracking-wider text-[18px] uppercase mb-3 block">What we score</span>
+            <span className="text-[#bdbdbd] font-bold tracking-wider text-xs uppercase mb-3 block">What we score</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Three things AI checks on your website</h2>
             <p className="text-neutral-400 max-w-2xl mx-auto">
               AI looks at five pillars before it recommends a local business. Four are about your website and how you're described. The fifth, Local Presence, covers your Google listing, reviews and service area.
@@ -275,14 +275,14 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                   <div className={`w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center`}>
                     <pillar.icon className={`w-5 h-5 ${pillar.color}`} />
                   </div>
-                  <span className={`text-[18px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 border border-white/10 ${pillar.color}`}>{pillar.weight}</span>
+                  <span className={`text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 border border-white/10 ${pillar.color}`}>{pillar.weight}</span>
                 </div>
-                <h3 className={`text-[18px] font-bold ${pillar.color} mb-1`}>{pillar.title}</h3>
-                <p className="text-neutral-500 text-[18px] font-medium italic mb-4">{pillar.tagline}</p>
-                <p className="text-neutral-400 text-[18px] leading-relaxed mb-5">{pillar.body}</p>
+                <h3 className={`text-xl font-bold ${pillar.color} mb-1`}>{pillar.title}</h3>
+                <p className="text-neutral-500 text-xs font-medium italic mb-4">{pillar.tagline}</p>
+                <p className="text-neutral-400 text-sm leading-relaxed mb-5">{pillar.body}</p>
                 <div className="space-y-2">
                   {pillar.fixes.map((fix, j) => (
-                    <div key={j} className="flex items-start gap-2 text-[18px] text-neutral-300">
+                    <div key={j} className="flex items-start gap-2 text-xs text-neutral-300">
                       <CheckCircle2 className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${pillar.color}`} />
                       {fix}
                     </div>
@@ -298,7 +298,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-amber-400 font-bold tracking-wider text-[18px] uppercase mb-3 block">Your Google listing</span>
+            <span className="text-amber-400 font-bold tracking-wider text-xs uppercase mb-3 block">Your Google listing</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Your listing and your website should agree</h2>
             <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
               Google's AI can check details like your hours, prices and availability for customers. Your website and your Google Business Profile should tell the same story.
@@ -348,10 +348,10 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                 className={`rounded-2xl p-7 border ${card.border}`} style={{ background: card.bg }}>
                 <div className="flex items-center gap-3 mb-4">
                   <card.icon className={`w-5 h-5 ${card.color}`} />
-                  <h3 className="text-[18px] font-bold text-white">{card.title}</h3>
+                  <h3 className="text-base font-bold text-white">{card.title}</h3>
                 </div>
-                <p className="text-neutral-400 text-[18px] leading-relaxed mb-4">{card.body}</p>
-                <div className={`flex items-start gap-2 rounded-lg p-3 bg-white/[0.03] border border-white/[0.07] text-[18px] text-neutral-300`}>
+                <p className="text-neutral-400 text-sm leading-relaxed mb-4">{card.body}</p>
+                <div className={`flex items-start gap-2 rounded-lg p-3 bg-white/[0.03] border border-white/[0.07] text-xs text-neutral-300`}>
                   <Sparkles className={`w-3.5 h-3.5 mt-0.5 shrink-0 ${card.color}`} />
                   <span className="leading-relaxed">{card.insight}</span>
                 </div>
@@ -370,8 +370,8 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
 
           <div className="bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden">
             <div className="grid grid-cols-2 border-b border-white/10 bg-white/5">
-              <div className="p-5 font-bold text-neutral-400 text-[18px]">Without Rain OS</div>
-              <div className="p-5 font-bold text-[#bdbdbd] text-[18px] border-l border-white/5">With Rain OS</div>
+              <div className="p-5 font-bold text-neutral-400 text-sm">Without Rain OS</div>
+              <div className="p-5 font-bold text-[#bdbdbd] text-sm border-l border-white/5">With Rain OS</div>
             </div>
             {[
               ['AI doesn\'t mention your business', 'See whether ChatGPT, Google, Perplexity and Claude name you'],
@@ -384,11 +384,11 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               ['Visitors land on your site and leave', 'See the reasons visitors leave without calling'],
             ].map(([without, with_], i) => (
               <div key={i} className="grid grid-cols-2 border-b border-white/[0.05] last:border-0 hover:bg-white/[0.02] transition-colors">
-                <div className="p-5 flex items-start gap-2 text-[18px] text-neutral-500">
+                <div className="p-5 flex items-start gap-2 text-sm text-neutral-500">
                   <span className="text-neutral-700 mt-0.5 shrink-0">✕</span>
                   {without}
                 </div>
-                <div className="p-5 flex items-start gap-2 text-[18px] text-neutral-300 border-l border-white/5">
+                <div className="p-5 flex items-start gap-2 text-sm text-neutral-300 border-l border-white/5">
                   <CheckCircle2 className="w-4 h-4 text-[#bdbdbd] mt-0.5 shrink-0" />
                   {with_}
                 </div>
@@ -409,7 +409,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
             <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
               className="bg-white/[0.03] border border-white/10 rounded-2xl p-7">
               <div className={`text-4xl font-bold mb-2 ${stat.color}`}>{stat.value}</div>
-              <div className="text-neutral-400 text-[18px] leading-snug">{stat.label}</div>
+              <div className="text-neutral-400 text-sm leading-snug">{stat.label}</div>
             </motion.div>
           ))}
         </div>
@@ -423,14 +423,14 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-5">
               Find out what AI says about your business
             </h2>
-            <p className="text-neutral-400 text-[18px] mb-8 leading-relaxed">
+            <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
               Sign up, pick Local Businesses, and check your homepage. Rain OS shows where you're missing out and what to fix first.
             </p>
-            <a href="/login" className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 text-black rounded-md px-8 py-4 text-[18px] font-medium transition-colors">
+            <a href="/login" className="inline-flex items-center gap-2 bg-[#ffffff] hover:bg-neutral-200 text-black rounded-md px-8 py-4 text-base font-medium transition-colors">
               Check my business free
               <ArrowRight className="w-5 h-5" />
             </a>
-            <p className="text-neutral-600 text-[18px] mt-4">Free plan includes 5 analyses in total. No credit card required.</p>
+            <p className="text-neutral-600 text-xs mt-4">Free plan includes 5 analyses in total. No credit card required.</p>
           </motion.div>
         </div>
       </section>

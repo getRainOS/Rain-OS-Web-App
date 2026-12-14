@@ -158,7 +158,7 @@ export default function ContentWriters() {
                 </span>
               </h1>
 
-              <p className="w-0 min-w-full text-neutral-400 text-[18px] md:text-[18px] font-normal leading-relaxed">
+              <p className="w-0 min-w-full text-neutral-400 text-base md:text-lg font-normal leading-relaxed">
                 Rain OS shows you what to change so your writing is easier for AI to find and use, then checks whether AI is citing or mentioning you for the questions that matter.
               </p>
               </div>
@@ -190,7 +190,7 @@ export default function ContentWriters() {
                     onFocus={() => setHeroFocused(true)}
                     onBlur={() => setHeroFocused(false)}
                     onKeyDown={handleKeyDown}
-                    className="w-full h-40 bg-transparent border-0 resize-none p-6 text-neutral-200 focus:ring-0 focus:outline-none text-[18px] leading-relaxed font-sans relative z-10"
+                    className="w-full h-40 bg-transparent border-0 resize-none p-6 text-neutral-200 focus:ring-0 focus:outline-none text-lg leading-relaxed font-sans relative z-10"
                     required
                   />
                 </div>
@@ -199,7 +199,7 @@ export default function ContentWriters() {
                   <div className="flex items-center gap-4">
                     <button
                       type="submit"
-                      className="text-black rounded-xl px-6 py-2.5 text-[18px] font-bold transition-all flex items-center gap-2 group/btn"
+                      className="text-black rounded-xl px-6 py-2.5 text-sm font-bold transition-all flex items-center gap-2 group/btn"
                       style={{ background: 'var(--cyan)', boxShadow: '0 2px 8px rgba(0,0,0,0.4)' }}
                     >
                       Analyze now
@@ -251,11 +251,11 @@ export default function ContentWriters() {
                       : 'border-white/15 bg-white/[0.04]'
                   }`}
                 >
-                  <span className="text-[18px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{c.n}</span>
-                  <p className={`mt-6 text-[18px] md:text-2xl font-semibold leading-snug ${c.dim ? 'text-neutral-500' : 'text-white'}`}>
+                  <span className="text-[12px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{c.n}</span>
+                  <p className={`mt-6 text-xl md:text-2xl font-semibold leading-snug ${c.dim ? 'text-neutral-500' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`mt-4 text-[18px] leading-relaxed ${c.dim ? 'text-neutral-600' : c.featured ? 'text-neutral-200' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`mt-4 text-base leading-relaxed ${c.dim ? 'text-neutral-600' : c.featured ? 'text-neutral-200' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -272,7 +272,7 @@ export default function ContentWriters() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">How we score</span>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">How we score</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Four core pillars. One Rain Score.</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
                 Every analysis returns a weighted score across the dimensions that determine whether AI tools cite or mention your content.
@@ -295,8 +295,8 @@ export default function ContentWriters() {
                     <p.Icon className="w-6 h-6" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-[18px] md:text-2xl font-semibold text-white mb-2">{p.name}</h3>
-                    <p className="text-[18px] text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-xl md:text-2xl font-semibold text-white mb-2">{p.name}</h3>
+                    <p className="text-base text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -314,7 +314,7 @@ export default function ContentWriters() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white">From draft to cited or mentioned in three steps</h2>
             </motion.div>
 
@@ -329,8 +329,8 @@ export default function ContentWriters() {
                   className="text-center"
                 >
                   <span className="text-5xl md:text-6xl font-bold text-white/[0.08] block mb-6">{s.num}</span>
-                  <h3 className="text-[18px] md:text-2xl font-semibold text-white mb-3">{s.title}</h3>
-                  <p className="text-[18px] md:text-[18px] text-neutral-400 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-xl md:text-2xl font-semibold text-white mb-3">{s.title}</h3>
+                  <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -347,7 +347,7 @@ export default function ContentWriters() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Everything included</span>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Everything included</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white">Built for content writers</h2>
             </motion.div>
 
@@ -367,10 +367,10 @@ export default function ContentWriters() {
                     <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-white/15 bg-gradient-to-b from-white/[0.10] to-white/[0.02] text-white transition-transform duration-300 group-hover:scale-105">
                       <f.Icon className="h-6 w-6" strokeWidth={1.5} />
                     </div>
-                    <span className="text-[18px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{String(i + 1).padStart(2, '0')}</span>
+                    <span className="text-[12px] tracking-[0.12em] text-neutral-500" style={{ fontFamily: MONO }}>{String(i + 1).padStart(2, '0')}</span>
                   </div>
-                  <h3 className="mt-8 text-[18px] font-semibold text-white md:text-2xl">{f.title}</h3>
-                  <p className="mt-3 text-[18px] leading-relaxed text-neutral-400">{f.desc}</p>
+                  <h3 className="mt-8 text-xl font-semibold text-white md:text-2xl">{f.title}</h3>
+                  <p className="mt-3 text-base leading-relaxed text-neutral-400">{f.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -396,13 +396,13 @@ export default function ContentWriters() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 See how AI reads your writing
               </h2>
-              <p className="text-neutral-400 text-[18px] mb-8 leading-relaxed">
+              <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
                 Paste your content for a full AI readability score.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   onClick={() => navigate('/login')}
-                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-[18px] font-bold transition-all hover:scale-105 active:scale-95 group"
+                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-sm font-bold transition-all hover:scale-105 active:scale-95 group"
                   style={{ background: 'var(--cyan)' }}
                 >
                   Score your draft free

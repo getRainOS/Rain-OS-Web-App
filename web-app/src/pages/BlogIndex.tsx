@@ -27,7 +27,7 @@ export default function BlogIndex() {
       <div style={{ padding: '140px 24px 60px', maxWidth: '760px', margin: '0 auto' }}>
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-[18px] text-neutral-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors mb-8"
         >
           <ArrowLeft size={14} />
           Back to home
@@ -38,7 +38,7 @@ export default function BlogIndex() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-white font-bold tracking-wider text-[18px] uppercase mb-4 block">
+          <span className="text-white font-bold tracking-wider text-xs uppercase mb-4 block">
             Founders Mode
           </span>
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4 leading-tight">
@@ -57,7 +57,7 @@ export default function BlogIndex() {
           transition={{ duration: 0.5 }}
           className="mb-12"
         >
-          <h2 className="text-[18px] font-semibold text-white mb-4 flex items-center gap-3">
+          <h2 className="text-xl font-semibold text-white mb-4 flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5 text-white" />
             </div>
@@ -73,19 +73,19 @@ export default function BlogIndex() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <h2 className="text-[18px] font-semibold text-white mb-6 flex items-center gap-3">
+          <h2 className="text-xl font-semibold text-white mb-6 flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center shrink-0">
               <BookOpen className="w-5 h-5 text-white" />
             </div>
             All posts
           </h2>
           <div className="mb-8 flex flex-wrap items-center gap-3">
-            <label htmlFor="blog-audience" className="text-[18px] text-neutral-400">Show posts for</label>
+            <label htmlFor="blog-audience" className="text-sm text-neutral-400">Show posts for</label>
             <select
               id="blog-audience"
               value={audienceFilter}
               onChange={e => setAudienceFilter(e.target.value)}
-              className="h-9 rounded-md border border-white/10 bg-black px-3 text-[18px] text-white"
+              className="h-9 rounded-md border border-white/10 bg-black px-3 text-sm text-white"
             >
               <option value="all">Everyone and all lanes</option>
               {BLOG_AUDIENCES.map(a => (
@@ -99,8 +99,8 @@ export default function BlogIndex() {
             return (
               <div key={group.id} className="mb-10">
                 <div className="mb-4">
-                  <h3 className="text-[18px] font-semibold text-white">{group.label}</h3>
-                  <p className="text-[18px] text-neutral-500">{group.blurb}</p>
+                  <h3 className="text-base font-semibold text-white">{group.label}</h3>
+                  <p className="text-sm text-neutral-500">{group.blurb}</p>
                 </div>
                 <div className="space-y-4">
                   {groupPosts.map((post, i) => (
@@ -136,16 +136,16 @@ function FeaturedCard({ post, onClick }: { post: BlogPost; onClick: () => void }
           <BlogCover slug={post.slug} />
         </div>
         <div className="p-6 md:p-8 flex flex-col justify-center">
-          <span className="text-[18px] font-semibold uppercase tracking-wider text-white mb-3">
+          <span className="text-xs font-semibold uppercase tracking-wider text-white mb-3">
             {post.category}
           </span>
-          <h3 className="text-[18px] md:text-2xl font-bold text-white mb-3 leading-tight">
+          <h3 className="text-xl md:text-2xl font-bold text-white mb-3 leading-tight">
             {post.title}
           </h3>
-          <p className="text-[18px] text-neutral-400 leading-relaxed mb-4">
+          <p className="text-sm text-neutral-400 leading-relaxed mb-4">
             {post.subtitle}
           </p>
-          <div className="flex items-center gap-4 text-[18px] text-neutral-500 mt-auto">
+          <div className="flex items-center gap-4 text-xs text-neutral-500 mt-auto">
             <span className="flex items-center gap-1">
               <Calendar size={12} />
               {post.date}
@@ -171,16 +171,16 @@ function PostRow({ post, onClick }: { post: BlogPost; onClick: () => void }) {
         <BlogCover slug={post.slug} />
       </div>
       <div className="flex-1 min-w-0">
-        <span className="text-[18px] font-semibold uppercase tracking-wider text-white mb-2 block">
+        <span className="text-[11px] font-semibold uppercase tracking-wider text-white mb-2 block">
           {post.category}
         </span>
-        <h3 className="text-[18px] font-semibold text-white mb-1 leading-snug truncate">
+        <h3 className="text-base font-semibold text-white mb-1 leading-snug truncate">
           {post.title}
         </h3>
-        <p className="text-[18px] text-neutral-400 leading-relaxed line-clamp-2 mb-2">
+        <p className="text-sm text-neutral-400 leading-relaxed line-clamp-2 mb-2">
           {post.subtitle}
         </p>
-        <div className="flex items-center gap-4 text-[18px] text-neutral-500">
+        <div className="flex items-center gap-4 text-xs text-neutral-500">
           <span className="flex items-center gap-1">
             <Calendar size={11} />
             {post.date}

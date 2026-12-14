@@ -126,11 +126,11 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
 
         {/* Section header */}
         <div className="text-center mb-14">
-          <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Live preview</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Live preview</span>
           <h2 className="text-3xl md:text-5xl font-semibold text-white mb-4" style={{ letterSpacing: '-0.03em' }}>
             Your Rain Score, in real time
           </h2>
-          <p className="text-neutral-400 max-w-2xl mx-auto text-[18px] leading-relaxed">
+          <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
             Every analysis mode returns the same six-pillar score — whether you paste content, scan a URL, or connect your GitHub repo. See what that looks like across the full platform.
           </p>
         </div>
@@ -144,7 +144,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
               <button
                 key={i}
                 onClick={() => { setIdx(i); setPaused(true); }}
-                className="flex items-center gap-2 px-4 py-2 rounded-full text-[18px] font-bold uppercase tracking-widest transition-all duration-300"
+                className="flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all duration-300"
                 style={{
                   background: active ? s.modeBg : 'rgba(255,255,255,0.03)',
                   border: `1px solid ${active ? s.modeBorder : 'rgba(255,255,255,0.08)'}`,
@@ -153,7 +153,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
               >
                 <Icon className="w-3.5 h-3.5" />
                 {s.mode}
-                {i < 2 && <span className="text-[18px] opacity-60 font-normal normal-case tracking-normal">{i === 0 ? 'before' : 'after'}</span>}
+                {i < 2 && <span className="text-[9px] opacity-60 font-normal normal-case tracking-normal">{i === 0 ? 'before' : 'after'}</span>}
               </button>
             );
           })}
@@ -175,7 +175,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                   <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: data.modeBg, border: `1px solid ${data.modeBorder}` }}>
                     <ModeIcon className="w-4 h-4" style={{ color: data.modeColor }} />
                   </div>
-                  <span className="text-[18px] font-bold uppercase tracking-widest" style={{ color: data.modeColor }}>{data.mode}</span>
+                  <span className="text-sm font-bold uppercase tracking-widest" style={{ color: data.modeColor }}>{data.mode}</span>
                 </div>
 
                 {idx === 0 && (
@@ -184,7 +184,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                     <p className="text-neutral-400 leading-relaxed mb-6">Connect your GitHub repo and Rain OS reads the actual source files your AI tool generated. Most vibe-coded apps score below 40 before optimization — missing llms.txt, no schema, JS-only rendering.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <AlertTriangle className="w-5 h-5 text-white shrink-0" />
-                      <span className="text-[18px] text-white">3 critical AEO gaps found in source</span>
+                      <span className="text-sm text-white">3 critical AEO gaps found in source</span>
                     </div>
                   </>
                 )}
@@ -194,7 +194,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                     <p className="text-neutral-400 leading-relaxed mb-6">After acting on Rain OS recommendations — adding llms.txt, schema markup, and a static HTML fallback — the same Bolt app went from invisible to highly citable.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <CheckCircle2 className="w-5 h-5 text-white shrink-0" />
-                      <span className="text-[18px] text-white">All critical gaps resolved</span>
+                      <span className="text-sm text-white">All critical gaps resolved</span>
                     </div>
                   </>
                 )}
@@ -204,7 +204,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                     <p className="text-neutral-400 leading-relaxed mb-6">Paste a URL and Rain OS fetches the raw HTML — the same way AI crawlers see it. Surface missing schema, robots issues, open graph gaps, and llms.txt status in seconds.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <Zap className="w-5 h-5 text-white shrink-0" />
-                      <span className="text-[18px] text-white">2 fixable issues found — score impact: +18pts</span>
+                      <span className="text-sm text-white">2 fixable issues found — score impact: +18pts</span>
                     </div>
                   </>
                 )}
@@ -214,7 +214,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                     <p className="text-neutral-400 leading-relaxed mb-6">Works on blog posts, landing pages, product copy, or anything else. Get a weighted Rain Score with actionable recommendations — and built-in rewrite tools to fix issues without leaving the dashboard.</p>
                     <div className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/10">
                       <Sparkles className="w-5 h-5 text-white shrink-0" />
-                      <span className="text-[18px] text-white">Highly citable — AI engines will name and link this</span>
+                      <span className="text-sm text-white">Highly citable — AI engines will name and link this</span>
                     </div>
                   </>
                 )}
@@ -223,7 +223,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
 
             <button
               onClick={onAnalyzeClick}
-              className="group inline-flex items-center gap-2 text-[18px] font-semibold text-white hover:text-white transition-colors mt-8"
+              className="group inline-flex items-center gap-2 text-sm font-semibold text-white hover:text-white transition-colors mt-8"
             >
               Try it free with your own content
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -244,7 +244,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-2">
                     <span className="flex h-1.5 w-1.5 rounded-full animate-pulse" style={{ background: data.modeColor }} />
-                    <span className="text-[18px] font-semibold text-neutral-400">Rain OS Analysis</span>
+                    <span className="text-xs font-semibold text-neutral-400">Rain OS Analysis</span>
                   </div>
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -253,7 +253,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 4 }}
                       transition={{ duration: 0.3 }}
-                      className="flex items-center gap-1.5 text-[18px] font-bold px-2.5 py-1 rounded-full"
+                      className="flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full"
                       style={{ background: data.modeBg, border: `1px solid ${data.modeBorder}`, color: data.modeColor }}
                     >
                       <ModeIcon className="w-3 h-3" />
@@ -297,7 +297,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                           {data.score}
                         </motion.span>
                       </AnimatePresence>
-                      <span className="text-[18px] text-neutral-500 uppercase tracking-wide font-semibold">Rain Score</span>
+                      <span className="text-[9px] text-neutral-500 uppercase tracking-wide font-semibold">Rain Score</span>
                     </div>
                   </div>
 
@@ -307,7 +307,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                         <p.Icon className="w-3 h-3 shrink-0" style={{ color: p.color }} />
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between mb-0.5">
-                            <span className="text-[18px] text-neutral-400 truncate font-medium">{p.name}</span>
+                            <span className="text-[10px] text-neutral-400 truncate font-medium">{p.name}</span>
                             <AnimatePresence mode="wait">
                               <motion.span
                                 key={idx + '-' + i}
@@ -315,7 +315,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
                                 transition={{ duration: 0.25, delay: i * 0.06 }}
-                                className="text-[18px] font-bold tabular-nums ml-1 shrink-0"
+                                className="text-[10px] font-bold tabular-nums ml-1 shrink-0"
                                 style={{ color: p.color }}
                               >
                                 {p.score}
@@ -353,10 +353,10 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                     >
                       {data.signals.map((sig, i) => (
                         <div key={i} className="flex items-center gap-2">
-                          <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 text-[18px] font-black ${sig.ok ? 'bg-white/[0.05] text-white' : 'bg-white/[0.05] text-white'}`}>
+                          <span className={`w-3.5 h-3.5 rounded-full flex items-center justify-center shrink-0 text-[8px] font-black ${sig.ok ? 'bg-white/[0.05] text-white' : 'bg-white/[0.05] text-white'}`}>
                             {sig.ok ? '✓' : '✕'}
                           </span>
-                          <span className={`text-[18px] font-medium ${sig.ok ? 'text-white' : 'text-white'}`}>{sig.label}</span>
+                          <span className={`text-[10px] font-medium ${sig.ok ? 'text-white' : 'text-white'}`}>{sig.label}</span>
                         </div>
                       ))}
                     </motion.div>
@@ -372,7 +372,7 @@ export const DemoShowcase = ({ onAnalyzeClick }: DemoShowcaseProps) => {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.3 }}
-                      className="text-[18px] text-center font-semibold mb-3"
+                      className="text-xs text-center font-semibold mb-3"
                       style={{ color: data.statusColor }}
                     >
                       {data.status}
