@@ -35,7 +35,7 @@ export default function TrendCard({ week = WEEKS - 1 }: { week?: number }) {
 
   return (
     <div className="flex h-full flex-col rounded-md border border-white/[0.07] bg-black p-4">
-      <div className="mb-3 flex items-center justify-between text-[11px] text-neutral-500" style={{ fontFamily: MONO }}>
+      <div className="mb-3 flex items-center justify-between text-lg text-neutral-500" style={{ fontFamily: MONO }}>
         <span>LAST {WEEKS} ANALYSES</span>
         <span>ANALYSIS {current + 1} OF {WEEKS}</span>
       </div>
@@ -72,7 +72,7 @@ export default function TrendCard({ week = WEEKS - 1 }: { week?: number }) {
           />
         ))}
       </svg>
-      <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-[12px] text-neutral-400">
+      <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2 text-lg text-neutral-400">
         {SERIES.map(s => (
           <li key={s.key} className="flex items-center gap-2">
             <span className="inline-block h-2 w-2 rounded-full" style={{ background: PILLAR_CHART_COLORS[s.key] }} />

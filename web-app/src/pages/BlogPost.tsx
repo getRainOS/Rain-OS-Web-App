@@ -23,7 +23,7 @@ export default function BlogPost() {
         <h2 style={{ fontSize: '24px', fontWeight: 600 }}>Post not found</h2>
         <button
           onClick={() => navigate('/blog')}
-          className="text-white rounded-lg px-5 py-2.5 text-sm font-semibold cursor-pointer"
+          className="text-white rounded-lg px-5 py-2.5 text-lg font-semibold cursor-pointer"
           style={{ background: '#e5e5e5' }}
         >
           Back to blog
@@ -46,7 +46,7 @@ export default function BlogPost() {
       <div style={{ padding: '140px 24px 60px', maxWidth: '760px', margin: '0 auto' }}>
         <button
           onClick={() => navigate('/blog')}
-          className="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-lg text-neutral-400 hover:text-white transition-colors mb-8"
         >
           <ArrowLeft size={14} />
           All posts
@@ -57,7 +57,7 @@ export default function BlogPost() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="text-white font-bold tracking-wider text-xs uppercase mb-4 block">
+          <span className="text-white font-bold tracking-wider text-lg uppercase mb-4 block">
             {post.category}
           </span>
           <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
@@ -79,14 +79,14 @@ export default function BlogPost() {
           transition={{ duration: 0.4 }}
           className="flex items-center gap-4 mb-12 flex-wrap"
         >
-          <span className="text-xs font-semibold uppercase tracking-wider text-white px-3 py-1.5 rounded-md bg-white/[0.03] border border-white/10">
+          <span className="text-lg font-semibold uppercase tracking-wider text-white px-3 py-1.5 rounded-md bg-white/[0.03] border border-white/10">
             {post.category}
           </span>
-          <span className="flex items-center gap-1 text-sm text-neutral-400">
+          <span className="flex items-center gap-1 text-lg text-neutral-400">
             <Calendar size={14} />
             {post.date}
           </span>
-          <span className="flex items-center gap-1 text-sm text-neutral-400">
+          <span className="flex items-center gap-1 text-lg text-neutral-400">
             <Clock size={14} />
             {post.readTime}
           </span>
@@ -131,12 +131,12 @@ export default function BlogPost() {
           transition={{ duration: 0.4 }}
           className="flex items-center gap-3 py-4 border-y border-white/[0.06] mb-10"
         >
-          <div className="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold text-white shrink-0" style={{ background: 'linear-gradient(135deg, #e5e5e5, #e5e5e5)' }}>
+          <div className="w-9 h-9 rounded-full flex items-center justify-center text-lg font-bold text-white shrink-0" style={{ background: 'linear-gradient(135deg, #e5e5e5, #e5e5e5)' }}>
             {post.author[0]}
           </div>
           <div>
-            <div className="text-sm font-semibold text-white">{post.author}</div>
-            <div className="text-xs text-neutral-400">{post.authorRole}</div>
+            <div className="text-lg font-semibold text-white">{post.author}</div>
+            <div className="text-lg text-neutral-400">{post.authorRole}</div>
           </div>
         </motion.div>
 
@@ -173,7 +173,7 @@ export default function BlogPost() {
                   className="pl-5 flex flex-col gap-2"
                 >
                   {items.map((item, j) => (
-                    <li key={j} className="text-[15px] leading-relaxed text-neutral-300 flex items-start gap-2">
+                    <li key={j} className="text-lg leading-relaxed text-neutral-300 flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-white mt-2 shrink-0" />
                       {item.replace('- ', '')}
                     </li>
@@ -190,7 +190,7 @@ export default function BlogPost() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4 }}
-                className="text-[15px] leading-relaxed text-neutral-400"
+                className="text-lg leading-relaxed text-neutral-400"
               >
                 {parts.map((part, j) => {
                   if (part.startsWith('**') && part.endsWith('**')) {
@@ -219,7 +219,7 @@ export default function BlogPost() {
           </p>
           <button
             onClick={() => navigate('/login')}
-            className="inline-flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-sm font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-lg font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer"
             style={{ background: 'var(--cyan)' }}
           >
             Scan my content free

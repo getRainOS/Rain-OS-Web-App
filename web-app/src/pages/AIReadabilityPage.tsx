@@ -49,14 +49,14 @@ export default function AIReadabilityPage() {
       <div style={{ padding: '140px 24px 60px', maxWidth: '760px', margin: '0 auto' }}>
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-sm text-neutral-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-lg text-neutral-400 hover:text-white transition-colors mb-8"
         >
           <ArrowLeft size={14} />
           Back to home
         </button>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <span className="mb-4 block text-xs font-bold uppercase tracking-wider text-white">AI readability</span>
+          <span className="mb-4 block text-lg font-bold uppercase tracking-wider text-white">AI readability</span>
           <h1 className="mb-4 text-4xl font-bold leading-tight text-white md:text-5xl">
             Make your business easy for AI to find and use
           </h1>
@@ -108,19 +108,19 @@ export default function AIReadabilityPage() {
             {PILLARS.map(p => (
               <div key={p.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="font-medium text-white">{p.name}</div>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{p.body}</p>
+                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{p.body}</p>
               </div>
             ))}
           </div>
           <div className="mt-6 space-y-3">
-            <div className="text-[12px] text-neutral-500">FOR ONE LANE ONLY</div>
+            <div className="text-lg text-neutral-500">FOR ONE LANE ONLY</div>
             {LANE_PILLARS.map(p => (
               <div key={p.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="flex items-baseline justify-between gap-4">
                   <div className="font-medium text-white">{p.name}</div>
-                  <div className="text-[12px] text-neutral-500">{p.who}</div>
+                  <div className="text-lg text-neutral-500">{p.who}</div>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{p.body}</p>
+                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{p.body}</p>
               </div>
             ))}
           </div>
@@ -132,7 +132,7 @@ export default function AIReadabilityPage() {
             {MEASURES.map(m => (
               <div key={m.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="font-medium text-white">{m.name}</div>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-400">{m.body}</p>
+                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{m.body}</p>
               </div>
             ))}
           </div>
@@ -148,7 +148,7 @@ export default function AIReadabilityPage() {
         <div>
           <button
             onClick={() => navigate('/login')}
-            className="h-11 rounded-md bg-white px-6 text-[15px] font-medium text-black transition-colors hover:bg-neutral-200"
+            className="h-11 rounded-md bg-white px-6 text-lg font-medium text-black transition-colors hover:bg-neutral-200"
           >
             Check my site free
           </button>

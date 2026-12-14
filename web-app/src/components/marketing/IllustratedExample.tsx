@@ -196,9 +196,9 @@ export function LaneSection({ index, onPick }: { index: number; onPick: (i: numb
     <section ref={ref} className="relative z-10 pb-28 border-t border-white/[0.06]">
       <div className="h-28" aria-hidden />
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
-        <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Who it's for</div>
+        <div className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Who it's for</div>
         <h2 className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance">Users we work with</h2>
-        <div className="mt-8 text-[13px] text-neutral-500">Choose one</div>
+        <div className="mt-8 text-lg text-neutral-500">Choose one</div>
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-start">
           <ul role="tablist" aria-orientation="vertical" aria-label="Lanes we work with" className="border-t border-white/10">
             {EXAMPLES.map((e, i) => {
@@ -212,13 +212,13 @@ export function LaneSection({ index, onPick }: { index: number; onPick: (i: numb
                     className={`relative flex w-full flex-col border-b border-white/10 py-5 pl-5 pr-2 text-left transition-colors ${on ? 'text-white' : 'text-neutral-500 hover:text-neutral-300'}`}
                   >
                     <span className={`absolute left-0 top-0 h-full w-px ${on ? 'bg-white' : 'bg-transparent'}`} />
-                    <span className="text-[17px] font-medium">{e.tab}</span>
-                    <span className="mt-1 text-[14px] text-neutral-500">{e.blurb}</span>
+                    <span className="text-lg font-medium">{e.tab}</span>
+                    <span className="mt-1 text-lg text-neutral-500">{e.blurb}</span>
                   </button>
                   {on && (
                     <div className="px-5 pb-8 pt-2 lg:hidden">
                       <Drawing strokes={e.drawing} />
-                      <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">{e.how}</p>
+                      <p className="mt-4 text-lg leading-relaxed text-neutral-400">{e.how}</p>
                     </div>
                   )}
                 </li>
@@ -227,7 +227,7 @@ export function LaneSection({ index, onPick }: { index: number; onPick: (i: numb
           </ul>
           <motion.div key={ex.id} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.4 }} className="hidden lg:block lg:pl-12">
             <Drawing strokes={ex.drawing} />
-            <p className="mt-6 max-w-md text-[15px] leading-relaxed text-neutral-400">{ex.how}</p>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-neutral-400">{ex.how}</p>
           </motion.div>
         </div>
       </div>
@@ -274,18 +274,18 @@ export function TrackExample({ index, inline = false, engine = 'All AI engines' 
   return (
     <div className={inline ? 'mt-16 md:mt-20 mb-16 md:mb-20' : 'relative z-10 py-28 border-t border-white/[0.06]'}>
       <div className={inner}>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Tracked weekly</div>
+        <div className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Tracked weekly</div>
         <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.035em] leading-[1.02] text-white">Track the questions that matter, every week</h2>
         <p className="mt-4 text-neutral-400 max-w-2xl">Re-check the questions your customers ask AI, and get an email when AI starts or stops citing you. Included with Pro and Business.</p>
         <div className="mt-8 rounded-xl border border-white/10 bg-[#0a0a0a]">
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[12px] text-neutral-500" style={MONO}>
+        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-lg text-neutral-500" style={MONO}>
           <span>ENGINE</span><span className="text-neutral-300">{engine}</span>
         </div>
         <div className="divide-y divide-white/10">
           {rows.map((r, n) => (
             <div key={`${index}-${n}`} className="flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between md:p-6">
               <div className="min-w-0">
-                <div className="text-[15px] text-white">{r.q}</div>
+                <div className="text-lg text-white">{r.q}</div>
                 <div className="mt-2 flex items-center gap-1.5" aria-label="Past weekly results">
                   {r.history.map((cited, d) => (
                     <span key={d} className={`h-2 w-2 rounded-full ${cited ? 'bg-white' : 'bg-white/20'}`} />
@@ -293,8 +293,8 @@ export function TrackExample({ index, inline = false, engine = 'All AI engines' 
                 </div>
               </div>
               <div className="shrink-0 text-left md:text-right">
-                <div className={`text-[13px] font-medium ${TONE_TEXT[r.tone]}`}>{r.status}</div>
-                <div className="mt-1 text-[12px] text-neutral-500" style={MONO}>Next check Dec 3</div>
+                <div className={`text-lg font-medium ${TONE_TEXT[r.tone]}`}>{r.status}</div>
+                <div className="mt-1 text-lg text-neutral-500" style={MONO}>Next check Dec 3</div>
               </div>
             </div>
           ))}

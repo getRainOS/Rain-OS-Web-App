@@ -85,7 +85,7 @@ export default function VibeCoders() {
               {platforms.map((label) => (
                 <span
                   key={label}
-                  className="px-4 py-1.5 rounded-md text-xs font-semibold"
+                  className="px-4 py-1.5 rounded-md text-lg font-semibold"
                   style={{
                     background: 'rgba(255,255,255,0.05)',
                     border: '1px solid rgba(255,255,255,0.12)',
@@ -105,7 +105,7 @@ export default function VibeCoders() {
             >
               <button
                 onClick={() => navigate('/login')}
-                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-sm font-bold transition-all hover:scale-105 active:scale-95 group"
+                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
                 style={{ background: 'var(--cyan)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
                 onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--cyan)')}
@@ -172,13 +172,13 @@ export default function VibeCoders() {
                   }`}
                 >
                   <p
-                    className={`text-sm font-bold mb-2 ${
+                    className={`text-lg font-bold mb-2 ${
                       c.highlight ? 'text-neutral-300' : c.dim ? 'text-neutral-400' : 'text-white'
                     }`}
                   >
                     {c.label}
                   </p>
-                  <p className={`text-sm leading-relaxed ${c.dim ? 'text-neutral-400' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-lg leading-relaxed ${c.dim ? 'text-neutral-400' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -197,7 +197,7 @@ export default function VibeCoders() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
+              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze in your repo or URL</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
                 Each signal has a direct impact on whether AI search engines can discover, understand, and cite your vibe-coded project.
@@ -225,8 +225,8 @@ export default function VibeCoders() {
                     <p.Icon className="w-5 h-5" strokeWidth={1.5} style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-lg font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -252,7 +252,7 @@ export default function VibeCoders() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
+              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Built for people who ship fast</h2>
               <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
                 You already watch your build's deploy logs. This is the same instinct, pointed at whether AI can actually read what you shipped — real trendlines, not a vibe check.
@@ -271,7 +271,7 @@ export default function VibeCoders() {
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                 <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/dashboard</span>
+                <span className="ml-3 text-lg text-neutral-500 font-mono">getrainos.com/dashboard</span>
               </div>
               <img src="/screenshots/dashboard-chart.png" alt="Rain OS pillar breakdown dashboard showing Structure, Digital Authority, Conversion Readiness, and Easy to Quote trendlines" className="w-full block" />
             </motion.div>
@@ -289,7 +289,7 @@ export default function VibeCoders() {
                   <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                   <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/citation-monitor</span>
+                  <span className="ml-3 text-lg text-neutral-500 font-mono">getrainos.com/citation-monitor</span>
                 </div>
                 <img src="/screenshots/citation-map.png" alt="Rain OS citation map showing which countries AI tools are citing your domain from" className="w-full block" />
               </motion.div>
@@ -301,11 +301,11 @@ export default function VibeCoders() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="md:col-span-2 rounded-2xl border border-white/10 bg-white/[0.03] p-7 h-full flex flex-col justify-center"
               >
-                <h3 className="text-base font-semibold text-white mb-3">You shipped it in an afternoon. Now find out if AI can even see it.</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed mb-4">
+                <h3 className="text-lg font-semibold text-white mb-3">You shipped it in an afternoon. Now find out if AI can even see it.</h3>
+                <p className="text-lg text-neutral-400 leading-relaxed mb-4">
                   Repo scans, live-site checks, citation tracking, and a world map of where your domain actually gets cited — the same dashboard whether you vibe-coded it in Bolt or hand-wrote every line.
                 </p>
-                <a href="/login" className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-neutral-300 transition-colors">
+                <a href="/login" className="inline-flex items-center gap-1.5 text-lg font-semibold text-white hover:text-neutral-300 transition-colors">
                   Scan your build free
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
@@ -324,7 +324,7 @@ export default function VibeCoders() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Before you ship</span>
+              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Before you ship</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Six things AI-built sites get wrong</h2>
               <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
                 Fast builds skip the parts search and AI tools rely on. These checks are worth running before launch and again after big changes.
@@ -367,12 +367,12 @@ export default function VibeCoders() {
                   className="rounded-2xl p-7 border border-white/10 bg-white/[0.03]"
                 >
                   <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
-                  <p className="text-neutral-400 text-sm leading-relaxed">{card.body}</p>
+                  <p className="text-neutral-400 text-lg leading-relaxed">{card.body}</p>
                 </motion.div>
               ))}
             </div>
 
-            <p className="mt-10 text-center text-neutral-500 text-sm max-w-2xl mx-auto leading-relaxed">
+            <p className="mt-10 text-center text-neutral-500 text-lg max-w-2xl mx-auto leading-relaxed">
               Also: put forms, uploads and inputs behind an established form service rather than a custom handler, turn on Dependabot alerts for your repo, and watch Search Console's Security Issues report. Hacked sites can end up with spam pages and warnings in search results.
             </p>
           </div>
@@ -395,7 +395,7 @@ export default function VibeCoders() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   onClick={() => navigate('/login')}
-                  className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-sm font-bold transition-all hover:scale-105 active:scale-95 group"
+                  className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
                 style={{ background: 'var(--cyan)' }}
                 onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
                 onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--cyan)')}

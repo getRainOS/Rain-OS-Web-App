@@ -109,9 +109,9 @@ export default function PrivacyPolicy() {
 
       <main className="relative z-10 max-w-3xl mx-auto px-6 pt-36 pb-24">
         <div className="mb-12">
-          <span className="text-white font-bold tracking-wider text-xs uppercase mb-3 block">Legal</span>
+          <span className="text-white font-bold tracking-wider text-lg uppercase mb-3 block">Legal</span>
           <h1 className="text-4xl md:text-5xl font-semibold text-white mb-3" style={{ letterSpacing: '-0.03em' }}>Privacy Policy</h1>
-          <p className="text-neutral-500 text-sm">Last updated: {LAST_UPDATED}</p>
+          <p className="text-neutral-500 text-lg">Last updated: {LAST_UPDATED}</p>
           <p className="text-neutral-400 mt-4 leading-relaxed">
             Rain OS is built to help you improve how AI engines read and cite your content. We take data privacy seriously
             and try to collect only what is necessary to operate the service. This policy explains what we collect, why,
@@ -125,7 +125,7 @@ export default function PrivacyPolicy() {
               <h2 className="text-lg font-semibold text-white mb-4">{s.title}</h2>
               <ul className="space-y-3">
                 {s.body.map((p, j) => (
-                  <li key={j} className="text-neutral-400 leading-relaxed text-base pl-4 border-l border-white/10">{p}</li>
+                  <li key={j} className="text-neutral-400 leading-relaxed text-lg pl-4 border-l border-white/10">{p}</li>
                 ))}
               </ul>
             </div>

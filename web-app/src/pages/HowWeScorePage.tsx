@@ -28,7 +28,7 @@ export default function HowWeScorePage() {
     <div className="min-h-screen bg-black text-white">
       <MarketingNav onLoginClick={() => navigate('/')} onGetStartedClick={() => navigate('/')} />
       <main className="mx-auto max-w-4xl px-6 pt-36 pb-24">
-        <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">How we score</div>
+        <div className="text-lg uppercase tracking-[0.14em] text-neutral-500">How we score</div>
         <h1 className="mt-4 text-4xl md:text-5xl font-semibold tracking-[-0.03em]">How the Rain Score is built</h1>
         <p className="mt-5 text-lg leading-relaxed text-neutral-400">
           The Rain Score measures how readable your content is for AI. It is not a prediction of citations, rankings or sales. Each pillar is scored from 0 to 100, and the overall score is a weighted average of the pillars for your kind of business.
@@ -39,7 +39,7 @@ export default function HowWeScorePage() {
           The overall score is a weighted average, not a total. The weights add up to 100%, so the overall score always falls between the lowest and highest pillar score. The weights for each kind of business are below.
         </p>
         <div className="mt-6 overflow-x-auto rounded-xl border border-white/10">
-          <table className="w-full text-left text-[13px]">
+          <table className="w-full text-left text-lg">
             <thead className="border-b border-white/10 text-neutral-500">
               <tr><th className="p-3 font-medium">Business type</th><th className="p-3 font-medium">Structure</th><th className="p-3 font-medium">Digital Authority</th><th className="p-3 font-medium">Conversion</th><th className="p-3 font-medium">Easy to Quote</th><th className="p-3 font-medium">Product</th><th className="p-3 font-medium">Local</th></tr>
             </thead>
@@ -60,11 +60,11 @@ export default function HowWeScorePage() {
         <div className="mt-8 space-y-6">
           {PILLARS.map(p => (
             <div key={p.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6">
-              <div className="text-[16px] font-semibold text-white">{p.name}</div>
-              <p className="mt-2 text-[14px] text-neutral-400">{p.what}</p>
-              <div className="mt-4 grid gap-4 md:grid-cols-2 text-[13px]">
-                <div><div className="text-[11px] uppercase tracking-[0.12em] text-neutral-500">Checked by rule</div><p className="mt-1 text-neutral-300">{p.measured}</p></div>
-                <div><div className="text-[11px] uppercase tracking-[0.12em] text-neutral-500">Judged by AI</div><p className="mt-1 text-neutral-300">{p.judged}</p></div>
+              <div className="text-lg font-semibold text-white">{p.name}</div>
+              <p className="mt-2 text-lg text-neutral-400">{p.what}</p>
+              <div className="mt-4 grid gap-4 md:grid-cols-2 text-lg">
+                <div><div className="text-lg uppercase tracking-[0.12em] text-neutral-500">Checked by rule</div><p className="mt-1 text-neutral-300">{p.measured}</p></div>
+                <div><div className="text-lg uppercase tracking-[0.12em] text-neutral-500">Judged by AI</div><p className="mt-1 text-neutral-300">{p.judged}</p></div>
               </div>
             </div>
           ))}
