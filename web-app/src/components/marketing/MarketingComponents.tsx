@@ -33,45 +33,39 @@ export const HybridFuture = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="w-full max-w-2xl"
+            className="w-full max-w-xl"
           >
-            <svg viewBox="0 0 640 320" className="h-auto w-full" role="img" aria-label="Humans and machines overlap in Rain OS: clear to people, clear to machines, and good for SEO.">
+            <svg viewBox="0 0 660 400" className="h-auto w-full" role="img" aria-label="A Venn diagram. Humans find content easy to read. Machines find it easy to parse. Rain OS works in the overlap, where content is clear to both.">
               <defs>
                 <pattern id="rainDots" width="6" height="6" patternUnits="userSpaceOnUse">
                   <rect width="6" height="6" fill="#ffffff" />
-                  <circle cx="3" cy="3" r="1.4" fill="#000000" />
+                  <circle cx="3" cy="3" r="1.6" fill="#000000" />
                 </pattern>
                 <clipPath id="rainHumansClip">
-                  <circle cx="210" cy="160" r="120" />
+                  <circle cx="260" cy="200" r="140" />
                 </clipPath>
               </defs>
 
-              {/* Machines: solid black, outlined so it reads on a black page. */}
-              <circle cx="300" cy="160" r="120" fill="#000000" stroke="#ffffff" strokeWidth="2" />
+              {/* Machines: solid black with a light outline. */}
+              <circle cx="400" cy="200" r="140" fill="#000000" stroke="#ffffff" strokeWidth="2" />
               {/* Humans: white with a black outline. */}
-              <circle cx="210" cy="160" r="120" fill="#ffffff" stroke="#000000" strokeWidth="3" />
+              <circle cx="260" cy="200" r="140" fill="#ffffff" stroke="#000000" strokeWidth="3" />
               {/* The overlap, dotted. */}
               <g clipPath="url(#rainHumansClip)">
-                <circle cx="300" cy="160" r="120" fill="url(#rainDots)" />
+                <circle cx="400" cy="200" r="140" fill="url(#rainDots)" />
               </g>
 
-              <text x="135" y="166" textAnchor="middle" fill="#000000" fontSize="22" fontWeight="700">Humans</text>
-              <text x="366" y="248" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700">Machines</text>
+              {/* One label per region, each centred in its region. */}
+              <text x="190" y="190" textAnchor="middle" fill="#000000" fontSize="24" fontWeight="700">Humans</text>
+              <text x="190" y="218" textAnchor="middle" fill="#000000" fontSize="18">Easy to read</text>
 
-              {/* Callouts: a dot in the overlap, a leader line, and a label. */}
-              {[
-                { y: 110, dotX: 236, label: 'Clear to people' },
-                { y: 160, dotX: 250, label: 'Clear to machines' },
-                { y: 210, dotX: 236, label: 'Good for SEO' },
-              ].map(c => (
-                <g key={c.label}>
-                  <polyline points={`${c.dotX},${c.y} 470,${c.y}`} fill="none" stroke="#ffffff" strokeWidth="1.5" />
-                  <circle cx={c.dotX} cy={c.y} r="4" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
-                  <text x="480" y={c.y + 5} fill="#ffffff" fontSize="17" fontWeight="600">{c.label}</text>
-                </g>
-              ))}
+              <rect x="262" y="168" width="136" height="64" rx="8" fill="#000000" stroke="#ffffff" strokeWidth="1.5" />
+              <text x="330" y="196" textAnchor="middle" fill="#ffffff" fontSize="22" fontWeight="700">Rain OS</text>
+              <text x="330" y="220" textAnchor="middle" fill="#ffffff" fontSize="18">Clear to both</text>
+
+              <text x="470" y="190" textAnchor="middle" fill="#ffffff" fontSize="24" fontWeight="700">Machines</text>
+              <text x="470" y="218" textAnchor="middle" fill="#ffffff" fontSize="18">Easy to parse</text>
             </svg>
-            <div className="mt-2 text-right text-lg text-neutral-400">Rain OS</div>
           </motion.div>
         </motion.div>
 
