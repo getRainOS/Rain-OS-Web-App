@@ -111,7 +111,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
           <a href="/" className={"font-bold text-2xl tracking-tighter shrink-0 text-white"}>
             <span className="flex flex-col items-start leading-none">
               <Logo size={22} />
-              <span className="mt-1 text-lg font-normal tracking-normal text-neutral-500">Optimization Systems</span>
+              <span className="mt-1 text-[10px] font-normal tracking-normal text-neutral-500">Optimization Systems</span>
             </span>
           </a>
 
