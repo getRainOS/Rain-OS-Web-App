@@ -49,18 +49,18 @@ export default function AIReadabilityPage() {
       <div style={{ padding: '140px 24px 60px', maxWidth: '760px', margin: '0 auto' }}>
         <button
           onClick={() => navigate('/')}
-          className="flex items-center gap-2 text-lg text-neutral-400 hover:text-white transition-colors mb-8"
+          className="flex items-center gap-2 text-[18px] text-neutral-400 hover:text-white transition-colors mb-8"
         >
           <ArrowLeft size={14} />
           Back to home
         </button>
 
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-          <span className="mb-4 block text-lg font-bold uppercase tracking-wider text-white">AI readability</span>
+          <span className="mb-4 block text-[18px] font-bold uppercase tracking-wider text-white">AI readability</span>
           <h1 className="mb-4 text-4xl font-bold leading-tight text-white md:text-5xl">
             Make your business easy for AI to find and use
           </h1>
-          <p className="mb-6 text-lg leading-relaxed text-neutral-400">
+          <p className="mb-6 text-[18px] leading-relaxed text-neutral-400">
             AI chatbots read your pages before they answer. If your pages are clear, structured and easy to quote from, the AI can understand what you offer. Rain OS measures how readable your pages are, shows where they fall short, and tells you what to change.
           </p>
         </motion.div>
@@ -68,14 +68,14 @@ export default function AIReadabilityPage() {
 
       <div className="mx-auto max-w-3xl space-y-16 px-6 pb-24">
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">What we measure</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">What we measure</h2>
           <p className="leading-relaxed text-neutral-400">
             AI readability is how easily an AI can find, understand and use your pages. Rain OS scores it on four core pillars, and you can act on the result at your next analysis. Readability is what you control; the pillars show where to improve it.
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">Tracking what AI says about you</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">Tracking what AI says about you</h2>
           <ol className="space-y-3 leading-relaxed text-neutral-400">
             <li><span className="font-medium text-white">Mentions.</span> Whether AI names your business in an answer.</li>
             <li><span className="font-medium text-white">Citations.</span> Whether AI links to one of your pages as a source.</li>
@@ -84,7 +84,7 @@ export default function AIReadabilityPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">From mention to citation</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">From mention to citation</h2>
           <ul className="space-y-4 leading-relaxed text-neutral-400">
             <li><span className="font-medium text-white">Mentioned:</span> the AI names your business in its answer, without linking to one of your pages. A mention often comes first.</li>
             <li><span className="font-medium text-white">Cited:</span> the AI links to one of your pages as a source for what it says. Mentions and citations go together, so Rain OS tracks both.</li>
@@ -93,14 +93,14 @@ export default function AIReadabilityPage() {
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">Using a fact is not the same as mentioning a business</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">Using a fact is not the same as mentioning a business</h2>
           <p className="leading-relaxed text-neutral-400">
             An AI can repeat a fact from your page without naming your business or linking to it. That is why we score how clear your facts are, under Easy to Quote, but we count only mentions and citations as results.
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">What your pages need</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">What your pages need</h2>
           <p className="mb-6 leading-relaxed text-neutral-400">
             Every analysis scores four core pillars. Online sellers and local businesses also get one pillar for their kind of business. The pillars in your lane are weighted equally.
           </p>
@@ -108,38 +108,38 @@ export default function AIReadabilityPage() {
             {PILLARS.map(p => (
               <div key={p.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="font-medium text-white">{p.name}</div>
-                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{p.body}</p>
+                <p className="mt-2 text-[18px] leading-relaxed text-neutral-400">{p.body}</p>
               </div>
             ))}
           </div>
           <div className="mt-6 space-y-3">
-            <div className="text-lg text-neutral-500">FOR ONE LANE ONLY</div>
+            <div className="text-[18px] text-neutral-500">FOR ONE LANE ONLY</div>
             {LANE_PILLARS.map(p => (
               <div key={p.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="flex items-baseline justify-between gap-4">
                   <div className="font-medium text-white">{p.name}</div>
-                  <div className="text-lg text-neutral-500">{p.who}</div>
+                  <div className="text-[18px] text-neutral-500">{p.who}</div>
                 </div>
-                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{p.body}</p>
+                <p className="mt-2 text-[18px] leading-relaxed text-neutral-400">{p.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">How Rain OS measures it</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">How Rain OS measures it</h2>
           <div className="space-y-3">
             {MEASURES.map(m => (
               <div key={m.name} className="rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                 <div className="font-medium text-white">{m.name}</div>
-                <p className="mt-2 text-lg leading-relaxed text-neutral-400">{m.body}</p>
+                <p className="mt-2 text-[18px] leading-relaxed text-neutral-400">{m.body}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="mb-3 text-xl font-semibold text-white">What we can and cannot promise</h2>
+          <h2 className="mb-3 text-[18px] font-semibold text-white">What we can and cannot promise</h2>
           <p className="leading-relaxed text-neutral-400">
             Each AI tool decides what to cite, and we cannot see how it chooses. We cannot guarantee a mention. What we can do is show you how the pillars score on your pages, tell you what to fix, and check the answers the AI tools give over time, so you see whether anything has changed.
           </p>
@@ -148,7 +148,7 @@ export default function AIReadabilityPage() {
         <div>
           <button
             onClick={() => navigate('/login')}
-            className="h-11 rounded-md bg-white px-6 text-lg font-medium text-black transition-colors hover:bg-neutral-200"
+            className="h-11 rounded-md bg-white px-6 text-[18px] font-medium text-black transition-colors hover:bg-neutral-200"
           >
             Check my site free
           </button>

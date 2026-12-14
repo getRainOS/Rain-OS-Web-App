@@ -157,7 +157,7 @@ export default function Developers() {
                 </span>
               </h1>
 
-              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-[18px] md:text-[18px] text-neutral-400 max-w-2xl mx-auto leading-relaxed">
                 Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. Rain OS scores your README, API references, and docs site against what actually earns a citation, so you stop losing traffic you already earned.
               </p>
             </motion.div>
@@ -172,7 +172,7 @@ export default function Developers() {
                 (label) => (
                   <span
                     key={label}
-                    className="px-4 py-1.5 rounded-md text-lg font-semibold"
+                    className="px-4 py-1.5 rounded-md text-[18px] font-semibold"
                     style={{
                       background: 'rgba(255,255,255,0.08)',
                       border: '1px solid rgba(255,255,255,0.2)',
@@ -193,13 +193,13 @@ export default function Developers() {
             >
               <button
                 onClick={() => navigate('/login')}
-                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
+                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-[18px] font-bold transition-all hover:scale-105 active:scale-95 group"
                 style={{ background: 'var(--cyan)' }}
               >
                 Score your docs free
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
-              <a href="/repo-analysis" className="text-lg font-medium text-neutral-400 hover:text-white transition-colors">
+              <a href="/repo-analysis" className="text-[18px] font-medium text-neutral-400 hover:text-white transition-colors">
                 Or connect your GitHub repo →
               </a>
             </motion.div>
@@ -243,10 +243,10 @@ export default function Developers() {
                       : 'border-white/10 bg-white/[0.03]'
                   }`}
                 >
-                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-[18px] font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-[18px] leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -262,7 +262,7 @@ export default function Developers() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">
+              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">
                 Documentation Scoring Framework
               </span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
@@ -291,17 +291,17 @@ export default function Developers() {
                       <p.Icon className="w-5 h-5" style={{ color: p.color }} />
                     </div>
                     <span
-                      className="text-lg font-bold rounded-md px-3 py-1"
+                      className="text-[18px] font-bold rounded-md px-3 py-1"
                       style={{ color: p.color, background: p.bg, border: `1px solid ${p.border}` }}
                     >
                       {p.weight}
                     </span>
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-1" style={{ color: p.color }}>{p.name}</h3>
-                  <p className="text-neutral-400 text-lg leading-relaxed mb-5">{p.desc}</p>
+                  <h3 className="text-[18px] font-bold text-white mb-1" style={{ color: p.color }}>{p.name}</h3>
+                  <p className="text-neutral-400 text-[18px] leading-relaxed mb-5">{p.desc}</p>
                   <ul className="space-y-2">
                     {p.scores.map((s, j) => (
-                      <li key={j} className="flex items-center text-lg text-neutral-300">
+                      <li key={j} className="flex items-center text-[18px] text-neutral-300">
                         <span className="w-1.5 h-1.5 rounded-full mr-3 shrink-0" style={{ background: p.color }} />
                         {s}
                       </li>
@@ -322,7 +322,7 @@ export default function Developers() {
               transition={{ duration: 0.6 }}
               className="mb-12"
             >
-              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
+              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
                 Each of these signals has a measurable impact on whether AI cites your docs or guesses instead.
@@ -346,8 +346,8 @@ export default function Developers() {
                     <p.Icon className="w-5 h-5" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-[18px] font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-[18px] text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -364,7 +364,7 @@ export default function Developers() {
               transition={{ duration: 0.6 }}
               className="mb-12 text-center"
             >
-              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Works with</span>
+              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Works with</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white">Analyze any doc format</h2>
             </motion.div>
 
@@ -382,8 +382,8 @@ export default function Developers() {
                     <f.icon className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-lg font-bold text-white font-mono">{f.label}</p>
-                    <p className="text-lg text-neutral-500 mt-0.5">{f.desc}</p>
+                    <p className="text-[18px] font-bold text-white font-mono">{f.label}</p>
+                    <p className="text-[18px] text-neutral-500 mt-0.5">{f.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -400,7 +400,7 @@ export default function Developers() {
               transition={{ duration: 0.6 }}
               className="text-center mb-14"
             >
-              <span className="text-lg uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
+              <span className="text-[18px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white">From written to cited in three steps</h2>
             </motion.div>
 
@@ -415,8 +415,8 @@ export default function Developers() {
                   className="text-center"
                 >
                   <span className="text-5xl font-bold text-white/[0.06] block mb-4">{s.num}</span>
-                  <h3 className="text-lg font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-[18px] font-semibold text-white mb-2">{s.title}</h3>
+                  <p className="text-[18px] text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -434,13 +434,13 @@ export default function Developers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 Ship docs that get your product cited.
               </h2>
-              <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
+              <p className="text-neutral-400 text-[18px] mb-8 leading-relaxed">
                 You shipped your app in a weekend. Now make sure AI can find it. Paste your README or connect your GitHub repo and get a full Documentation Score in seconds. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
                   onClick={() => navigate('/login')}
-                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-lg font-bold transition-all hover:scale-105 active:scale-95 group"
+                  className="flex items-center gap-2 text-black rounded-xl px-8 py-4 text-[18px] font-bold transition-all hover:scale-105 active:scale-95 group"
                   style={{ background: 'var(--cyan)' }}
                 >
                   Score your docs free
@@ -448,7 +448,7 @@ export default function Developers() {
                 </button>
                 <a
                   href="/repo-analysis"
-                  className="text-lg font-medium text-neutral-400 hover:text-white transition-colors"
+                  className="text-[18px] font-medium text-neutral-400 hover:text-white transition-colors"
                 >
                   Connect your GitHub repo →
                 </a>

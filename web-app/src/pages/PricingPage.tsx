@@ -16,7 +16,7 @@ export default function PricingPage() {
       <main className="relative z-10 flex flex-col min-h-screen">
         <section className="pt-40 pb-16 px-6">
           <div className="max-w-5xl mx-auto text-center">
-            <span className="text-white font-bold tracking-wider text-lg uppercase mb-3 block">Pricing</span>
+            <span className="text-white font-bold tracking-wider text-[18px] uppercase mb-3 block">Pricing</span>
             <h1 className="text-4xl md:text-5xl font-semibold text-white mb-4">Simple, transparent pricing</h1>
             <p className="text-neutral-400 max-w-2xl mx-auto">Choose the plan that fits how often you analyze content for AI readability, citations, and conversion readiness.</p>
           </div>
