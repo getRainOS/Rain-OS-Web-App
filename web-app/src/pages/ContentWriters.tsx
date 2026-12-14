@@ -173,7 +173,7 @@ export default function ContentWriters() {
             >
               <div className="absolute -inset-[1px] rounded-[25px] pointer-events-none"
                 style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04), rgba(255,255,255,0.06))', filter: 'blur(0px)' }} />
-              <form onSubmit={handleSubmit} className="rounded-[24px] p-2 text-left relative group" style={{ background: 'rgba(4,7,20,0.65)', border: '1px solid rgba(255,255,255,0.06)', boxShadow: '0 20px 60px -12px rgba(0,0,0,0.7)' }}>
+              <form onSubmit={handleSubmit} className="rounded-[24px] p-2 text-left relative group" style={{ background: '#0a0a0a', border: '1px solid rgba(255,255,255,0.1)', boxShadow: '0 20px 60px -12px rgba(0,0,0,0.7)' }}>
                 <div className="relative">
                   <TypewriterPlaceholder
                     value={content}
