@@ -28,71 +28,51 @@ export const HybridFuture = () => {
             </p>
           </div>
 
-          <div className="relative flex h-[300px] w-full max-w-2xl items-center justify-center mx-auto">
-            {/* Slow orbit behind everything; still for reduced-motion visitors. */}
-            <motion.div
-              aria-hidden="true"
-              className="absolute h-[300px] w-[300px] rounded-full border border-dashed border-white/10"
-              animate={reduce ? undefined : { rotate: 360 }}
-              transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
-            />
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="w-full max-w-2xl"
+          >
+            <svg viewBox="0 0 640 320" className="h-auto w-full" role="img" aria-label="Humans and machines overlap in Rain OS: clear to people, clear to machines, and good for SEO.">
+              <defs>
+                <pattern id="rainDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="#ffffff" />
+                  <circle cx="3" cy="3" r="1.4" fill="#000000" />
+                </pattern>
+                <clipPath id="rainHumansClip">
+                  <circle cx="210" cy="160" r="120" />
+                </clipPath>
+              </defs>
 
-            {/* Soft glow where the two circles overlap. */}
-            <div
-              aria-hidden="true"
-              className="absolute h-44 w-44 rounded-full"
-              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.14), rgba(255,255,255,0) 70%)', filter: 'blur(6px)' }}
-            />
+              {/* Machines: solid black, outlined so it reads on a black page. */}
+              <circle cx="300" cy="160" r="120" fill="#000000" stroke="#ffffff" strokeWidth="2" />
+              {/* Humans: white with a black outline. */}
+              <circle cx="210" cy="160" r="120" fill="#ffffff" stroke="#000000" strokeWidth="3" />
+              {/* The overlap, dotted. */}
+              <g clipPath="url(#rainHumansClip)">
+                <circle cx="300" cy="160" r="120" fill="url(#rainDots)" />
+              </g>
 
-            <motion.div
-              initial={reduce ? false : { x: -90, opacity: 0 }}
-              whileInView={{ x: -64, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute z-10 flex h-48 w-48 items-center justify-center rounded-full border border-white/15"
-              style={{ background: 'radial-gradient(circle at 30% 25%, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 70%)', boxShadow: '0 0 60px rgba(255,255,255,0.05)' }}
-            >
-              <Users className="h-8 w-8 text-neutral-200" strokeWidth={1.5} />
-            </motion.div>
-            <motion.div
-              initial={reduce ? false : { x: -90, opacity: 0 }}
-              whileInView={{ x: -64, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.2, delay: 0.9 }}
-              className="pointer-events-none absolute -translate-y-32 z-20 flex flex-col items-center"
-            >
-              <span className="text-lg font-medium uppercase tracking-[0.2em] text-neutral-400" style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>Humans</span>
-            </motion.div>
+              <text x="135" y="166" textAnchor="middle" fill="#000000" fontSize="22" fontWeight="700">Humans</text>
+              <text x="366" y="248" textAnchor="middle" fill="#ffffff" fontSize="18" fontWeight="700">Machines</text>
 
-            <motion.div
-              initial={reduce ? false : { x: 90, opacity: 0 }}
-              whileInView={{ x: 64, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute z-10 flex h-48 w-48 items-center justify-center rounded-full border border-white/15"
-              style={{ background: 'radial-gradient(circle at 70% 25%, rgba(255,255,255,0.10), rgba(255,255,255,0.01) 70%)', boxShadow: '0 0 60px rgba(255,255,255,0.05)' }}
-            >
-              <Cpu className="h-8 w-8 text-neutral-200" strokeWidth={1.5} />
-            </motion.div>
-            <motion.div
-              initial={reduce ? false : { x: 90, opacity: 0 }}
-              whileInView={{ x: 64, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.2, delay: 0.9 }}
-              className="pointer-events-none absolute -translate-y-32 z-20 flex flex-col items-center"
-            >
-              <span className="text-lg font-medium uppercase tracking-[0.2em] text-neutral-400" style={{ fontFamily: "'Geist Mono', ui-monospace, monospace" }}>Machines</span>
-            </motion.div>
-
-            <div
-              className="relative z-30 flex h-24 w-24 flex-col items-center justify-center rounded-full border border-white/25"
-              style={{ background: 'radial-gradient(circle at 50% 30%, #3a3a3a, #0a0a0a 75%)', boxShadow: '0 0 40px rgba(255,255,255,0.18), inset 0 1px 0 rgba(255,255,255,0.12)' }}
-            >
-              <span className="text-lg font-bold leading-none text-white">Rain OS</span>
-              <div className="my-1.5 h-px w-10 bg-gradient-to-r from-transparent via-white/40 to-transparent" />
-              <Sparkles className="h-3.5 w-3.5 text-white" />
-            </div>
-          </div>
+              {/* Callouts: a dot in the overlap, a leader line, and a label. */}
+              {[
+                { y: 110, dotX: 236, label: 'Clear to people' },
+                { y: 160, dotX: 250, label: 'Clear to machines' },
+                { y: 210, dotX: 236, label: 'Good for SEO' },
+              ].map(c => (
+                <g key={c.label}>
+                  <polyline points={`${c.dotX},${c.y} 470,${c.y}`} fill="none" stroke="#ffffff" strokeWidth="1.5" />
+                  <circle cx={c.dotX} cy={c.y} r="4" fill="#ffffff" stroke="#000000" strokeWidth="1.5" />
+                  <text x="480" y={c.y + 5} fill="#ffffff" fontSize="17" fontWeight="600">{c.label}</text>
+                </g>
+              ))}
+            </svg>
+            <div className="mt-2 text-right text-lg text-neutral-400">Rain OS</div>
+          </motion.div>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
