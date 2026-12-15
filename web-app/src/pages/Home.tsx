@@ -678,7 +678,7 @@ function ToolsSection({ lane }: { lane: number }) {
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
           <div className="mt-28 mb-5 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-full border border-white/40 px-3 py-1 text-[12px] font-semibold text-white">Monitoring tools</span>
+            <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-black">Monitoring tools</span>
             <span className="text-[14px] text-neutral-400">Follows what AI says about you, over weeks.</span>
           </div>
           <div className="flex items-start gap-4"><ToolMark /><h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white max-w-3xl text-balance">Watch how AI answers change over time</h2></div>
