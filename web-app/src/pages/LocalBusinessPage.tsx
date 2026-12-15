@@ -8,6 +8,7 @@ import {
 import MarketingNav from '@/components/marketing/MarketingNav';
 
 import SiteFooter from '@/components/marketing/SiteFooter';
+import { FAQ } from '@/components/marketing/MarketingComponents';
 // Cycles the kind of business in the hero question, one line at a time.
 const HERO_BUSINESSES = ['plumber', 'dentist', 'electrician', 'hair salon', 'bakery', 'florist', 'mechanic', 'vet', 'locksmith'];
 function BusinessCycle() {
@@ -38,6 +39,13 @@ function BusinessCycle() {
     </span>
   );
 }
+
+const LOCAL_FAQS = [
+  { q: "Can I check AI answers for my area?", a: "Yes. The local check looks at the questions people ask about nearby businesses and at the listings AI relies on: address, hours, reviews and licence details." },
+  { q: "Do I need a website?", a: "Yes. Make sure your site states your address, hours and how to book. AI reads your site as well as your listings." },
+  { q: "Can I use Rain OS only to monitor?", a: "Yes. Monitoring works on its own, so you can follow what AI says about your business without running an analysis first." },
+]
+
 
 export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
   return (
@@ -415,6 +423,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
+      <FAQ items={LOCAL_FAQS} title="Questions local businesses ask" />
       {/* CTA */}
       <section className="py-24 px-6 border-t border-white/[0.06] relative overflow-hidden">
         <div className="max-w-2xl mx-auto text-center">

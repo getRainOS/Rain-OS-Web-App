@@ -378,7 +378,7 @@ export default function ContentWriters() {
         <ReadabilityIntelligence />
         <FeatureGrid />
         <ComparisonTable />
-        <FAQ items={WRITER_FAQS} />
+        <FAQ items={WRITER_FAQS} title="Questions writers ask" />
 
         {/* CTA */}
         <section className="py-28 px-6 border-t border-white/[0.06] relative overflow-hidden">

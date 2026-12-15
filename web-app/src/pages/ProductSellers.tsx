@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import MarketingNav from '@/components/marketing/MarketingNav';
 
 import SiteFooter from '@/components/marketing/SiteFooter';
+import { FAQ } from '@/components/marketing/MarketingComponents';
 const pdSignals = [
   {
     color: '#e5e5e5',
@@ -88,6 +89,14 @@ const comparisons = [
   { signal: 'Easy to Quote scoring', standard: false, rain: true },
   { signal: 'Title, meta description and canonical checks', standard: true, rain: true },
 ];
+
+const SELLER_FAQS = [
+  { q: "Do I need to change my store platform?", a: "No. Rain OS reads your product page the way a shopping assistant would, so it works with any store that publishes the page. Paste the copy or enter the page address." },
+  { q: "What is the product facts sheet?", a: "A short form with your product's identity, price, specs, fit, buying terms and reviews. Filling it in gives AI exact facts to quote. You find it in the app under Product facts." },
+  { q: "Does Rain OS track whether AI recommends my products?", a: "Yes. Citation Monitor checks whether AI answers link to your pages. Share of Voice and How AI describes you show how often AI names your brand and how it describes it. Those two are on the Business plan." },
+  { q: "Will a higher score guarantee that AI recommends my product?", a: "No. The score measures how clear your product page is. What AI recommends also depends on the question, the competitors and the model, and no tool can guarantee it." },
+]
+
 
 export default function ProductSellers() {
   const navigate = useNavigate();
@@ -381,6 +390,8 @@ export default function ProductSellers() {
             </div>
           </div>
         </section>
+
+        <FAQ items={SELLER_FAQS} title="Questions sellers ask" />
 
         <section className="py-28 px-6 border-t border-white/[0.06] relative overflow-hidden">
           <div className="max-w-2xl mx-auto text-center">
