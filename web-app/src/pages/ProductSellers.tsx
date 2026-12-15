@@ -55,17 +55,17 @@ const pdSignals = [
 const problems = [
   {
     label: 'The problem',
-    body: 'AI shopping assistants can\'t recommend what they can\'t clearly read. No structured data, vague prices, missing variants — your product becomes invisible.',
+    body: 'When a shopper asks an AI which product to buy, it recommends the ones it can read. Vague prices and missing variants get your product skipped.',
     dim: true,
   },
   {
     label: 'What\'s changed',
-    body: 'ChatGPT, Perplexity, and Gemini now surface product recommendations directly. The brands with clean, structured product data win.',
+    body: 'ChatGPT, Perplexity and Gemini now recommend products directly in their answers. The sellers with complete product facts get picked.',
     highlight: true,
   },
   {
     label: 'The Rain OS approach',
-    body: 'Score your product pages against the 5 AI shopping signals AI assistants actually check. Fix what\'s missing. Get recommended.',
+    body: 'Paste your product page. Rain OS scores it on the five signals AI shopping assistants check, and shows the fix for each gap.',
     dim: false,
   },
 ];
@@ -319,6 +319,66 @@ export default function ProductSellers() {
                 ))}
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Product facts */}
+        <section className="py-20 px-6 border-t border-white/[0.06]">
+          <div className="max-w-5xl mx-auto">
+            <div className="mb-12 max-w-2xl">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Product facts</span>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Give AI the facts it can quote.</h2>
+              <p className="text-neutral-400 leading-relaxed">
+                Fill in one product sheet and Rain OS checks it against the signals above. Exact prices, measured specs and clear shipping terms are what AI assistants repeat back to shoppers.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {[
+                { Icon: Package, title: 'Identity', desc: 'Product name, brand, SKU, barcode and main image, so AI knows exactly which product you mean.' },
+                { Icon: Tag, title: 'Price', desc: 'The exact price with currency, plus any sale price. "Contact us" gives AI nothing to quote.' },
+                { Icon: BarChart3, title: 'Specs', desc: 'Materials, dimensions and weight, stated with units rather than adjectives.' },
+                { Icon: Target, title: 'Fit and comparison', desc: 'Who the product is best for, who it is not for, and how it compares to alternatives.' },
+                { Icon: Shield, title: 'Buying', desc: 'Shipping, returns and warranty, the questions a shopper asks just before buying.' },
+                { Icon: Star, title: 'Reviews', desc: 'Your average rating and number of reviews, with real numbers only.' },
+              ].map(({ Icon, title, desc }) => (
+                <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.02] p-8">
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]">
+                    <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
+                  <p className="text-base leading-relaxed text-neutral-400">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Monitoring */}
+        <section className="py-20 px-6 border-t border-white/[0.06]">
+          <div className="max-w-5xl mx-auto">
+            <div className="mb-12 max-w-2xl">
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Monitoring</span>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">See what AI says about your products.</h2>
+              <p className="text-neutral-400 leading-relaxed">
+                Once your pages are ready, check whether AI shopping answers link to them, how often they name your brand, and how they describe it.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Paid plans' },
+                { Icon: TrendingUp, title: 'Who AI recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
+                { Icon: Search, title: 'How AI describes you', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
+              ].map(({ Icon, title, desc, plan }) => (
+                <div key={title} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8">
+                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]">
+                    <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
+                  <p className="text-base leading-relaxed text-neutral-400 mb-6">{desc}</p>
+                  <span className="mt-auto text-[12px] uppercase tracking-[0.12em] text-neutral-500">{plan}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
