@@ -83,10 +83,10 @@ const comparisons = [
   { signal: 'Merchant identity clarity', standard: false, rain: true },
   { signal: 'Comparative context analysis', standard: false, rain: true },
   { signal: 'AI Readability scoring', standard: false, rain: true },
-  { signal: 'Digital Authority scoring', standard: false, rain: true },
+  { signal: 'Author, date and source signals', standard: true, rain: true },
   { signal: 'Conversion Readiness scoring', standard: false, rain: true },
   { signal: 'Easy to Quote scoring', standard: false, rain: true },
-  { signal: 'Traditional SEO scoring', standard: true, rain: true },
+  { signal: 'Title, meta description and canonical checks', standard: true, rain: true },
 ];
 
 export default function ProductSellers() {
