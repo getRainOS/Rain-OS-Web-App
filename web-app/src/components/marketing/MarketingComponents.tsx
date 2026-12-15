@@ -360,10 +360,8 @@ export const ReadabilityIntelligence = () => {
               <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Strengthens</div>
             </div>
 
-            <div className="w-32 h-32 bg-white rounded-full flex flex-col items-center justify-center z-10">
-              <span className="font-bold text-midnight text-lg">Rain OS</span>
-              <div className="w-12 h-px bg-neutral-200 my-2" />
-              <Sparkles className="w-5 h-5 text-white" />
+            <div className="absolute left-1/2 top-1/2 z-10 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white">
+              <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-black">Rain OS</span>
             </div>
           </motion.div>
         </div>
@@ -374,16 +372,17 @@ export const ReadabilityIntelligence = () => {
 
 export const ComparisonTable = () => {
   const features = [
-    { name: 'Keyword & Readability Scoring', seo: true, rain: true },
-    { name: 'AI Readability Score (how easily AI reads your page)', seo: false, rain: true },
-    { name: 'Digital Authority & Trust Signals', seo: false, rain: true },
-    { name: 'Conversion Readiness Analysis', seo: false, rain: true },
-    { name: 'Product Discoverability for AI Shopping', seo: false, rain: true },
-    { name: 'Easy-to-Quote Score', seo: false, rain: true },
-    { name: 'Information Gain Score', seo: false, rain: true },
-    { name: 'Query Alignment Score', seo: false, rain: true },
-    { name: 'Semantic Redundancy Detection', seo: false, rain: true },
-    { name: 'Multimodal Readiness Check', seo: false, rain: true },
+    { name: 'Keyword research and density', seo: true, rain: false },
+    { name: 'Page title, meta description and canonical tags', seo: true, rain: true },
+    { name: 'Readability scoring', seo: true, rain: true },
+    { name: 'Backlinks and domain authority', seo: true, rain: false },
+    { name: 'Trust signals: named authors, dates and sources', seo: true, rain: true },
+    { name: 'How easily AI reads and extracts your facts', seo: false, rain: true },
+    { name: 'Price, variant and availability clarity for AI shopping', seo: false, rain: true },
+    { name: 'Clear next steps for visitors', seo: false, rain: true },
+    { name: 'Information gain, query alignment and redundancy (judged by AI)', seo: false, rain: true },
+    { name: 'Tracking AI citations and mentions over time', seo: false, rain: true },
+    { name: 'Rankings in Google search results', seo: true, rain: false },
   ];
 
   return (
