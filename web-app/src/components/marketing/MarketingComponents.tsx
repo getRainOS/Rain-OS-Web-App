@@ -8,6 +8,7 @@ import {
   FileText, Globe, GitBranch, ArrowRight, Lock, MapPin, BadgeCheck
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import Logo from '@/components/Logo.tsx';
 
 // Build-up for the humans and machines diagram: three parts, one after another.
 const partHumans: Variants = { hidden: { x: -90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] as const } } };
@@ -360,8 +361,8 @@ export const ReadabilityIntelligence = () => {
               <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Strengthens</div>
             </div>
 
-            <div className="absolute left-1/2 top-1/2 z-10 flex h-36 w-36 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white">
-              <span className="text-[20px] font-semibold leading-none tracking-[-0.02em] text-black">Rain OS</span>
+            <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-white">
+              <Logo size={56} />
             </div>
           </motion.div>
         </div>
