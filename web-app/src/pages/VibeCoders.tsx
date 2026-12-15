@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import VibeWorkflowDiagram from '@/components/VibeWorkflowDiagram';
 import SiteFooter from '@/components/marketing/SiteFooter';
+import { VibeFAQ } from '@/components/marketing/MarketingComponents';
 import { ROTATING_WORDS, repoPillars, vibeSignals, platforms, FIX_PROMPT, URL_FIX_PROMPT, ScoreCard, TerminalLine, TypewriterLine, ScanningDots, useDemoAnimation, DemoHeader, ScoreCards, TerminalPanel, RepoDemo, wait } from '../components/vibe/VibeParts';
 export default function VibeCoders() {
   const navigate = useNavigate();
@@ -342,6 +343,8 @@ export default function VibeCoders() {
             </p>
           </div>
         </section>
+
+        <VibeFAQ />
 
         {/* CTA */}
         <section className="py-28 px-6 border-t border-white/10">
