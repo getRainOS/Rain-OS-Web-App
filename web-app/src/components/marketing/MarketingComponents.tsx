@@ -11,9 +11,9 @@ import { Button } from '@/components/ui/button';
 import Logo from '@/components/Logo.tsx';
 
 // Build-up for the humans and machines diagram: three parts, one after another.
-const partHumans: Variants = { hidden: { x: -90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1, ease: [0.22, 1, 0.36, 1] as const } } };
-const partMachines: Variants = { hidden: { x: 90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] as const } } };
-const partOverlap: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.8, delay: 0.9, ease: 'easeOut' } } };
+const partHumans: Variants = { hidden: { x: -90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 2.2, ease: [0.22, 1, 0.36, 1] as const } } };
+const partMachines: Variants = { hidden: { x: 90, opacity: 0 }, show: { x: 0, opacity: 1, transition: { duration: 2.2, delay: 0.6, ease: [0.22, 1, 0.36, 1] as const } } };
+const partOverlap: Variants = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 1.6, delay: 1.9, ease: 'easeOut' } } };
 
 export const HybridFuture = () => {
   const reduce = useReducedMotion();
@@ -334,7 +334,7 @@ export const ReadabilityIntelligence = () => {
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="relative h-[400px] flex items-center justify-center">
+          <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }} className="relative h-[280px] flex items-center justify-center">
             <div className="absolute inset-0 border-2 border-dashed border-white/10 rounded-full animate-[spin_60s_linear_infinite]" />
             
             <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-surface border border-white/10 rounded-2xl p-4">
@@ -361,8 +361,8 @@ export const ReadabilityIntelligence = () => {
               <div className="text-xs font-bold text-neutral-400 uppercase tracking-wider">Strengthens</div>
             </div>
 
-            <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-white">
-              <Logo size={56} />
+            <div className="absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2">
+              <Logo markOnly size={56} />
             </div>
           </motion.div>
         </div>
@@ -379,11 +379,11 @@ export const ComparisonTable = () => {
     { name: 'Backlinks and domain authority', seo: true, rain: false },
     { name: 'Trust signals: named authors, dates and sources', seo: true, rain: true },
     { name: 'How easily AI reads and extracts your facts', seo: false, rain: true },
-    { name: 'Price, variant and availability clarity for AI shopping', seo: false, rain: true },
     { name: 'Clear next steps for visitors', seo: false, rain: true },
     { name: 'Information gain, query alignment and redundancy (judged by AI)', seo: false, rain: true },
     { name: 'Tracking AI citations and mentions over time', seo: false, rain: true },
     { name: 'Rankings in Google search results', seo: true, rain: false },
+    { name: 'Citations in Google AI Overviews', seo: false, rain: true },
   ];
 
   return (
@@ -557,7 +557,7 @@ export const AccordionItem = ({ question, answer }: { question: string, answer: 
   );
 };
 
-export const FAQ = ({ items }: { items?: { q: string; a: string }[] } = {}) => {
+export const FAQ = ({ items, title = 'Common questions' }: { items?: { q: string; a: string }[]; title?: string } = {}) => {
   const engines = joinNames(useLiveEngines());
   const defaultFaqs = [
     { q: "Who is Rain OS for?", a: "Anyone whose customers now ask AI before they search: writers and marketers, online sellers, developers, people shipping apps with AI builders, and local service businesses. You pick the lane that fits, and Rain OS weights its scoring for the way that kind of business gets found." },
@@ -584,7 +584,7 @@ export const FAQ = ({ items }: { items?: { q: string; a: string }[] } = {}) => {
   return (
     <section className="py-24 relative z-10">
       <div className="max-w-3xl mx-auto px-6">
-        <h2 className="text-3xl md:text-5xl font-semibold text-white mb-12 text-center">Analysis or monitoring?</h2>
+        <h2 className="text-3xl md:text-5xl font-semibold text-white mb-12 text-center">{title}</h2>
         <div className="space-y-2">
           {faqs.map((faq, i) => <AccordionItem key={i} question={faq.q} answer={faq.a} />)}
         </div>
