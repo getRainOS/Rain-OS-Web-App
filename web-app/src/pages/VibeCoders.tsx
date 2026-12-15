@@ -276,41 +276,6 @@ export default function VibeCoders() {
               <img src="/screenshots/dashboard-chart.png" alt="Rain OS pillar breakdown dashboard showing Structure, Digital Authority, Conversion Readiness, and Easy to Quote trendlines" className="w-full block" />
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-6 items-start">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="md:col-span-3 rounded-2xl border border-white/10 overflow-hidden"
-                style={{ boxShadow: '0 30px 60px -20px rgba(0,0,0,0.6)' }}
-              >
-                <div className="flex items-center gap-2 px-4 py-3 bg-[#0a0a0a] border-b border-white/10">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                  <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/citation-monitor</span>
-                </div>
-                <img src="/screenshots/citation-map.png" alt="Rain OS citation map showing which countries AI tools are citing your domain from" className="w-full block" />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="md:col-span-2 rounded-2xl border border-white/10 bg-white/[0.03] p-7 h-full flex flex-col justify-center"
-              >
-                <h3 className="text-base font-semibold text-white mb-3">You shipped it in an afternoon. Now find out if AI can even see it.</h3>
-                <p className="text-sm text-neutral-400 leading-relaxed mb-4">
-                  Repo scans, live-site checks, citation tracking, and a world map of where your domain actually gets cited — the same dashboard whether you vibe-coded it in Bolt or hand-wrote every line.
-                </p>
-                <a href="/login" className="inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-neutral-300 transition-colors">
-                  Scan your build free
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </motion.div>
-            </div>
           </div>
         </section>
 
