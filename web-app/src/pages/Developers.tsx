@@ -24,7 +24,7 @@ const docSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Code2,
     name: 'Code Example Quality',
-    desc: 'Self-contained, labeled, runnable code blocks. AI answers dev questions using your examples — incomplete snippets get skipped.',
+    desc: 'Self-contained, labeled, runnable code blocks. AI answers developer questions with examples, so incomplete snippets are hard to use.',
   },
   {
     color: '#e5e5e5',
@@ -40,7 +40,7 @@ const docSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: FileCode,
     name: 'API Reference Completeness',
-    desc: 'Parameters, types, return values, and examples for every endpoint. Missing any of these makes your API docs uncitable.',
+    desc: 'Parameters, types, return values, and examples for every endpoint. Missing any of these leaves AI guessing.',
   },
   {
     color: '#e5e5e5',
@@ -64,7 +64,7 @@ const docSignals = [
     border: 'rgba(255,255,255,0.18)',
     Icon: Search,
     name: 'Search Snippet Quality',
-    desc: 'Can AI extract a one-sentence answer to "how do I do X?" from your docs? High snippet quality = high citation rate.',
+    desc: 'Can AI extract a one-sentence answer to "how do I do X?" from your docs? Short, direct answers are the easiest for AI to quote.',
   },
   {
     color: '#e5e5e5',
@@ -77,46 +77,10 @@ const docSignals = [
 ];
 
 const docPillars = [
-  {
-    color: '#e5e5e5',
-    bg: 'rgba(255,255,255,0.1)',
-    border: 'rgba(255,255,255,0.25)',
-    Icon: Layers,
-    name: 'Doc Structure',
-    weight: 'Core pillar',
-    desc: 'How well AI can parse, chunk, and extract answers from your docs. Structural clarity, semantic precision, and section isolation.',
-    scores: ['Structural Clarity', 'Answer-First Formatting', 'Semantic Precision', 'Context Sufficiency', 'Section Isolation'],
-  },
-  {
-    color: '#e5e5e5',
-    bg: 'rgba(255,255,255,0.1)',
-    border: 'rgba(255,255,255,0.25)',
-    Icon: Code2,
-    name: 'Tech Completeness',
-    weight: 'Core pillar',
-    desc: 'Does your content signal expertise and trustworthiness to AI? Citation signals, entity clarity, topical authority, and freshness.',
-    scores: ['Citation Signals', 'Entity Clarity', 'Topical Authority', 'Freshness Signals', 'Social Proof'],
-  },
-  {
-    color: '#e5e5e5',
-    bg: 'rgba(255,255,255,0.1)',
-    border: 'rgba(255,255,255,0.25)',
-    Icon: Cpu,
-    name: 'Technical Clarity',
-    weight: 'Core pillar',
-    desc: 'Does your content guide the reader toward a clear next action? CTA clarity, trust signals, value proposition, and friction reduction.',
-    scores: ['CTA Clarity', 'Trust Signals', 'Value Proposition', 'Friction Reduction'],
-  },
-  {
-    color: '#e5e5e5',
-    bg: 'rgba(255,255,255,0.1)',
-    border: 'rgba(255,255,255,0.25)',
-    Icon: Layers,
-    name: 'Easy to Quote',
-    weight: 'Core pillar',
-    desc: 'How well your docs work with vector database retrieval: semantic mapping, chunking quality, hierarchical formatting, and explicit Q&A structures.',
-    scores: ['Semantic Mapping', 'Chunking Quality', 'Hierarchical Formatting', 'Explicit Q&A', 'Authority Signals'],
-  },
+  { name: 'Doc Structure', desc: 'Navigation, table of contents and a clear getting-started path, so AI can find its way through your docs.' },
+  { name: 'Tech Completeness', desc: 'API completeness, error coverage and versioning: the details AI needs to answer accurately.' },
+  { name: 'Technical Clarity', desc: 'Code examples that run, steps that are exact, and answers AI can lift out on their own.' },
+  { name: 'Easy to Quote', desc: 'How easily AI can pull a single answer, such as how to do one task, out of your docs.' },
 ];
 
 const fileTypes = [
@@ -131,7 +95,7 @@ const fileTypes = [
 const steps = [
   { num: '01', title: 'Paste your documentation', desc: 'Paste in your README, API reference, guide, or any technical documentation.' },
   { num: '02', title: 'Get your Documentation Score', desc: 'See structure, clarity, and retrievability scores with specific fixes ranked by impact.' },
-  { num: '03', title: 'Ship docs that AI cites', desc: 'Apply the recommendations and watch your docs become the source AI points developers to.' },
+  { num: '03', title: 'Fix and re-score', desc: 'Apply the fixes and run the check again to see what changed.' },
 ];
 
 const DEV_FAQS = [
@@ -162,12 +126,12 @@ export default function Developers() {
                   className="text-transparent bg-clip-text"
                   style={{ backgroundImage: 'linear-gradient(135deg, #e5e5e5, #e5e5e5)' }}
                 >
-                  the source AI cites.
+                  easy for AI to use.
                 </span>
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. Rain OS scores your README, API references, and docs site against what actually earns a citation, so you stop losing traffic you already earned.
+                Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. Rain OS scores your README, API references and docs site for how clearly AI can read them, and shows what to fix.
               </p>
             </motion.div>
 
@@ -227,16 +191,16 @@ export default function Developers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 Vibe coders ask AI first. Your docs are what it reads.
               </h2>
-              <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Independent developers ship fast with Cursor, Bolt, and Lovable. Then they ask AI to recommend tools. If your README isn't AI-readable, your product never gets mentioned. Even the best code is invisible without docs that AI can cite.
+              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                Independent developers ship fast with Cursor, Bolt, and Lovable. Then they ask AI to recommend tools. If AI can't read your README clearly, it has little to go on when it recommends tools.
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
                 { label: 'The old assumption', body: 'Developers read docs. Write them clearly and people will find them via search.', dim: true },
-                { label: 'What\'s changed', body: 'Vibe coders ask AI first — Cursor, Bolt, Lovable, Claude. AI reads your docs and cites what it understands. Bad docs = invisible products.', highlight: true },
-                { label: 'The Rain OS approach', body: 'Score your README, API docs, and guides for AI readability. Fix structure, clarity, and snippet quality. Become the source AI points developers to.', dim: false },
+                { label: 'What\'s changed', body: 'Vibe coders ask AI first — Cursor, Bolt, Lovable, Claude. AI reads your docs and works from what it understands.', highlight: true },
+                { label: 'The Rain OS approach', body: 'Score your README, API docs, and guides for AI readability. Fix structure, clarity and snippet quality.', dim: false },
               ].map((c, i) => (
                 <motion.div
                   key={c.label}
@@ -244,18 +208,12 @@ export default function Developers() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`rounded-2xl border p-6 ${
-                    c.highlight
-                      ? 'border-white/10 bg-white/[0.03]'
-                      : c.dim
-                      ? 'border-white/5 bg-white/[0.02]'
-                      : 'border-white/10 bg-white/[0.03]'
-                  }`}
+                  className={`border-t-2 pt-6 ${c.dim ? 'border-white/10' : c.highlight ? 'border-white/40' : 'border-white'}`}
                 >
-                  <p className={`text-sm font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-sm leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-base md:text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -278,46 +236,58 @@ export default function Developers() {
                 Four core pillars, weighted equally, for developer docs.
               </h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Rain OS scores your docs using the same pillar scoring that powers all our analyses. For developer content, the scoring is tuned so structure and authority count most — exactly what AI needs to cite your README, API docs, and guides.
+                Rain OS scores your docs on four pillars, each worth a quarter of the score. For developer content, each pillar is defined in terms of documentation.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {docPillars.map((p, i) => (
-                <motion.div
-                  key={p.name}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className="rounded-[28px] border border-white/10 bg-white/[0.02] p-7 hover:border-white/20 transition-all"
-                >
-                  <div className="flex items-start justify-between mb-5">
-                    <div
-                      className="w-11 h-11 rounded-2xl flex items-center justify-center"
-                      style={{ background: p.bg, border: `1px solid ${p.border}` }}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              {/* Four layers, one per pillar, stacked from the top. */}
+              <svg viewBox="0 0 340 330" className="mx-auto h-auto w-full max-w-sm" role="img" aria-label="Four stacked layers, one for each documentation pillar.">
+                {[
+                  { y: 70, fill: '#ffffff' },
+                  { y: 135, fill: '#c9c9c9' },
+                  { y: 200, fill: '#8a8a8a' },
+                  { y: 265, fill: '#4a4a4a' },
+                ].slice().reverse().map((l, ri, arr) => {
+                  const i = arr.length - 1 - ri;
+                  return (
+                    <motion.g
+                      key={i}
+                      initial={{ opacity: 0, y: -40 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, amount: 0.4 }}
+                      transition={{ duration: 0.8, delay: 0.15 * (3 - i), ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <p.Icon className="w-5 h-5" style={{ color: p.color }} />
+                      <path
+                        d={`M170 ${l.y - 55} L300 ${l.y} L170 ${l.y + 55} L40 ${l.y} Z`}
+                        fill={l.fill}
+                        fillOpacity={0.92}
+                        stroke={l.fill}
+                        strokeWidth={10}
+                        strokeLinejoin="round"
+                      />
+                      <text x="170" y={l.y + 6} textAnchor="middle" fontSize="18" fontWeight="700" fill={i < 2 ? '#000000' : '#ffffff'}>
+                        {String(i + 1).padStart(2, '0')}
+                      </text>
+                    </motion.g>
+                  );
+                })}
+              </svg>
+
+              <ol className="border-t border-white/10">
+                {docPillars.map((p, i) => (
+                  <li key={p.name} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-white/10 py-6">
+                    <span className="font-mono text-sm text-neutral-500 pt-1">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <div className="flex items-baseline justify-between gap-4">
+                        <h3 className="text-xl font-semibold text-white">{p.name}</h3>
+                        <span className="font-mono text-sm text-neutral-500">25%</span>
+                      </div>
+                      <p className="mt-2 text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
                     </div>
-                    <span
-                      className="text-xs font-bold rounded-md px-3 py-1"
-                      style={{ color: p.color, background: p.bg, border: `1px solid ${p.border}` }}
-                    >
-                      {p.weight}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold text-white mb-1" style={{ color: p.color }}>{p.name}</h3>
-                  <p className="text-neutral-400 text-sm leading-relaxed mb-5">{p.desc}</p>
-                  <ul className="space-y-2">
-                    {p.scores.map((s, j) => (
-                      <li key={j} className="flex items-center text-sm text-neutral-300">
-                        <span className="w-1.5 h-1.5 rounded-full mr-3 shrink-0" style={{ background: p.color }} />
-                        {s}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              ))}
+                  </li>
+                ))}
+              </ol>
             </div>
           </div>
         </section>
@@ -334,33 +304,21 @@ export default function Developers() {
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Each of these signals has a measurable impact on whether AI cites your docs or guesses instead.
+                Each signal is something you can check and fix in your docs.
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-white/10">
               {docSignals.map((p, i) => (
-                <motion.div
-                  key={p.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 transition-colors"
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: p.bg, border: `1px solid ${p.border}` }}
-                  >
-                    <p.Icon className="w-5 h-5" style={{ color: p.color }} />
-                  </div>
+                <li key={p.name} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-white/10 py-6">
+                  <span className="font-mono text-sm text-neutral-500 pt-1">{String(i + 1).padStart(2, '0')}</span>
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-xl font-semibold text-white mb-2">{p.name}</h3>
+                    <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
-                </motion.div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
 
@@ -377,26 +335,14 @@ export default function Developers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white">Analyze any doc format</h2>
             </motion.div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {fileTypes.map((f, i) => (
-                <motion.div
-                  key={f.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.07 }}
-                  className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-4 hover:border-white/10 hover:bg-white/[0.04] transition-all"
-                >
-                  <div className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-center text-white shrink-0">
-                    <f.icon className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-white font-mono">{f.label}</p>
-                    <p className="text-xs text-neutral-500 mt-0.5">{f.desc}</p>
-                  </div>
-                </motion.div>
+            <dl className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-white/10">
+              {fileTypes.map(f => (
+                <div key={f.label} className="flex items-baseline justify-between gap-6 border-b border-white/10 py-5">
+                  <dt className="font-mono text-base md:text-lg text-white">{f.label}</dt>
+                  <dd className="text-right text-base md:text-lg text-neutral-400">{f.desc}</dd>
+                </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
@@ -410,7 +356,7 @@ export default function Developers() {
               className="text-center mb-14"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white">From written to cited in three steps</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">Three steps to check and improve your docs</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -441,10 +387,10 @@ export default function Developers() {
               transition={{ duration: 0.7 }}
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
-                Ship docs that get your product cited.
+                Ship docs AI can read.
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-                You shipped your app in a weekend. Now make sure AI can find it. Paste your README or connect your GitHub repo and get a full Documentation Score in seconds. Free to start.
+                You shipped your app in a weekend. Now check how AI reads it. Paste your README or connect your GitHub repo and get a full Documentation Score in seconds. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
