@@ -78,26 +78,6 @@ export const HybridFuture = () => {
             </svg>
           </motion.div>
         </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.1 }} className="card-gradient rounded-3xl p-8 hover:border-white/20 transition-all">
-            <Globe2 className="w-8 h-8 text-neutral-400 mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-4">The Old Way (SEO)</h3>
-            <p className="text-neutral-400 leading-relaxed">Traditional SEO focuses on keywords and backlinks. It works for Google, but fails when AI models try to extract facts and logic from your content.</p>
-          </motion.div>
-          
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.2 }} className="card-gradient rounded-3xl p-8 hover:border-white/20 transition-all relative overflow-hidden">
-            <AlertTriangle className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-4">The Hybrid Gap</h3>
-            <p className="text-neutral-400 leading-relaxed relative z-10">Content that reads well to humans often falls apart when AI crawlers parse it. Long sentences, buried answers, missing structure, no clear entities — if LLMs can't extract your key points, they won't cite your article or recommend your landing page. Meanwhile, marketing agencies are churning out content that never gets found.</p>
-          </motion.div>
-          
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: 0.3 }} className="card-gradient rounded-3xl p-8 hover:border-white/30 transition-all">
-            <Shield className="w-8 h-8 text-white mb-6" />
-            <h3 className="text-2xl font-bold text-white mb-4">The Rain OS Standard</h3>
-            <p className="text-neutral-400 leading-relaxed">We bridge the gap. We check that your content is structured for AI extraction, and show what to fix, while keeping the traditional SEO benefits.</p>
-          </motion.div>
-        </div>
       </div>
     </section>
   );
