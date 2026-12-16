@@ -30,7 +30,20 @@ export default function VibeCoders() {
       <main className="flex-grow">
         {/* Hero */}
         <section className="pt-32 md:pt-44 pb-20 md:pb-28 relative z-10 px-4 md:px-6 overflow-hidden">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+          {/* Hero motif: a fine grid, like the one on the homepage, fading out from the top. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                'linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.16) 1px, transparent 1px)',
+              backgroundSize: '44px 44px',
+              backgroundPosition: 'center top',
+              maskImage: 'radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, rgba(0,0,0,0.4) 45%, transparent 80%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 50% 0%, #000 0%, rgba(0,0,0,0.4) 45%, transparent 80%)',
+            }}
+          />
+          <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div
               initial={{ opacity: 0, y: -16 }}
               animate={{ opacity: 1, y: 0 }}
