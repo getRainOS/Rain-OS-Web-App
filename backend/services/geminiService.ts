@@ -248,7 +248,7 @@ CONVERSION READINESS signals: a clear add-to-cart or buy action, price near the 
 Do not score Local Presence Signals — set to 0.`
   : module === 'developers'
   ? `MODULE: developers
-MODULE_WEIGHTS: AI Readability (Documentation Structure) 32%, Digital Authority (Technical Completeness) 32%, Conversion Readiness (Technical Clarity) 26%, Product Discoverability 0% (not applicable), Local Presence Signals 0% (not applicable), Easy to Quote 10%
+MODULE_WEIGHTS: AI Readability (Documentation Structure) 25%, Digital Authority (Technical Completeness) 25%, Conversion Readiness (Technical Clarity) 25%, Product Discoverability 0% (not applicable), Local Presence Signals 0% (not applicable), Easy to Quote 25%
 For this module, score AI Readability as Documentation Structure (navigation, TOC, getting started), Digital Authority as Documentation Authority (API completeness, error coverage, versioning), and Conversion Readiness as Technical Clarity (code example quality, step determinism, snippet extractability). Do not score Product Discoverability or Local Presence Signals — set both to 0.`
   : module === 'vibe_coders'
   ? `MODULE: vibe_coders
