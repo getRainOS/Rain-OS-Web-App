@@ -145,7 +145,18 @@ export default function ContentWriters() {
       <main className="flex-grow">
         {/* Hero */}
         <section className="pt-40 pb-24 md:pt-52 md:pb-40 relative z-10 px-6 overflow-hidden" style={{ paddingTop: '10rem', paddingBottom: '6rem' }}>
-          <div className="max-w-5xl mx-auto flex flex-col gap-12 items-center">
+          {/* The Venn dot field, densest along the top edge and gone before the headline. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.22) 1.1px, transparent 1.5px)',
+              backgroundSize: '7px 7px',
+              maskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 18%, transparent 42%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.5) 18%, transparent 42%)',
+            }}
+          />
+          <div className="relative max-w-5xl mx-auto flex flex-col gap-12 items-center">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="text-center">
               {/* The column is as wide as the one-line headline; the paragraph takes that width. */}
               <div className="mx-auto w-fit max-w-full space-y-6">
