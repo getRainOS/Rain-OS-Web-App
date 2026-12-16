@@ -59,7 +59,7 @@ export default function VibeWorkflowDiagram() {
           </h2>
           <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
             Rain is the optimization layer between your vibe-coded build and AI discoverability.
-            Without it, your site is invisible.
+            It shows what AI sees and what to fix.
           </p>
         </motion.div>
 

@@ -405,7 +405,7 @@ export default function Developers() {
                 Ship docs AI can read.
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-                You shipped your app in a weekend. Now check how AI reads it. Paste your README or connect your GitHub repo and get a full Documentation Score in seconds. Free to start.
+                You shipped your app in a weekend. Now check how AI reads it. Paste your README or connect your GitHub repo and get a full Documentation Score. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button

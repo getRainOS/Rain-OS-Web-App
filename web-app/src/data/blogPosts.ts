@@ -323,7 +323,7 @@ Conversational search — where users ask questions in natural language and rece
 
 **For publishers and businesses, this is an existential threat and a massive opportunity.**
 
-The threat is clear: if AI answers the question without ever sending a user to your site, your content becomes invisible even if it ranks #1. The opportunity is equally clear: the content that AI cites becomes the authoritative source. It is cited in front of millions of users who never would have found your page through traditional search.
+The threat is clear: if AI answers the question without ever sending a user to your site, your content can lose visitors even if it ranks first. The opportunity is equally clear: the content that AI cites becomes the authoritative source. It is cited in front of millions of users who never would have found your page through traditional search.
 
 **What conversational search rewards:**
 - Direct answers at the top of content
