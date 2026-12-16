@@ -36,7 +36,7 @@ export default function HowWeScorePage() {
 
         <h2 className="mt-14 text-2xl font-semibold">Overall score</h2>
         <p className="mt-3 text-neutral-400 leading-relaxed">
-          The overall score is a weighted average, not a total. The weights add up to 100%, so the overall score always falls between the lowest and highest pillar score. The weights for each kind of business are below.
+          The overall score is a weighted average, not a total. The weights add up to 100%, so the overall score always falls between the lowest and highest pillar score. The weights for each kind of business are below. Every lane uses the same core pillars, each judged in terms of that lane's content: for developers, for example, Structure is judged as documentation structure.
         </p>
         <div className="mt-6 overflow-x-auto rounded-xl border border-white/10">
           <table className="w-full text-left text-[13px]">
@@ -55,7 +55,7 @@ export default function HowWeScorePage() {
 
         <h2 className="mt-14 text-2xl font-semibold">What each pillar covers</h2>
         <p className="mt-3 text-neutral-400 leading-relaxed">
-          Some checks are rule-based: the same text always gives the same result, such as heading count or figures per 100 words. Others are judged by an AI model, so the score can shift a little between runs. Each pillar score combines both.
+          Some checks are rule-based: the same text always gives the same result, such as heading count or figures per 100 words. These measurements are given to an AI model as fixed facts, and the model then scores each pillar, so a pillar score can shift a little between runs. The overall score is then calculated from the pillar scores by formula, using the weights above.
         </p>
         <div className="mt-8 space-y-6">
           {PILLARS.map(p => (
