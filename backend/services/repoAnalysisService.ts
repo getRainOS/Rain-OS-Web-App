@@ -34,6 +34,14 @@ export interface RepoSignals {
   packageName: string | null;
   packageDescription: string | null;
   packageHasKeywords: boolean;
+  // Which manifest the name/description/keywords came from (package.json,
+  // pyproject.toml, Cargo.toml, go.mod, ...), or 'github' when they came from
+  // the repo's GitHub description and topics. Null when none was found.
+  manifestFile: string | null;
+  // False for libraries, CLIs and other projects with no web front end. For
+  // those, website-only checks (meta tags, Open Graph, schema, canonical,
+  // robots.txt, page title) don't apply and are not counted against them.
+  isWebsite: boolean;
   // index.html signals
   hasIndexHtml: boolean;
   indexHtmlHasTitle: boolean;
@@ -110,6 +118,7 @@ interface PackageJson {
 interface GitHubContentsItem {
   encoding: string;
   content: string;
+  name?: string;
 }
 
 // ─── GitHub API helpers ────────────────────────────────────────────────────
@@ -133,6 +142,125 @@ interface RepoMetadata {
   default_branch: string;
   description: string | null;
   stargazers_count: number;
+  topics?: string[];
+}
+
+// ─── Manifests for every language ──────────────────────────────────────────
+
+export interface ManifestInfo {
+  file: string;
+  name: string | null;
+  description: string | null;
+  keywords: string[];
+}
+
+/** Manifest files we look for, in priority order. */
+export const MANIFEST_FILES = [
+  'package.json', 'pyproject.toml', 'setup.cfg', 'setup.py', 'Cargo.toml', 'go.mod',
+  'composer.json', 'pom.xml', 'build.gradle.kts', 'build.gradle', 'Gemfile', '*.gemspec',
+  'Package.swift', 'pubspec.yaml', 'mix.exs', 'DESCRIPTION', '*.csproj',
+];
+
+function tomlString(text: string, key: string): string | null {
+  const m = text.match(new RegExp(`^\\s*${key}\\s*=\\s*["']([^"'\\n]*)["']`, 'm'));
+  return m ? m[1].trim() || null : null;
+}
+
+function tomlArray(text: string, key: string): string[] {
+  const m = text.match(new RegExp(`^\\s*${key}\\s*=\\s*\\[([\\s\\S]*?)\\]`, 'm'));
+  if (!m) return [];
+  return Array.from(m[1].matchAll(/["']([^"']+)["']/g)).map(x => x[1]);
+}
+
+function quoted(text: string, re: RegExp): string | null {
+  const m = text.match(re);
+  return m ? m[1].trim() || null : null;
+}
+
+/**
+ * Read the project's name, description and keywords from a manifest in any
+ * of the common languages. Returns null when nothing useful can be read.
+ */
+export function parseManifest(file: string, content: string): ManifestInfo | null {
+  const lower = file.toLowerCase();
+  let name: string | null = null;
+  let description: string | null = null;
+  let keywords: string[] = [];
+  try {
+    if (lower.endsWith('.json')) {
+      const j = JSON.parse(content);
+      name = typeof j.name === 'string' ? j.name : null;
+      description = typeof j.description === 'string' ? j.description || null : null;
+      keywords = Array.isArray(j.keywords) ? j.keywords.filter((k: unknown) => typeof k === 'string') : [];
+    } else if (lower.endsWith('.toml')) {
+      name = tomlString(content, 'name');
+      description = tomlString(content, 'description');
+      keywords = [...tomlArray(content, 'keywords'), ...tomlArray(content, 'categories')];
+    } else if (lower === 'setup.cfg') {
+      name = quoted(content, /^name\s*=\s*(.+)$/m);
+      description = quoted(content, /^description\s*=\s*(.+)$/m);
+      const k = quoted(content, /^keywords\s*=\s*(.+)$/m);
+      keywords = k ? k.split(/[,\s]+/).filter(Boolean) : [];
+    } else if (lower === 'setup.py' || lower.endsWith('.gemspec')) {
+      name = quoted(content, /\bname\s*=\s*["']([^"']+)["']/);
+      description = quoted(content, /\b(?:description|summary)\s*=\s*["']([^"']+)["']/);
+      const k = content.match(/\bkeywords\s*=\s*(?:\[([^\]]*)\]|["']([^"']*)["'])/);
+      if (k) keywords = k[1] ? Array.from(k[1].matchAll(/["']([^"']+)["']/g)).map(x => x[1]) : k[2].split(/[,\s]+/).filter(Boolean);
+    } else if (lower === 'go.mod') {
+      name = quoted(content, /^module\s+(\S+)/m);
+    } else if (lower === 'pom.xml' || lower.endsWith('.csproj')) {
+      name = quoted(content, /<(?:artifactId|PackageId|AssemblyName)>([^<]+)</);
+      description = quoted(content, /<(?:description|Description)>([^<]+)</);
+      const k = quoted(content, /<PackageTags>([^<]+)</);
+      keywords = k ? k.split(/[;,\s]+/).filter(Boolean) : [];
+    } else if (lower.startsWith('build.gradle')) {
+      description = quoted(content, /\bdescription\s*=?\s*["']([^"']+)["']/);
+    } else if (lower === 'package.swift') {
+      name = quoted(content, /name:\s*"([^"]+)"/);
+    } else if (lower === 'pubspec.yaml' || lower === 'description') {
+      name = quoted(content, /^(?:name|Package):\s*(.+)$/m);
+      description = quoted(content, /^(?:description|Title):\s*(.+)$/m);
+      const topics = content.match(/^topics:\s*\n((?:\s+-\s*.+\n?)+)/m);
+      if (topics) keywords = topics[1].split('\n').map(l => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean);
+    } else if (lower === 'mix.exs') {
+      name = quoted(content, /app:\s*:(\w+)/);
+      description = quoted(content, /description:\s*"([^"]+)"/);
+    } else if (lower === 'gemfile') {
+      // A Gemfile only lists dependencies; it still shows a Ruby project exists.
+    }
+  } catch {
+    return null;
+  }
+  if (description) description = description.replace(/^["']|["']$/g, '').trim() || null;
+  return { file, name, description, keywords };
+}
+
+/**
+ * Libraries, CLIs and other projects with no web front end. Website-only
+ * checks are not applicable to them.
+ */
+export function looksLikeWebsite(input: {
+  hasIndexHtml: boolean; hasSrcAppFile: boolean; hasSrcLayoutFile: boolean;
+  hasSrcDocumentFile: boolean; hasSSR: boolean; framework: string;
+}): boolean {
+  return input.hasIndexHtml || input.hasSrcAppFile || input.hasSrcLayoutFile ||
+    input.hasSrcDocumentFile || input.hasSSR || input.framework !== 'Unknown';
+}
+
+/** Install commands across languages and package managers. */
+export const INSTALL_RE = /\b(npm (install|i)|yarn add|pnpm add|bun add|npx |pip3? install|pipx install|poetry add|uv (add|pip install)|conda install|cargo (add|install)|go (get|install)|gem install|bundle add|composer require|dotnet add|nuget install|mvn |gradle|<dependency>|swift package|\.package\(url|(flutter|dart) pub add|mix deps|install\.packages|brew install|apt(-get)? install|docker (run|pull)|curl .*\| *(sh|bash))/i;
+
+async function fetchManifest(owner: string, repo: string, token: string): Promise<{ file: string; content: string } | null> {
+  const fixed = MANIFEST_FILES.filter(f => !f.startsWith('*'));
+  const contents = await Promise.all(fixed.map(f => fetchFileContent(owner, repo, f, token).catch(() => null)));
+  const i = contents.findIndex(c => c !== null);
+  if (i >= 0) return { file: fixed[i], content: contents[i]! };
+  // Wildcard manifests (*.gemspec, *.csproj): look in the root listing.
+  const root = await ghFetch<GitHubContentsItem[]>(`/repos/${owner}/${repo}/contents/`, token).catch(() => null);
+  const hit = Array.isArray(root) ? root.find(f => /\.(gemspec|csproj)$/i.test(f.name ?? ''))?.name : undefined;
+  if (!hit) return null;
+  const content = await fetchFileContent(owner, repo, hit, token).catch(() => null);
+  return content ? { file: hit.endsWith('.gemspec') ? '*.gemspec' : '*.csproj', content } : null;
 }
 
 async function fetchFileContent(owner: string, repo: string, path: string, token: string): Promise<string | null> {
@@ -251,6 +379,11 @@ function scoreAiReadability(signals: RepoSignals): number {
   if (signals.readmeWordCount > 200) score += 6;
   if (signals.readmeWordCount > 500) score += 4;
   if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 15;
+  if (!signals.isWebsite) {
+    // Not a website: schema, canonical and robots.txt don't apply.
+    score += 12 + 5 + 17;
+    return Math.min(100, score);
+  }
   if (signals.hasSchemaMarkup) score += 12;
   if (signals.templateHasCanonical) score += 5;
   score += scoreAiCrawlerAccess(signals.hasRobotsTxt, signals.aiCrawlerAccess);
@@ -263,10 +396,10 @@ function scoreDigitalAuthority(signals: RepoSignals): number {
   if (signals.hasContributing) score += 8;
   if (signals.hasChangelog) score += 8;
   if (signals.hasOpenApiSpec) score += 10;
-  if (signals.hasOpenGraph) score += 10;
+  if (signals.hasOpenGraph || !signals.isWebsite) score += 10;
   if (signals.hasReadme && signals.readmeWordCount > 300) score += 8;
   if (signals.packageHasKeywords) score += 8;
-  if (signals.templateHasCanonical) score += 6;
+  if (signals.templateHasCanonical || !signals.isWebsite) score += 6;
   return Math.min(100, score);
 }
 
@@ -275,9 +408,9 @@ function scoreConversionReadiness(signals: RepoSignals): number {
   if (signals.readmeHasCta) score += 14;
   if (signals.hasInstallInstructions) score += 14;
   if (signals.hasDemoSection) score += 12;
-  if (signals.hasMetaDescription) score += 12;
-  if (signals.indexHtmlHasTitle) score += 8;
-  if (signals.hasSrcDocumentFile) score += 5;
+  if (signals.hasMetaDescription || !signals.isWebsite) score += 12;
+  if (signals.indexHtmlHasTitle || !signals.isWebsite) score += 8;
+  if (signals.hasSrcDocumentFile || !signals.isWebsite) score += 5;
   return Math.min(100, score);
 }
 
@@ -291,8 +424,8 @@ function scoreProductDiscoverability(signals: RepoSignals): number {
   if (signals.packageDescription) score += 13;
   if (signals.packageHasKeywords) score += 13;
   if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 18;
-  if (signals.hasSchemaMarkup) score += 16;
-  if (signals.hasOpenGraph) score += 6;
+  if (signals.hasSchemaMarkup || !signals.isWebsite) score += 16;
+  if (signals.hasOpenGraph || !signals.isWebsite) score += 6;
   return Math.min(100, score);
 }
 
@@ -338,7 +471,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
   }
 
   const blockedCrawlers = signals.aiCrawlerAccess.filter(c => c.access === 'blocked').map(c => c.crawler);
-  if (!signals.hasRobotsTxt || blockedCrawlers.length > 0) {
+  if (signals.isWebsite && (!signals.hasRobotsTxt || blockedCrawlers.length > 0)) {
     recs.push({
       issue: !signals.hasRobotsTxt
         ? 'robots.txt absent'
@@ -353,7 +486,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
     });
   }
 
-  if (!signals.hasSchemaMarkup) {
+  if (signals.isWebsite && !signals.hasSchemaMarkup) {
     recs.push({
       issue: 'No JSON-LD schema markup found in index.html or layout files',
       recommendation: 'Add structured data so AI engines can understand your product identity.',
@@ -374,7 +507,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
     });
   }
 
-  if (!signals.hasMetaDescription) {
+  if (signals.isWebsite && !signals.hasMetaDescription) {
     recs.push({
       issue: 'Meta description missing from index.html and layout templates',
       recommendation: 'Add a meta description (150–160 chars) to your HTML entry point or Next.js/Nuxt layout.',
@@ -387,7 +520,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
     });
   }
 
-  if (!signals.hasOpenGraph) {
+  if (signals.isWebsite && !signals.hasOpenGraph) {
     recs.push({
       issue: 'Open Graph tags missing from index.html and layout templates',
       recommendation: 'Add og:title, og:description, og:image so AI engines see rich metadata.',
@@ -416,7 +549,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
       artifact: {
         type: 'markdown',
         filename: 'install-section.md',
-        content: `## Installation\n\n\`\`\`bash\nnpm install ${repo}\n\`\`\`\n\n## Quick Start\n\n\`\`\`bash\nnpx ${repo} --help\n\`\`\``,
+        content: `## Installation\n\n\`\`\`bash\n${installCommand(signals.manifestFile, signals.packageName || repo)}\n\`\`\`\n\n## Quick Start\n\nShow the shortest working example here.`,
       },
     });
   }
@@ -438,9 +571,12 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
   }
 
   if (!signals.packageDescription) {
+    const where = signals.manifestFile && signals.manifestFile !== 'github'
+      ? signals.manifestFile
+      : 'your project manifest or the GitHub repo "About" box';
     recs.push({
-      issue: 'package.json missing description field',
-      recommendation: 'Add a clear, keyword-rich description to package.json. This is indexed by npm and AI crawlers.',
+      issue: 'No project description found',
+      recommendation: `Add a clear, one-sentence description to ${where}. Package registries and AI tools read it.`,
       severity: 'medium',
     });
   }
@@ -491,10 +627,32 @@ function buildVibeCodePrompt(recs: RepoRecommendation[], owner: string, repo: st
     lines.push('');
   });
 
-  lines.push(`After making these changes, this project should score higher on AI Readability, Digital Authority, and Product Discoverability in rain OS.`);
+  lines.push(`After making these changes, this project should score higher in Rain OS.`);
 
   return lines.join('\n');
 }
+
+function installCommand(manifest: string | null, name: string): string {
+  switch (manifest) {
+    case 'pyproject.toml': case 'setup.cfg': case 'setup.py': return `pip install ${name}`;
+    case 'Cargo.toml': return `cargo add ${name}`;
+    case 'go.mod': return `go get ${name}`;
+    case 'composer.json': return `composer require ${name}`;
+    case 'Gemfile': case '*.gemspec': return `gem install ${name}`;
+    case 'pubspec.yaml': return `dart pub add ${name}`;
+    case 'DESCRIPTION': return `install.packages("${name}")`;
+    case 'mix.exs': return `# add {:${name}, "~> 1.0"} to deps in mix.exs`;
+    case 'package.json': return `npm install ${name}`;
+    default: return `# the one command that installs ${name}`;
+  }
+}
+
+/** Overall score: the four core pillars weighted equally, as published. */
+export function computeRepoOverall(p: { aiReadability: number; digitalAuthority: number; conversionReadiness: number; ragReadiness: number }): number {
+  return Math.round((p.aiReadability + p.digitalAuthority + p.conversionReadiness + p.ragReadiness) / 4);
+}
+
+export const __test = { scoreAiReadability, scoreDigitalAuthority, scoreConversionReadiness, scoreProductDiscoverability, buildRecommendations };
 
 // ─── Main export ───────────────────────────────────────────────────────────
 
@@ -505,7 +663,7 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     readme,
     llmsTxt,
     robotsTxt,
-    packageJsonRaw,
+    manifest,
     indexHtml,
     licenseExists,
     contributingExists,
@@ -526,8 +684,8 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     // robots.txt — public/ first, then root
     fetchFirstContent(owner, repo, ['public/robots.txt', 'robots.txt', 'static/robots.txt'], token),
 
-    // package.json
-    fetchFileContent(owner, repo, 'package.json', token).catch(() => null),
+    // Project manifest in any language — first one found wins
+    fetchManifest(owner, repo, token).catch(() => null),
 
     // index.html — root then public/
     fetchFirstContent(owner, repo, ['index.html', 'public/index.html', 'src/index.html'], token),
@@ -566,7 +724,14 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
 
   // ── Parse package.json ────────────────────────────────────────────────────
   let pkg: PackageJson | null = null;
-  try { if (packageJsonRaw) pkg = JSON.parse(packageJsonRaw) as PackageJson; } catch {}
+  if (manifest?.file === 'package.json') {
+    try { pkg = JSON.parse(manifest.content) as PackageJson; } catch {}
+  }
+  const info = manifest ? parseManifest(manifest.file, manifest.content) : null;
+  const topics = Array.isArray(repoData?.topics) ? repoData!.topics! : [];
+  const projectDescription = info?.description || repoData?.description || null;
+  const projectKeywords = (info?.keywords.length ? info.keywords : topics);
+  const manifestFile = info?.file ?? ((repoData?.description || topics.length) ? 'github' : null);
 
   // ── Parse template signals from fetched content ───────────────────────────
   const appSignals = appFileContent ? parseTemplateSignals(appFileContent) : null;
@@ -595,7 +760,7 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     readmeHasHeadings: (readme || '').includes('#'),
     readmeHasCta: /\[.*(get started|demo|try|install|launch|sign up|start|download).*\]/i.test(readme || ''),
     hasDemoSection: /demo|screenshot|preview|live/i.test(readme || ''),
-    hasInstallInstructions: /npm install|yarn add|pip install|cargo add|go get|brew install|apt install/i.test(readme || ''),
+    hasInstallInstructions: INSTALL_RE.test(readme || ''),
     // Real heading hierarchy (a nested H2 under a top-level H1), not just the
     // presence of any "#" at all — readmeHasHeadings above already covers that.
     readmeHasMultipleHeadingLevels: /^#\s/m.test(readme || '') && /^##\s/m.test(readme || ''),
@@ -608,10 +773,15 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     llmsTxtIsThin: !!llmsTxt && llmsTxt.trim().length < LLMS_TXT_MIN_CONTENT_LENGTH,
     hasRobotsTxt: !!robotsTxt,
     aiCrawlerAccess: checkAllCrawlers(robotsTxt),
-    hasPackageJson: !!pkg,
-    packageName: pkg?.name || null,
-    packageDescription: pkg?.description || null,
-    packageHasKeywords: Array.isArray(pkg?.keywords) && pkg.keywords.length > 0,
+    hasPackageJson: !!manifest,
+    packageName: info?.name || null,
+    packageDescription: projectDescription,
+    packageHasKeywords: projectKeywords.length > 0,
+    manifestFile,
+    isWebsite: looksLikeWebsite({
+      hasIndexHtml: !!indexHtml, hasSrcAppFile: !!appFileContent, hasSrcLayoutFile: !!layoutFileContent,
+      hasSrcDocumentFile: !!documentFileContent, hasSSR, framework,
+    }),
     hasIndexHtml: !!indexHtml,
     indexHtmlHasTitle,
     indexHtmlHasMetaDescription,
@@ -646,13 +816,7 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     ragReadiness: scoreRagReadiness(signals),
   };
 
-  const overallScore = Math.round(
-    (pillarScores.aiReadability * 0.25) +
-    (pillarScores.digitalAuthority * 0.2) +
-    (pillarScores.conversionReadiness * 0.2) +
-    (pillarScores.productDiscoverability * 0.15) +
-    (pillarScores.ragReadiness * 0.2)
-  );
+  const overallScore = computeRepoOverall(pillarScores);
 
   const recommendations = buildRecommendations(signals, owner, repo);
   const vibeCodePrompt = buildVibeCodePrompt(recommendations, owner, repo);
