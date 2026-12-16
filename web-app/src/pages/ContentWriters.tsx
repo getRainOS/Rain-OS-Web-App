@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { getApiKey } from '@/api/client.js';
-import { HybridFuture, FeatureGrid, ReadabilityIntelligence, ComparisonTable, FAQ } from '@/components/marketing/MarketingComponents';
+import { HybridFuture, ComparisonTable, FAQ } from '@/components/marketing/MarketingComponents';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
 
@@ -58,19 +58,19 @@ const pillars = [
 
 const features = [
   {
-    Icon: Bot,
-    title: 'How AI Reads Your Content',
-    desc: 'See how an AI reads your content, scored across six weighted areas, with the fixes that matter most.',
-  },
-  {
     Icon: BarChart3,
     title: 'Actionable Breakdown',
     desc: 'Every analysis returns specific, ordered recommendations — not vague suggestions. Know what to fix and why.',
   },
   {
+    Icon: Bot,
+    title: 'New Information',
+    desc: 'AI already knows what is common. We score how much new, specific information your content adds.',
+  },
+  {
     Icon: Search,
-    title: 'SEO + AEO Gap Analysis',
-    desc: 'Surface the gaps between what search engines and AI tools need — and fix both in a single pass.',
+    title: 'Matches Real Questions',
+    desc: 'We compare your content with the questions people ask AI about your topic, and show where it does not answer them.',
   },
   {
     Icon: Radar,
@@ -260,6 +260,9 @@ export default function ContentWriters() {
           </div>
         </section>
 
+        {/* People and machines */}
+        <HybridFuture />
+
         {/* Four Pillars */}
         <section className="py-20 px-6 border-t border-white/[0.06]">
           <div className="max-w-5xl mx-auto">
@@ -373,10 +376,6 @@ export default function ContentWriters() {
           </div>
         </section>
 
-        {/* Moved from homepage */}
-        <HybridFuture />
-        <ReadabilityIntelligence />
-        <FeatureGrid />
         <ComparisonTable />
         <FAQ items={WRITER_FAQS} title="Questions writers ask" />
 
