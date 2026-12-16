@@ -108,11 +108,11 @@ export default function ProductSellers() {
 
       <main className="flex-grow">
         <section className="pt-44 pb-28 relative z-10 px-6 overflow-hidden">
-          {/* Soft light from the top centre. It fades to nothing well inside its box, so there is no edge. */}
+          {/* Soft light from the top centre, filling the hero down to the section divider. */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[760px]"
-            style={{ background: 'radial-gradient(65% 55% at 50% 0%, rgba(255,255,255,0.52), rgba(255,255,255,0.2) 40%, rgba(255,255,255,0) 72%)' }}
+            className="pointer-events-none absolute inset-0"
+            style={{ background: 'radial-gradient(85% 100% at 50% 0%, rgba(255,255,255,0.52), rgba(255,255,255,0.22) 45%, rgba(255,255,255,0.06) 100%)' }}
           />
           <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
