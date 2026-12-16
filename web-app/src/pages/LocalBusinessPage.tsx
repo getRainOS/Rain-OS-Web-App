@@ -54,7 +54,13 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
 
       {/* Hero */}
       <section className="pt-36 pb-20 px-6 relative overflow-hidden">
-        <div className="max-w-5xl mx-auto text-center">
+        {/* Hero motif: a soft glow rising from the bottom, like a light on a map. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(70% 80% at 50% 100%, rgba(255,255,255,0.16), rgba(255,255,255,0.05) 50%, transparent 80%)' }}
+        />
+        <div className="relative max-w-5xl mx-auto text-center">
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
             <div className="inline-flex items-center gap-2 rounded-md border border-[#ffffff]/30 bg-[#ffffff]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-[#bdbdbd] mb-6">
               <MapPin className="w-3.5 h-3.5" /> For Local Businesses

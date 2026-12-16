@@ -116,7 +116,27 @@ export default function Developers() {
 
       <main className="flex-grow">
         <section className="pt-44 pb-28 relative z-10 px-6 overflow-hidden">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+          {/* Hero motif: the stacked layers, drawn as faint outlines behind the headline. */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 600 420"
+            className="pointer-events-none absolute left-1/2 top-6 w-[760px] max-w-none -translate-x-1/2"
+            style={{
+              maskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.4) 30%, transparent 60%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, rgba(0,0,0,0.4) 30%, transparent 60%)',
+            }}
+          >
+            {[0, 1, 2, 3, 4].map((i) => (
+              <path
+                key={i}
+                d={`M300 ${40 + i * 52} L560 ${150 + i * 52} L300 ${260 + i * 52} L40 ${150 + i * 52} Z`}
+                fill="none"
+                stroke="rgba(255,255,255,0.16)"
+                strokeWidth="1"
+              />
+            ))}
+          </svg>
+          <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
               <h1
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
