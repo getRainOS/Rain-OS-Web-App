@@ -108,7 +108,13 @@ export default function ProductSellers() {
 
       <main className="flex-grow">
         <section className="pt-44 pb-28 relative z-10 px-6 overflow-hidden">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+          {/* Soft light from the top centre. It fades to nothing well inside its box, so there is no edge. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[760px]"
+            style={{ background: 'radial-gradient(65% 55% at 50% 0%, rgba(255,255,255,0.13), rgba(255,255,255,0.05) 40%, rgba(255,255,255,0) 72%)' }}
+          />
+          <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
               <h1
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
@@ -196,13 +202,7 @@ export default function ProductSellers() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`rounded-2xl border p-8 ${
-                    c.highlight
-                      ? 'border-white/10 bg-white/[0.03]'
-                      : c.dim
-                      ? 'border-white/5 bg-white/[0.02]'
-                      : 'border-white/10 bg-white/[0.03]'
-                  }`}
+                  className={`border-t-2 pt-6 ${c.dim ? 'border-white/10' : c.highlight ? 'border-white/40' : 'border-white'}`}
                 >
                   <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
                     {c.label}
@@ -246,26 +246,68 @@ export default function ProductSellers() {
               </ul>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <ol className="border-t border-white/10">
               {pdSignals.map((p, i) => (
-                <motion.div
+                <motion.li
                   key={p.name}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="flex items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/20 transition-colors"
+                  className="grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_16rem_1fr] items-baseline gap-x-6 gap-y-2 border-b border-white/10 py-7"
                 >
-                  <div
-                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
-                    style={{ background: p.bg, border: `1px solid ${p.border}` }}
-                  >
-                    <p.Icon className="w-6 h-6" style={{ color: p.color }} />
+                  <span className="font-mono text-sm text-neutral-500">{String(i + 1).padStart(2, '0')}</span>
+                  <h3 className="text-xl font-semibold text-white">{p.name}</h3>
+                  <p className="col-start-2 md:col-start-auto text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* Product facts */}
+        <section className="py-20 px-6 border-t border-white/[0.06] overflow-hidden">
+          <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+            <div>
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Product facts sheet</span>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Then fix the gaps in one sheet.</h2>
+              <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
+                The five signals are what Rain OS scores. The product facts sheet, in the app, is where you fix them: one form with the exact facts AI can quote.
+              </p>
+              <p className="mt-6 text-base md:text-lg text-neutral-300">Identity · Price · Specs · Fit and comparison · Buying · Reviews</p>
+            </div>
+
+            <div className="relative h-[380px]">
+              <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.10), rgba(255,255,255,0) 70%)' }} />
+              {[
+                { title: 'Identity', rows: [['Product', 'EcoFlow Yoga Mat'], ['SKU', 'EF-MAT-01']], pos: 'top-0 left-0' },
+                { title: 'Price', rows: [['Price', '89.00 USD'], ['Sale price', '79.00 USD']], pos: 'top-[118px] left-[9%]' },
+                { title: 'Buying', rows: [['Shipping', 'Free over $50'], ['Returns', '30 days']], pos: 'top-[236px] left-[18%]' },
+              ].map((panel, i) => (
+                <motion.div
+                  key={panel.title}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.9, delay: i * 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  className={`absolute ${panel.pos} w-[82%] rounded-2xl border border-white/20 p-6`}
+                  style={{
+                    background: 'linear-gradient(135deg, #222 0%, #111 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -20px rgba(0,0,0,0.85)',
+                  }}
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="text-lg font-semibold text-white">{panel.title}</span>
+                    {i === 0 && <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">Example</span>}
                   </div>
-                  <div>
-                    <h3 className="text-xl font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
-                  </div>
+                  <dl className="space-y-2">
+                    {panel.rows.map(([k, v]) => (
+                      <div key={k} className="flex justify-between gap-4 text-base">
+                        <dt className="text-neutral-400">{k}</dt>
+                        <dd className="text-white">{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </motion.div>
               ))}
             </div>
@@ -341,37 +383,6 @@ export default function ProductSellers() {
           </div>
         </section>
 
-        {/* Product facts */}
-        <section className="py-20 px-6 border-t border-white/[0.06]">
-          <div className="max-w-5xl mx-auto">
-            <div className="mb-12 max-w-2xl">
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Product facts</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Give AI the facts it can quote.</h2>
-              <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
-                Fill in one product sheet and Rain OS checks it against the signals above. Exact prices, measured specs and clear shipping terms are what AI assistants repeat back to shoppers.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {[
-                { Icon: Package, title: 'Identity', desc: 'Product name, brand, SKU, barcode and main image, so AI knows exactly which product you mean.' },
-                { Icon: Tag, title: 'Price', desc: 'The exact price with currency, plus any sale price. "Contact us" gives AI nothing to quote.' },
-                { Icon: BarChart3, title: 'Specs', desc: 'Materials, dimensions and weight, stated with units rather than adjectives.' },
-                { Icon: Target, title: 'Fit and comparison', desc: 'Who the product is best for, who it is not for, and how it compares to alternatives.' },
-                { Icon: Shield, title: 'Buying', desc: 'Shipping, returns and warranty, the questions a shopper asks just before buying.' },
-                { Icon: Star, title: 'Reviews', desc: 'Your average rating and number of reviews, with real numbers only.' },
-              ].map(({ Icon, title, desc }) => (
-                <div key={title} className="rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]">
-                    <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
-                  </div>
-                  <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
-                  <p className="text-base leading-relaxed text-neutral-400">{desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* Monitoring */}
         <section className="py-20 px-6 border-t border-white/[0.06]">
           <div className="max-w-5xl mx-auto">
@@ -382,16 +393,14 @@ export default function ProductSellers() {
                 Once your pages are ready, check whether AI shopping answers link to them, how often they name your brand, and how they describe it.
               </p>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-y border-white/10">
               {[
                 { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Paid plans' },
                 { Icon: TrendingUp, title: 'Who AI recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
                 { Icon: Search, title: 'How AI describes you', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
               ].map(({ Icon, title, desc, plan }) => (
-                <div key={title} className="flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-8">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]">
-                    <Icon className="h-5 w-5 text-white" strokeWidth={1.5} />
-                  </div>
+                <div key={title} className="flex flex-col py-8 md:px-8 md:first:pl-0 md:last:pr-0">
+                  <Icon className="mb-6 h-6 w-6 text-white" strokeWidth={1.5} />
                   <h3 className="text-xl font-semibold text-white mb-2">{title}</h3>
                   <p className="text-base leading-relaxed text-neutral-400 mb-6">{desc}</p>
                   <span className="mt-auto text-[12px] uppercase tracking-[0.12em] text-neutral-500">{plan}</span>
