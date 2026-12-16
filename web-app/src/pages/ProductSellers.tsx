@@ -17,7 +17,7 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Tag,
     name: 'Pricing Transparency',
-    desc: 'AI shopping assistants need clear, unambiguous pricing. Buried or conditional prices get skipped entirely.',
+    desc: 'AI shopping assistants need a clear, exact price. Buried or conditional prices give them nothing to quote.',
   },
   {
     color: '#e5e5e5',
@@ -33,7 +33,7 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Globe,
     name: 'Availability Signals',
-    desc: 'In stock, shipping time, delivery region — these signals drive AI product recommendations. Vague availability kills discoverability.',
+    desc: 'In stock, shipping time and delivery region. State them plainly so AI can repeat them accurately.',
   },
   {
     color: '#e5e5e5',
@@ -49,7 +49,7 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: BarChart3,
     name: 'Comparative Context',
-    desc: 'Content that explains why your product is different — and better — gives AI the context to recommend you over a competitor.',
+    desc: 'Explain how your product differs from the alternatives, so AI has the context to compare it.',
   },
 ];
 
@@ -73,16 +73,17 @@ const problems = [
 
 const steps = [
   { num: '01', title: 'Paste your product page', desc: 'Drop in your product description, page copy, or any product-focused content.' },
-  { num: '02', title: 'Get your Product Discoverability Score', desc: 'See exactly how AI shopping assistants read your product — and what\'s blocking a recommendation.' },
-  { num: '03', title: 'Fix the signals, get recommended', desc: 'Apply targeted fixes and re-score until your product is AI-shopping-ready.' },
+  { num: '02', title: 'Get your Product Discoverability Score', desc: 'See how AI shopping assistants read your product, and what is missing.' },
+  { num: '03', title: 'Fix the gaps and re-score', desc: 'Apply the fixes and run the check again to see what changed.' },
 ];
 
 const comparisons = [
-  { signal: 'Pricing transparency scoring', standard: false, rain: true },
-  { signal: 'Product variant coverage analysis', standard: false, rain: true },
-  { signal: 'Availability signal detection', standard: false, rain: true },
+  { signal: 'Price stated clearly in the copy', standard: false, rain: true },
+  { signal: 'Every variant described in the copy', standard: false, rain: true },
+  { signal: 'Stock and delivery stated in the copy', standard: false, rain: true },
   { signal: 'Merchant identity clarity', standard: false, rain: true },
-  { signal: 'Comparative context analysis', standard: false, rain: true },
+  { signal: 'Comparison with alternatives', standard: false, rain: true },
+  { signal: 'Product structured data (price, availability, SKU)', standard: true, rain: true },
   { signal: 'AI Readability scoring', standard: false, rain: true },
   { signal: 'Author, date and source signals', standard: true, rain: true },
   { signal: 'Conversion Readiness scoring', standard: false, rain: true },
@@ -137,7 +138,7 @@ export default function ProductSellers() {
                 (label) => (
                   <span
                     key={label}
-                    className="px-4 py-1.5 rounded-md text-xs font-semibold"
+                    className="px-5 py-2 rounded-md text-sm font-semibold"
                     style={{
                       background: 'rgba(255,255,255,0.08)',
                       border: '1px solid rgba(255,255,255,0.2)',
@@ -183,7 +184,7 @@ export default function ProductSellers() {
                 AI shopping is here. Most product pages aren't ready.
               </h2>
               <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                When someone asks ChatGPT "what's the best X to buy?", AI tools surface products based on structured signals — structured data, pricing clarity, variant coverage — not keyword density. Most product pages fail these checks invisibly.
+                When a shopper asks ChatGPT which product to buy, it relies on clear prices, variants and product data. Most product pages leave these out.
               </p>
             </motion.div>
 
@@ -231,8 +232,8 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
                 5 signals AI shopping assistants look for.
               </h2>
-              <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Paste your product copy into the Content Optimizer and we score it on these five signals. Together they make up Product Discoverability, which is half of a seller's Rain Score. Scan a product page link and we also check the product data behind it: price, availability, brand, SKU and image.
+              <p className="text-neutral-400 max-w-3xl leading-relaxed">
+                Paste your product copy and we score it on these five signals. Together they form Product Discoverability, one of five equal pillars in a seller's Rain Score. Scan a product page link and we also check its product data: price, availability, brand, SKU and image.
               </p>
             </motion.div>
 
@@ -244,17 +245,17 @@ export default function ProductSellers() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.02] p-6 hover:border-white/20 transition-colors"
+                  className="flex items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/20 transition-colors"
                 >
                   <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
                     style={{ background: p.bg, border: `1px solid ${p.border}` }}
                   >
-                    <p.Icon className="w-5 h-5" style={{ color: p.color }} />
+                    <p.Icon className="w-6 h-6" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-lg font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-base text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -272,7 +273,7 @@ export default function ProductSellers() {
               className="text-center mb-14"
             >
               <span className="font-bold tracking-wider text-xs uppercase mb-3 block text-white">Simple workflow</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white">From invisible to recommended in three steps</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">Three steps to check and improve a product page</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -304,7 +305,7 @@ export default function ProductSellers() {
             >
               <div className="text-center mb-10">
                 <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
-                  What Rain OS checks that no one else does
+                  What Rain OS checks
                 </h2>
               </div>
               <div className="bg-surface/40 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm">
@@ -402,7 +403,7 @@ export default function ProductSellers() {
               transition={{ duration: 0.7 }}
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
-                Ready to get your products recommended?
+                Ready to check your product pages?
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
                 Paste your product page and get a full Product Discoverability score in seconds. Free to start.
