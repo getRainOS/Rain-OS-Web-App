@@ -100,7 +100,7 @@ const steps = [
 // Questions a writer or marketer is likely to ask on this page.
 const WRITER_FAQS = [
   { q: "How do mentions and citations relate to AI readability?", a: "Readability is what you improve: Rain OS scores it at each analysis and shows what to fix. Mentions and citations are what AI does with your pages, which you can track over time. They are separate, and neither is guaranteed." },
-  { q: "How do I get my articles cited or mentioned by AI?", a: "Answer the question near the top, state specific facts such as numbers, names and dates, and keep each section to one idea. Rain OS scores these qualities on your draft and shows you what to change. It can raise your chances of being cited or mentioned, but it cannot guarantee either." },
+  { q: "How do I get my articles cited or mentioned by AI?", a: "Answer the question near the top, state specific facts such as numbers, names and dates, and keep each section to one idea. Rain OS scores these qualities on your draft and shows you what to change. It makes your content easier for AI to use, but it cannot guarantee a citation or mention." },
   { q: "What's the difference between a mention and a citation?", a: "A mention is when an AI names your business in an answer without linking to one of your pages. A citation is when it links to a page on your site as a source. The two go together: a mention often comes first, and Rain OS tracks both. Each check is a snapshot of one answer at that time." },
   { q: "Does Rain OS rewrite my writing?", a: "It suggests better titles, page descriptions, short summaries and clearer wording for vague sentences. You review each change before you use it, so the writing stays yours." },
   { q: "How is my writing scored?", a: "Every analysis scores four core pillars: Structure, Digital Authority, Conversion Readiness and Easy to Quote. The Rain Score combines them with equal weight. Deeper checks, such as how much new information a piece adds and how well it matches the questions people ask, feed into those pillars." },
@@ -232,7 +232,7 @@ export default function ContentWriters() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
                 { n: '01', label: 'The old approach', body: 'Optimize for keyword rankings. Wait for traffic. Hope it converts.', dim: true },
-                { n: '02', label: 'What\'s changed', body: 'AI answers questions directly. The sources it cites get the traffic — everything else is invisible.' },
+                { n: '02', label: 'What\'s changed', body: 'AI answers questions directly. It cites a few sources, and pages it cannot read are easy to pass over.' },
                 { n: '03', label: 'The Rain OS approach', grid: true, body: 'Score your content against the signals AI uses. Fix what matters, so your pages are easier for AI to use.', featured: true },
               ].map((c, i) => (
                 <motion.div

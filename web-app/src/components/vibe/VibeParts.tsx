@@ -31,7 +31,7 @@ export const repoPillars = [
     subSignals: [
       { name: 'README quality', before: true, after: true, description: 'A clear README that explains what your project does, how to install it, and where key files live.' },
       { name: 'robots.txt', before: false, after: true, description: 'Tells AI crawlers (GPTBot, ChatGPT-User) which pages they are allowed to visit.' },
-      { name: 'Canonical URL', before: true, after: true, description: 'Prevents duplicate content issues so AI always points to the right version of a page.' },
+      { name: 'Canonical URL', before: true, after: true, description: 'Prevents duplicate content issues so AI knows which version of a page is the official one.' },
       { name: 'OG tags', before: false, after: true, description: 'Open Graph tags that control how your links look when shared on social platforms and AI chat interfaces.' },
     ],
   },
@@ -74,7 +74,7 @@ export const vibeSignals = [
     border: 'rgba(255,255,255,0.12)',
     Icon: FileCode,
     name: 'llms.txt: a guide for AI',
-    desc: "A short file that tells AI what your app does and where its key information lives. Most vibe-coded sites don't have one.",
+    desc: "A short file that tells AI what your app does and where its key information lives. Many vibe-coded sites don't have one.",
   },
   {
     color: '#ffffff',
@@ -98,7 +98,7 @@ export const vibeSignals = [
     border: 'rgba(255,255,255,0.12)',
     Icon: Code2,
     name: 'Structured data (JSON-LD)',
-    desc: "Labels that tell AI exactly what each page is about. Most vibe tools don't add them.",
+    desc: "Labels that tell AI exactly what each page is about. Many vibe tools don't add them.",
   },
   {
     color: '#ffffff',

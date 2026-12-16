@@ -143,7 +143,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
             <span className="text-sky-400 font-bold tracking-wider text-xs uppercase mb-3 block">How Rain OS works for local businesses</span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">From invisible to recommended in three steps</h2>
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Three steps to check and improve your site</h2>
           </motion.div>
 
           <div className="flex flex-col gap-0">

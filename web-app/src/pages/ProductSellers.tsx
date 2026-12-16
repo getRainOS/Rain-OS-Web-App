@@ -56,12 +56,12 @@ const pdSignals = [
 const problems = [
   {
     label: 'The problem',
-    body: 'When a shopper asks an AI which product to buy, it recommends the ones it can read. Vague prices and missing variants get your product skipped.',
+    body: 'When a shopper asks an AI which product to buy, it recommends the ones it can read. Vague prices and missing variants give it less to work with.',
     dim: true,
   },
   {
     label: 'What\'s changed',
-    body: 'ChatGPT, Perplexity and Gemini now recommend products directly in their answers. The sellers with complete product facts get picked.',
+    body: 'ChatGPT, Perplexity and Gemini now recommend products directly in their answers. Complete, clear product facts give AI more to work with.',
     highlight: true,
   },
   {
@@ -187,10 +187,10 @@ export default function ProductSellers() {
               className="text-center mb-14"
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
-                AI shopping is here. Most product pages aren't ready.
+                AI shopping is here. Many product pages aren't ready.
               </h2>
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                When a shopper asks ChatGPT which product to buy, it relies on clear prices, variants and product data. Most product pages leave these out.
+                When a shopper asks ChatGPT which product to buy, it relies on clear prices, variants and product data. Many product pages leave these out.
               </p>
             </motion.div>
 
@@ -424,7 +424,7 @@ export default function ProductSellers() {
                 Ready to check your product pages?
               </h2>
               <p className="text-neutral-400 text-lg md:text-xl mb-8 leading-relaxed">
-                Paste your product page and get a full Product Discoverability score in seconds. Free to start.
+                Paste your product page and get a full Product Discoverability score. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button

@@ -63,7 +63,7 @@ export default function VibeCoders() {
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
                 style={{ letterSpacing: '-0.04em' }}
               >
-                Your vibe-coded site is{' '}
+                Your vibe-coded site may be{' '}
                 <span
                   className="text-transparent bg-clip-text"
                   style={{ backgroundImage: 'linear-gradient(135deg, #ffffff, #a3a3a3)' }}
@@ -154,7 +154,7 @@ export default function VibeCoders() {
                 },
                 {
                   label: 'The Rain OS fix',
-                  body: 'Connect your repo or URL, scan in seconds, get a score, then copy a platform-specific prompt. Paste it back into your vibe builder and let AI fix what AI broke.',
+                  body: 'Connect your repo or URL, run a scan, get a score, then copy a platform-specific prompt. Paste it back into your vibe builder and let AI fix what AI broke.',
                   dim: false,
                 },
               ].map((c, i) => (

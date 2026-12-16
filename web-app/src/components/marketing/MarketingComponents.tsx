@@ -609,7 +609,7 @@ export const ThreeModesSection = ({ onGetStarted }: { onGetStarted?: () => void 
       tag: 'Most popular',
       tagColor: 'text-white bg-white/[0.03] border-white/10',
       title: 'Content Analysis',
-      description: 'Paste any content — a blog post, product page, or landing copy — and get a full Rain Score with actionable recommendations in seconds.',
+      description: 'Paste any content — a blog post, product page, or landing copy — and get a full Rain Score with actionable recommendations.',
       availability: ['Web App'],
       availColor: 'text-white',
       detail: 'The fastest way to go from draft to AI-optimized. Works on any text, any format.',
@@ -761,7 +761,7 @@ export const VibeFAQ = () => {
   const faqs = [
     { q: "My Bolt / Lovable / Cursor site looks great — why is my AI readability score low?", a: "Because AI crawlers don't see what your browser renders. They read the raw HTML. If your content is injected by JavaScript at runtime, AI engines see an empty page. Rain OS flags this and tells you exactly what's missing from the source." },
     { q: "What is the difference between scanning a URL and scanning my repo?", a: "A URL scan fetches the live rendered HTML and checks technical signals like schema, llms.txt, and open graph. A repo scan reads your actual source files — README, package.json, index.html, robots.txt — and finds issues invisible in the rendered output. For vibe-coded sites, repo analysis almost always finds more." },
-    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a simple text file (like robots.txt, but for AI crawlers) that tells AI models which parts of your site to read and which to ignore. Without it, AI engines guess. Most vibe-coded sites don't have one. Rain OS flags it as a high-priority fix if it's missing." },
+    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a simple text file (like robots.txt, but for AI crawlers) that tells AI models which parts of your site to read and which to ignore. Without it, AI engines guess. Many vibe-coded sites don't have one. Rain OS flags it as a high-priority fix if it's missing." },
     { q: "Why can't AI cite my site even though it loads fine in the browser?", a: "AI engines crawl your site statically — they don't execute JavaScript. If your content only exists after JS runs (which is the default for most React, Vue, and Svelte apps), AI sees nothing to quote. This is the single biggest AEO gap for vibe-coded sites, and Rain OS's repo analysis catches it every time." },
     { q: "Will Rain OS work for Next.js, Astro, SvelteKit, or other JS frameworks?", a: "Yes. Repo analysis works at the source level regardless of framework. URL scanning works best with server-rendered output (Next.js SSR, Astro static). For client-side-only apps (Vite SPA, CRA), repo analysis is more accurate than URL scanning." },
     { q: "Do I need to know how to code to fix the issues Rain OS finds?", a: "No. Every recommendation includes a plain-English explanation of what to fix and why it matters. For most issues — missing meta tags, llms.txt, schema markup — you can paste the recommendation straight into Cursor, Bolt, or Lovable and have it fixed in minutes." },

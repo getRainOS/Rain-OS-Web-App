@@ -16,7 +16,7 @@ const SOLUTIONS = [
     label: 'Online Sellers',
     href: '/product-sellers',
     icon: ShoppingBag,
-    plain: 'Get your products recommended when shoppers ask AI what to buy.',
+    plain: 'Make your products easy for AI shopping assistants to read.',
   },
   {
     label: 'Independent Developers',
