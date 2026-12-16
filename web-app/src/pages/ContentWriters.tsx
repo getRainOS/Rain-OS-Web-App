@@ -223,7 +223,7 @@ export default function ContentWriters() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 SEO alone won't get you cited or mentioned
               </h2>
-              <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-neutral-400 max-w-2xl mx-auto text-base md:text-lg leading-relaxed">
                 AI tools choose sources by structure, authority and clarity, not keyword density. Content that ranks well on Google can still fail these checks.
               </p>
             </motion.div>
@@ -312,7 +312,7 @@ export default function ContentWriters() {
               className="text-center mb-14"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Simple workflow</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white">From draft to cited or mentioned in three steps</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">Three steps to check and improve a draft</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-12">
