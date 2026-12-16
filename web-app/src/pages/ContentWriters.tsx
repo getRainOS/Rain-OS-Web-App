@@ -277,7 +277,7 @@ export default function ContentWriters() {
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">How we score</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Four core pillars. One Rain Score.</h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Every analysis returns a weighted score across the dimensions that determine whether AI tools cite or mention your content.
+                Every analysis returns one Rain Score: the four pillars, each scored and weighted equally.
               </p>
             </motion.div>
 
