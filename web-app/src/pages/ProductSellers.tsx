@@ -16,40 +16,40 @@ const pdSignals = [
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.2)',
     Icon: Tag,
-    name: 'Pricing Transparency',
-    desc: 'AI shopping assistants need a clear, exact price. Buried or conditional prices give them nothing to quote.',
+    name: 'Clear pricing',
+    desc: 'An exact price with currency, plus any sale price or shipping cost. AI can only quote a price it can find.',
   },
   {
     color: '#e5e5e5',
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.2)',
     Icon: Package,
-    name: 'Product Variant Coverage',
-    desc: 'Every size, color, and configuration should be explicitly described. AI cannot infer what isn\'t written.',
+    name: 'Every variant listed',
+    desc: 'Each size, colour and option named, with its own price and stock. AI cannot guess what is not written.',
   },
   {
     color: '#e5e5e5',
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.2)',
     Icon: Globe,
-    name: 'Availability Signals',
-    desc: 'In stock, shipping time and delivery region. State them plainly so AI can repeat them accurately.',
+    name: 'Stock and delivery',
+    desc: 'Whether it is in stock, how fast it ships and where it delivers, stated plainly.',
   },
   {
     color: '#e5e5e5',
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.2)',
     Icon: Shield,
-    name: 'Merchant Identity Clarity',
-    desc: 'Is your brand clearly identified? AI shopping assistants need to know who is selling the product, not just what it is.',
+    name: 'Who is selling',
+    desc: 'Your store name, contact details, shipping and returns, so AI knows who stands behind the product.',
   },
   {
     color: '#e5e5e5',
     bg: 'rgba(255,255,255,0.1)',
     border: 'rgba(255,255,255,0.2)',
     Icon: BarChart3,
-    name: 'Comparative Context',
-    desc: 'Explain how your product differs from the alternatives, so AI has the context to compare it.',
+    name: 'How it compares',
+    desc: 'How your product differs from one or two alternatives, and who it suits best.',
   },
 ];
 
@@ -183,7 +183,7 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 AI shopping is here. Most product pages aren't ready.
               </h2>
-              <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
                 When a shopper asks ChatGPT which product to buy, it relies on clear prices, variants and product data. Most product pages leave these out.
               </p>
             </motion.div>
@@ -196,7 +196,7 @@ export default function ProductSellers() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`rounded-2xl border p-6 ${
+                  className={`rounded-2xl border p-8 ${
                     c.highlight
                       ? 'border-white/10 bg-white/[0.03]'
                       : c.dim
@@ -204,10 +204,10 @@ export default function ProductSellers() {
                       : 'border-white/10 bg-white/[0.03]'
                   }`}
                 >
-                  <p className={`text-sm font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-sm leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-base md:text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -232,9 +232,18 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
                 5 signals AI shopping assistants look for.
               </h2>
-              <p className="text-neutral-400 max-w-3xl leading-relaxed">
-                Paste your product copy and we score it on these five signals. Together they form Product Discoverability, one of five equal pillars in a seller's Rain Score. Scan a product page link and we also check its product data: price, availability, brand, SKU and image.
-              </p>
+              <ul className="max-w-3xl space-y-3 text-lg md:text-xl text-neutral-400 leading-relaxed">
+                {[
+                  'Paste your product copy and we score it on the five signals below.',
+                  'Together they form Product Discoverability, one of five equal pillars in a seller\'s Rain Score.',
+                  'Scan a product page link and we also check its product data: price, availability, brand, SKU and image.',
+                ].map(item => (
+                  <li key={item} className="flex gap-3">
+                    <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -254,8 +263,8 @@ export default function ProductSellers() {
                     <p.Icon className="w-6 h-6" style={{ color: p.color }} />
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-base text-neutral-400 leading-relaxed">{p.desc}</p>
+                    <h3 className="text-xl font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
                 </motion.div>
               ))}
@@ -287,8 +296,8 @@ export default function ProductSellers() {
                   className="text-center"
                 >
                   <span className="text-5xl font-bold text-white/[0.06] block mb-4">{s.num}</span>
-                  <h3 className="text-base font-semibold text-white mb-2">{s.title}</h3>
-                  <p className="text-sm text-neutral-400 leading-relaxed">{s.desc}</p>
+                  <h3 className="text-xl font-semibold text-white mb-2">{s.title}</h3>
+                  <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{s.desc}</p>
                 </motion.div>
               ))}
             </div>
@@ -338,7 +347,7 @@ export default function ProductSellers() {
             <div className="mb-12 max-w-2xl">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Product facts</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Give AI the facts it can quote.</h2>
-              <p className="text-neutral-400 leading-relaxed">
+              <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
                 Fill in one product sheet and Rain OS checks it against the signals above. Exact prices, measured specs and clear shipping terms are what AI assistants repeat back to shoppers.
               </p>
             </div>
@@ -369,7 +378,7 @@ export default function ProductSellers() {
             <div className="mb-12 max-w-2xl">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Monitoring</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">See what AI says about your products.</h2>
-              <p className="text-neutral-400 leading-relaxed">
+              <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
                 Once your pages are ready, check whether AI shopping answers link to them, how often they name your brand, and how they describe it.
               </p>
             </div>
@@ -405,7 +414,7 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
                 Ready to check your product pages?
               </h2>
-              <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
+              <p className="text-neutral-400 text-lg md:text-xl mb-8 leading-relaxed">
                 Paste your product page and get a full Product Discoverability score in seconds. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
