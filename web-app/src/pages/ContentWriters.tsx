@@ -14,11 +14,12 @@ import TypewriterPlaceholder from '@/components/TypewriterPlaceholder';
 import SiteFooter from '@/components/marketing/SiteFooter';
 
 const MONO = "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
-// Faint grid for the few cards picked to carry it. Lines are very low contrast.
-const GRID_STYLE: React.CSSProperties = {
+// The dot field from the Venn overlap, inverted for a dark card: fine white dots
+// that fade out from the top-right corner. Used only on the Rain OS approach card.
+const DOT_STYLE: React.CSSProperties = {
   backgroundImage:
-    'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)',
-  backgroundSize: '32px 32px',
+    'linear-gradient(225deg, rgba(10,10,10,0) 0%, rgba(10,10,10,0.95) 60%), radial-gradient(circle, rgba(255,255,255,0.5) 1.1px, transparent 1.5px)',
+  backgroundSize: 'auto, 7px 7px',
 };
 
 const pillars = [
@@ -240,7 +241,7 @@ export default function ContentWriters() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  style={c.grid ? GRID_STYLE : undefined}
+                  style={c.grid ? DOT_STYLE : undefined}
                   className={`relative flex min-h-[260px] flex-col rounded-2xl border p-8 md:p-10 ${
                     c.featured
                       ? 'border-white/30 bg-gradient-to-b from-white/[0.09] to-white/[0.02] shadow-[0_30px_80px_-30px_rgba(255,255,255,0.25)]'
@@ -381,7 +382,18 @@ export default function ContentWriters() {
 
         {/* CTA */}
         <section className="py-28 px-6 border-t border-white/[0.06] relative overflow-hidden">
-          <div className="max-w-2xl mx-auto text-center">
+          {/* The Venn dot field, faded in an oval behind the closing message. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.18) 1.1px, transparent 1.5px)',
+              backgroundSize: '7px 7px',
+              maskImage: 'radial-gradient(ellipse 55% 65% at 50% 50%, #000 0%, transparent 75%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 55% 65% at 50% 50%, #000 0%, transparent 75%)',
+            }}
+          />
+          <div className="relative max-w-2xl mx-auto text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
