@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import {
   ArrowRight, Code2, BookOpen, GitBranch, Layers, Search,
   FileCode, Cpu, CheckCircle2, Terminal, Link2, AlertCircle, FileText
@@ -77,10 +77,10 @@ const docSignals = [
 ];
 
 const docPillars = [
-  { name: 'Doc Structure', desc: 'Navigation, table of contents and a clear getting-started path, so AI can find its way through your docs.' },
-  { name: 'Tech Completeness', desc: 'API completeness, error coverage and versioning: the details AI needs to answer accurately.' },
-  { name: 'Technical Clarity', desc: 'Code examples that run, steps that are exact, and answers AI can lift out on their own.' },
-  { name: 'Easy to Quote', desc: 'How easily AI can pull a single answer, such as how to do one task, out of your docs.' },
+  { name: 'Structure', desc: 'For docs: navigation, a table of contents and a clear getting-started path, so AI can find its way through.' },
+  { name: 'Digital Authority', desc: 'For docs: complete API references, error coverage and versioning, the details AI needs to answer accurately.' },
+  { name: 'Conversion Readiness', desc: 'For docs: code examples that run and steps that are exact, so a reader can act on the answer.' },
+  { name: 'Easy to Quote', desc: 'For docs: how easily AI can pull a single answer, such as how to do one task, out of the page.' },
 ];
 
 const fileTypes = [
@@ -107,6 +107,7 @@ const DEV_FAQS = [
 
 
 export default function Developers() {
+  const reduceMotion = useReducedMotion();
   const navigate = useNavigate();
 
   return (
@@ -236,13 +237,17 @@ export default function Developers() {
                 Four core pillars, weighted equally, for developer docs.
               </h2>
               <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Rain OS scores your docs on four pillars, each worth a quarter of the score. For developer content, each pillar is defined in terms of documentation.
+                The same four pillars as every Rain OS analysis, each worth a quarter of the score. For developer content, each one is judged in documentation terms.
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
               {/* Four layers, one per pillar, stacked from the top. */}
-              <svg viewBox="0 0 340 330" className="mx-auto h-auto w-full max-w-sm" role="img" aria-label="Four stacked layers, one for each documentation pillar.">
+              <motion.div
+                animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+                transition={{ duration: 6, delay: 2.6, repeat: Infinity, ease: 'easeInOut' }}
+              >
+              <svg viewBox="0 0 340 330" className="mx-auto h-auto w-full max-w-sm" role="img" aria-label="Four stacked layers, one for each pillar.">
                 {[
                   { y: 70, fill: '#ffffff' },
                   { y: 135, fill: '#c9c9c9' },
@@ -256,7 +261,7 @@ export default function Developers() {
                       initial={{ opacity: 0, y: -40 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, amount: 0.4 }}
-                      transition={{ duration: 0.8, delay: 0.15 * (3 - i), ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 1.6, delay: 0.3 * (3 - i), ease: [0.22, 1, 0.36, 1] }}
                     >
                       <path
                         d={`M170 ${l.y - 55} L300 ${l.y} L170 ${l.y + 55} L40 ${l.y} Z`}
@@ -273,6 +278,7 @@ export default function Developers() {
                   );
                 })}
               </svg>
+              </motion.div>
 
               <ol className="border-t border-white/10">
                 {docPillars.map((p, i) => (
@@ -308,17 +314,26 @@ export default function Developers() {
               </p>
             </motion.div>
 
-            <ol className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-white/10">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {docSignals.map((p, i) => (
-                <li key={p.name} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-b border-white/10 py-6">
-                  <span className="font-mono text-sm text-neutral-500 pt-1">{String(i + 1).padStart(2, '0')}</span>
+                <motion.div
+                  key={p.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
+                  className="flex items-start gap-5 rounded-2xl border border-white/10 bg-white/[0.02] p-8 hover:border-white/20 transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ background: p.bg, border: `1px solid ${p.border}` }}>
+                    <p.Icon className="w-6 h-6" style={{ color: p.color }} />
+                  </div>
                   <div>
                     <h3 className="text-xl font-semibold text-white mb-2">{p.name}</h3>
                     <p className="text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
                   </div>
-                </li>
+                </motion.div>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
