@@ -445,17 +445,17 @@ describe('analyzeContent', () => {
     expect(result.overallScore).toBe(46);
   });
 
-  it('keeps Gemini overallScore when within 10 points of computed weighted average', async () => {
-    // computed = 46; Gemini says 50 (4 off) → stays 50
+  it('always uses the computed weighted average, even when Gemini\'s overall is close', async () => {
+    // computed = 46; Gemini says 50 (4 off) → the published method wins: 46
     mockResponseText = makeValidGeminiResponse({ overallScore: 50 });
     const result = await analyzeContent('Content here.', 'General / Other');
-    expect(result.overallScore).toBe(50);
+    expect(result.overallScore).toBe(46);
   });
 
-  // ── local_business module: Local Presence weighted at 30% ─────────────────
-  it('weights Local Presence at 30% for the local_business module', async () => {
-    // local_business weights: ar*0.20 + da*0.20 + cr*0.20 + lp*0.30 + rr*0.10
-    // 70*0.20 + 60*0.20 + 55*0.20 + 80*0.30 + 0*0.10 = 14 + 12 + 11 + 24 + 0 = 61
+  // ── local_business module: five pillars weighted equally ─────────────────
+  it('weights Local Presence equally (20%) for the local_business module', async () => {
+    // local_business weights: ar, da, cr, lp and rr at 20% each
+    // 70*0.20 + 60*0.20 + 55*0.20 + 80*0.20 + 0*0.20 = 14 + 12 + 11 + 16 + 0 = 53
     mockResponseText = makeValidGeminiResponse({
       overallScore: 61,
       pillarScores: {
@@ -467,7 +467,7 @@ describe('analyzeContent', () => {
       },
     });
     const result = await analyzeContent('Content here.', 'General / Other', 'local_business');
-    expect(result.overallScore).toBe(61);
+    expect(result.overallScore).toBe(53);
   });
 
   it('ignores Local Presence in the overall score for non-local_business modules', async () => {
