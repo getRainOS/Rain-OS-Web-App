@@ -112,7 +112,7 @@ export default function ProductSellers() {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-[760px]"
-            style={{ background: 'radial-gradient(65% 55% at 50% 0%, rgba(255,255,255,0.13), rgba(255,255,255,0.05) 40%, rgba(255,255,255,0) 72%)' }}
+            style={{ background: 'radial-gradient(65% 55% at 50% 0%, rgba(255,255,255,0.52), rgba(255,255,255,0.2) 40%, rgba(255,255,255,0) 72%)' }}
           />
           <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
