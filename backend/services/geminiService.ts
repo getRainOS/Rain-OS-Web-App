@@ -231,7 +231,7 @@ export function contentTypeRubric(contentType?: string): string | null {
 export function moduleRubric(module: string): string {
   return module === 'product_sellers'
   ? `MODULE: product_sellers
-MODULE_WEIGHTS: AI Readability 20%, Digital Authority 15%, Conversion Readiness 15%, Product Discoverability 50%, Local Presence Signals 0%, Easy to Quote 10%
+MODULE_WEIGHTS: AI Readability 20%, Digital Authority 20%, Conversion Readiness 20%, Product Discoverability 20%, Local Presence Signals 0%, Easy to Quote 20%
 For this module, Product Discoverability is the PRIMARY scoring focus — AI shopping answers recommend products whose facts they can extract and compare. Score it with maximum precision:
 PRODUCT DISCOVERABILITY:
 - Identity: brand, exact product/model name, and an identifier (SKU, GTIN/UPC, MPN) stated plainly
@@ -252,11 +252,11 @@ MODULE_WEIGHTS: AI Readability (Documentation Structure) 25%, Digital Authority 
 For this module, score AI Readability as Documentation Structure (navigation, TOC, getting started), Digital Authority as Documentation Authority (API completeness, error coverage, versioning), and Conversion Readiness as Technical Clarity (code example quality, step determinism, snippet extractability). Do not score Product Discoverability or Local Presence Signals — set both to 0.`
   : module === 'vibe_coders'
   ? `MODULE: vibe_coders
-MODULE_WEIGHTS: AI Readability 32%, Digital Authority 32%, Conversion Readiness 26%, Product Discoverability 0%, Local Presence Signals 0%, Easy to Quote 10%
+MODULE_WEIGHTS: AI Readability 25%, Digital Authority 25%, Conversion Readiness 25%, Product Discoverability 0%, Local Presence Signals 0%, Easy to Quote 25%
 This is an app or product built with an AI builder (landing page, app copy, docs). Score AI Readability on whether AI can tell in one sentence what the app does and for whom; Digital Authority on the maker's credibility, real use cases, pricing and limits stated plainly, privacy and data handling; Conversion Readiness on a clear sign-up or try action and what happens next. Do not score Product Discoverability or Local Presence Signals — set both to 0.`
   : module === 'local_business'
   ? `MODULE: local_business
-MODULE_WEIGHTS: AI Readability 20%, Digital Authority 20%, Conversion Readiness 20%, Product Discoverability 0%, Local Presence Signals 30%, Easy to Quote 10%
+MODULE_WEIGHTS: AI Readability 20%, Digital Authority 20%, Conversion Readiness 20%, Product Discoverability 0%, Local Presence Signals 20%, Easy to Quote 20%
 For this module, Local Presence Signals is the PRIMARY scoring focus — local businesses live or die on whether AI can find and trust their location, hours, and reputation. Score it with maximum precision:
 LOCAL PRESENCE SIGNALS:
 - NAP (Name, Address, Phone) consistency and completeness in page content
@@ -281,7 +281,7 @@ CONVERSION READINESS signals:
 - Trust signals: licenses, insurance, certifications, guarantees
 Do not score Product Discoverability — set to 0.`
   : `MODULE: general
-MODULE_WEIGHTS: AI Readability 36%, Digital Authority 27%, Conversion Readiness 27%, Product Discoverability 0%, Local Presence Signals 0%, Easy to Quote 10%
+MODULE_WEIGHTS: AI Readability 25%, Digital Authority 25%, Conversion Readiness 25%, Product Discoverability 0%, Local Presence Signals 0%, Easy to Quote 25%
 For this module, do not weight Product Discoverability or Local Presence Signals in the overall score. Score both conservatively (40-60 range) but neither affects the overall Rain Score.
 Easy to Quote is scored at 10% weight and always included. It measures RAG-system retrieval quality.`;
 }
