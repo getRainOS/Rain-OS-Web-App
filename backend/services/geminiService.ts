@@ -392,9 +392,9 @@ const computedOverall = Math.round(
 (p.localPresence || 0) * moduleWeights.lp +
 (p.ragReadiness || 0) * moduleWeights.rr
 );
-if (Math.abs((parsed.overallScore || 0) - computedOverall) > 10) {
+// The overall score is always the published method: the pillar scores
+// averaged with this lane's weights. Gemini's own overall is not used.
 parsed.overallScore = computedOverall;
-}
 // Step 7: Build normalised subScores array for backward compatibility
 const subScores: SubScore[] = [
     { category: 'structuralClarity', score:
