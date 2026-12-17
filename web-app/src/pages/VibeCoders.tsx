@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Check } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -6,18 +6,10 @@ import MarketingNav from '@/components/marketing/MarketingNav';
 import VibeWorkflowDiagram from '@/components/VibeWorkflowDiagram';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { VibeFAQ } from '@/components/marketing/MarketingComponents';
-import { ROTATING_WORDS, repoPillars, vibeSignals, platforms, FIX_PROMPT, URL_FIX_PROMPT, ScoreCard, TerminalLine, TypewriterLine, ScanningDots, useDemoAnimation, DemoHeader, ScoreCards, TerminalPanel, RepoDemo, wait } from '../components/vibe/VibeParts';
+import { repoPillars, vibeSignals, platforms, FIX_PROMPT, URL_FIX_PROMPT, ScoreCard, TerminalLine, TypewriterLine, ScanningDots, useDemoAnimation, DemoHeader, ScoreCards, TerminalPanel, RepoDemo, wait } from '../components/vibe/VibeParts';
 export default function VibeCoders() {
   const navigate = useNavigate();
-  const [wordIndex, setWordIndex] = useState(0);
   const [repoDemoVisible, setRepoDemoVisible] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setWordIndex((prev) => (prev + 1) % ROTATING_WORDS.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <div className="flex flex-col min-h-screen relative z-10 selection:bg-white/20">
@@ -50,29 +42,6 @@ export default function VibeCoders() {
               transition={{ duration: 0.7 }}
             >
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For vibe coders</p>
-              {/* Rotating subheading */}
-              <div className="mb-4">
-                <span
-                  className="inline-flex items-center gap-1 flex-wrap justify-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-white"
-                  style={{ letterSpacing: '-0.04em', fontFeatureSettings: '"cv11" on, "ss01" on, "calt" on' }}
-                >
-                  <span>Vibe Coded Your</span>
-                  <span className="inline-block relative text-white min-w-[6rem] sm:min-w-[8rem] md:min-w-[10rem]">
-                    {ROTATING_WORDS.map((word, i) => (
-                      <span
-                        key={word}
-                        className="absolute left-0 top-1/2 -translate-y-1/2 transition-opacity duration-500 ease-in-out whitespace-nowrap"
-                        style={{ opacity: i === wordIndex ? 1 : 0 }}
-                        aria-hidden={i !== wordIndex}
-                      >
-                        {word}
-                      </span>
-                    ))}
-                    <span className="invisible whitespace-nowrap">Landing Page?</span>
-                  </span>
-                </span>
-              </div>
-
               <h1
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
                 style={{ letterSpacing: '-0.04em' }}
