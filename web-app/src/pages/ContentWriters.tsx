@@ -160,6 +160,7 @@ export default function ContentWriters() {
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="text-center">
               {/* The column is as wide as the one-line headline; the paragraph takes that width. */}
               <div className="mx-auto w-fit max-w-full space-y-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">For writers and marketers</p>
               <h1 className="text-4xl md:text-5xl font-semibold leading-[1.05] text-white"
                 style={{ letterSpacing: '-0.04em', fontFeatureSettings: '"cv11" on, "ss01" on, "calt" on' }}>
                 Write content that{' '}
@@ -360,7 +361,7 @@ export default function ContentWriters() {
               className="mb-12"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Everything included</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white">Built for content writers</h2>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white">Built for writers and marketers</h2>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -389,7 +390,7 @@ export default function ContentWriters() {
         </section>
 
         <ComparisonTable />
-        <FAQ items={WRITER_FAQS} title="Questions writers ask" />
+        <FAQ items={WRITER_FAQS} title="Questions writers and marketers ask" />
 
         {/* CTA */}
         <section className="py-28 px-6 border-t border-white/[0.06] relative overflow-hidden">

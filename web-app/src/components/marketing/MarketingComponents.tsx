@@ -768,7 +768,7 @@ export const VibeFAQ = () => {
     { q: "How does the Rain Score work?", a: "Every analysis returns a weighted score from 0–100 built from four core pillars: Structure, Digital Authority, Conversion Readiness and Easy to Quote. Online Sellers add Product Discoverability and Local Businesses add Local Presence. The exact weighting depends on your lane. Each pillar breaks down into specific sub-signals so you know exactly where you're losing points." },
     { q: "Can I scan private GitHub repos?", a: "Yes. The GitHub OAuth connection works with both public and private repos you own or have access to. Your code is never stored — Rain OS reads the relevant files, scores them, and discards the content." },
     { q: "How often should I re-scan after making changes?", a: "Re-scan after every significant content or structural update. Most users run a repo scan when they ship a new feature or page, and a URL scan before and after major copy revisions. The Score History tab tracks every run so you can see exactly what moved the needle." },
-    { q: "Who is Rain OS for?", a: "Primarily vibe coders (Bolt, Lovable, Cursor, v0, Replit users), developers shipping fast with AI tools, and content writers who want their work cited by AI engines. It's also powerful for SEO professionals who want to stay ahead of the shift from keyword rankings to AI citations." },
+    { q: "Who is Rain OS for?", a: "Primarily vibe coders (Bolt, Lovable, Cursor, v0, Replit users), developers shipping fast with AI tools, and writers and marketers who want their work cited by AI engines. It's also powerful for SEO professionals who want to stay ahead of the shift from keyword rankings to AI citations." },
   ];
 
   return (
