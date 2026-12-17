@@ -49,6 +49,7 @@ export default function VibeCoders() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7 }}
             >
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For vibe coders</p>
               {/* Rotating subheading */}
               <div className="mb-4">
                 <span

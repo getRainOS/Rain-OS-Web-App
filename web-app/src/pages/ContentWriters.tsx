@@ -160,7 +160,7 @@ export default function ContentWriters() {
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="text-center">
               {/* The column is as wide as the one-line headline; the paragraph takes that width. */}
               <div className="mx-auto w-fit max-w-full space-y-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">For writers and marketers</p>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For writers and marketers</p>
               <h1 className="text-4xl md:text-5xl font-semibold leading-[1.05] text-white"
                 style={{ letterSpacing: '-0.04em', fontFeatureSettings: '"cv11" on, "ss01" on, "calt" on' }}>
                 Write content that{' '}

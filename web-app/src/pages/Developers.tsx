@@ -138,6 +138,7 @@ export default function Developers() {
           </svg>
           <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For developers</p>
               <h1
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
                 style={{ letterSpacing: '-0.04em' }}
@@ -152,7 +153,7 @@ export default function Developers() {
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Technical readers ask AI about your project, and AI answers using your docs — without sending anyone back to you. Rain OS scores your README, API references and docs site for how clearly AI can read them, and shows what to fix.
+                AI answers questions about your project from your docs. Rain OS scores how clearly it can read them and shows what to fix.
               </p>
             </motion.div>
 
@@ -166,7 +167,7 @@ export default function Developers() {
                 (label) => (
                   <span
                     key={label}
-                    className="px-4 py-1.5 rounded-md text-xs font-semibold"
+                    className="px-5 py-2 rounded-md text-sm font-semibold"
                     style={{
                       background: 'rgba(255,255,255,0.08)',
                       border: '1px solid rgba(255,255,255,0.2)',
@@ -194,7 +195,7 @@ export default function Developers() {
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </button>
               <a href="/repo-analysis" className="text-sm font-medium text-neutral-400 hover:text-white transition-colors">
-                Or connect your GitHub repo →
+                Or scan your GitHub repo, also free →
               </a>
             </motion.div>
           </div>

@@ -116,6 +116,7 @@ export default function ProductSellers() {
           />
           <div className="relative max-w-4xl mx-auto text-center space-y-8">
             <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For online sellers</p>
               <h1
                 className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
                 style={{ letterSpacing: '-0.04em' }}
