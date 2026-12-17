@@ -159,85 +159,6 @@ export default function VibeCoders() {
           </div>
         </section>
 
-        <VibeWorkflowDiagram />
-
-        {/* What We Analyze */}
-        <section className="py-24 px-6 border-t border-white/10">
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mb-12"
-            >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze in your repo or URL</h2>
-              <p className="text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
-                Each signal affects how easily AI tools can find, understand and quote your project.
-              </p>
-            </motion.div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              {vibeSignals.map((p, i) => (
-                <motion.div
-                  key={p.name}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:border-white/20 hover:bg-white/[0.045] transition-colors"
-                >
-                  <div
-                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-                    style={{
-                      background: 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02))',
-                      border: `1px solid ${p.border}`,
-                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
-                    }}
-                  >
-                    <p.Icon className="w-5 h-5" strokeWidth={1.5} style={{ color: p.color }} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
-                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Repo Scanner Demo */}
-        <motion.div
-          onViewportEnter={() => setRepoDemoVisible(true)}
-          viewport={{ once: true, margin: '-100px' }}
-        >
-          <RepoDemo isVisible={repoDemoVisible} />
-        </motion.div>
-
-        {/* Product Screenshots */}
-        <section className="py-24 px-6 border-t border-white/10">
-          <div className="max-w-5xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-14"
-            >
-              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Watch your score move as you ship</h2>
-              <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
-                Every scan adds a point to each pillar, so you can see what changed after each fix.
-              </p>
-            </motion.div>
-
-            <TrackDemo showLaneOnly={false} />
-
-          </div>
-        </section>
-
         {/* Before you ship */}
         <section className="py-24 px-6 border-t border-white/10">
           <div className="max-w-5xl mx-auto">
@@ -299,6 +220,85 @@ export default function VibeCoders() {
             <p className="mt-10 text-center text-neutral-500 text-sm max-w-2xl mx-auto leading-relaxed">
               Also: put forms, uploads and inputs behind an established form service rather than a custom handler, turn on Dependabot alerts for your repo, and watch Search Console's Security Issues report. Hacked sites can end up with spam pages and warnings in search results.
             </p>
+          </div>
+        </section>
+
+        {/* Repo Scanner Demo */}
+        <motion.div
+          onViewportEnter={() => setRepoDemoVisible(true)}
+          viewport={{ once: true, margin: '-100px' }}
+        >
+          <RepoDemo isVisible={repoDemoVisible} />
+        </motion.div>
+
+        {/* What We Analyze */}
+        <section className="py-24 px-6 border-t border-white/10">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="mb-12"
+            >
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze in your repo or URL</h2>
+              <p className="text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
+                Each signal affects how easily AI tools can find, understand and quote your project.
+              </p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {vibeSignals.map((p, i) => (
+                <motion.div
+                  key={p.name}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: i * 0.06 }}
+                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-7 hover:border-white/20 hover:bg-white/[0.045] transition-colors"
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                    style={{
+                      background: 'linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.02))',
+                      border: `1px solid ${p.border}`,
+                      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.08)',
+                    }}
+                  >
+                    <p.Icon className="w-5 h-5" strokeWidth={1.5} style={{ color: p.color }} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-semibold text-white mb-1">{p.name}</h3>
+                    <p className="text-sm text-neutral-400 leading-relaxed">{p.desc}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <VibeWorkflowDiagram />
+
+        {/* Product Screenshots */}
+        <section className="py-24 px-6 border-t border-white/10">
+          <div className="max-w-5xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="text-center mb-14"
+            >
+              <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Watch your score move as you ship</h2>
+              <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
+                Every scan adds a point to each pillar, so you can see what changed after each fix.
+              </p>
+            </motion.div>
+
+            <TrackDemo showLaneOnly={false} />
+
           </div>
         </section>
 
