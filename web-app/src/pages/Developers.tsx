@@ -1,3 +1,4 @@
+import { LaneProgressSection } from '../components/marketing/LaneSections';
 import React from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
@@ -449,6 +450,7 @@ export default function Developers() {
         </section>
       </main>
 
+      <LaneProgressSection />
       <FAQ items={DEV_FAQS} title="Questions developers ask" />
       <SiteFooter />
     </div>

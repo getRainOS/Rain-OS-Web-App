@@ -1,3 +1,4 @@
+import { LaneProgressSection, LaneTrackingSection } from '../components/marketing/LaneSections';
 import React from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
@@ -427,6 +428,8 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
+      <LaneProgressSection />
+      <LaneTrackingSection tool="share" laneName="Local businesses" />
       <FAQ items={LOCAL_FAQS} title="Questions local businesses ask" />
       {/* CTA */}
       <section className="py-24 px-6 border-t border-white/[0.06] relative overflow-hidden">

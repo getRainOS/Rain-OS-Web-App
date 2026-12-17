@@ -1,3 +1,4 @@
+import { LaneProgressSection, LaneTrackingSection } from '../components/marketing/LaneSections';
 import React, { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -390,6 +391,8 @@ export default function ContentWriters() {
         </section>
 
         <ComparisonTable />
+        <LaneProgressSection />
+        <LaneTrackingSection tool="citation" laneName="Writers & marketers" />
         <FAQ items={WRITER_FAQS} title="Questions writers and marketers ask" />
 
         {/* CTA */}

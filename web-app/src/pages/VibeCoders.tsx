@@ -233,7 +233,7 @@ export default function VibeCoders() {
               </p>
             </motion.div>
 
-            <TrackDemo />
+            <TrackDemo showLaneOnly={false} />
 
           </div>
         </section>

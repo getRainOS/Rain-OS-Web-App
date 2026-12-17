@@ -1,3 +1,5 @@
+import { LaneProgressSection } from '../components/marketing/LaneSections';
+import { ShareCard, SHARE_LANES } from '../components/marketing/ToolVisuals';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -408,9 +410,13 @@ export default function ProductSellers() {
                 </div>
               ))}
             </div>
+            <div className="mt-14 max-w-3xl mx-auto">
+              <ShareCard data={SHARE_LANES.find(d => d.laneName === 'Online sellers')!} />
+            </div>
           </div>
         </section>
 
+        <LaneProgressSection />
         <FAQ items={SELLER_FAQS} title="Questions sellers ask" />
 
         <section className="py-28 px-6 border-t border-white/[0.06] relative overflow-hidden">
