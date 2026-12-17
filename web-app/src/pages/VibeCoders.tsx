@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Check } from 'lucide-react';
 import TrackDemo from '../components/marketing/TrackDemo';
 import { useNavigate } from 'react-router-dom';
@@ -52,31 +52,32 @@ export default function VibeCoders() {
             >
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500 mb-5">For vibe coders</p>
               {/* Rotating subheading */}
-              <div className="mb-4">
+              <h1 className="mb-5">
                 <span
-                  className="inline-flex items-center gap-1 flex-wrap justify-center text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold text-white"
+                  className="inline-flex items-center gap-[0.25em] flex-wrap justify-center text-4xl md:text-5xl font-semibold leading-[1.08] text-white"
                   style={{ letterSpacing: '-0.04em', fontFeatureSettings: '"cv11" on, "ss01" on, "calt" on' }}
                 >
                   <span>Vibe Coded Your</span>
-                  <span className="inline-block relative text-white min-w-[6rem] sm:min-w-[8rem] md:min-w-[10rem]">
-                    {ROTATING_WORDS.map((word, i) => (
-                      <span
-                        key={word}
-                        className="absolute left-0 top-1/2 -translate-y-1/2 transition-opacity duration-500 ease-in-out whitespace-nowrap"
-                        style={{ opacity: i === wordIndex ? 1 : 0 }}
-                        aria-hidden={i !== wordIndex}
+                  <span className="block sm:inline-block text-white whitespace-nowrap">
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={ROTATING_WORDS[wordIndex]}
+                        className="inline-block"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.3 }}
                       >
-                        {word}
-                      </span>
-                    ))}
-                    <span className="invisible whitespace-nowrap">Landing Page?</span>
+                        {ROTATING_WORDS[wordIndex]}
+                      </motion.span>
+                    </AnimatePresence>
                   </span>
                 </span>
-              </div>
+              </h1>
 
-              <h1
-                className="text-4xl md:text-5xl font-semibold leading-[1.08] text-white mb-6"
-                style={{ letterSpacing: '-0.04em' }}
+              <h2
+                className="text-xl md:text-2xl font-semibold leading-snug text-neutral-200 mb-6"
+                style={{ letterSpacing: '-0.03em' }}
               >
                 Your vibe-coded site may be{' '}
                 <span
@@ -85,7 +86,7 @@ export default function VibeCoders() {
                 >
                   invisible to AI.
                 </span>
-              </h1>
+              </h2>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
                 Sites built with Bolt, Lovable, Cursor or v0 often hide their content from AI.
