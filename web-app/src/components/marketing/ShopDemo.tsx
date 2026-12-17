@@ -5,17 +5,17 @@ import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-mot
 // from the answer; Rain OS checks the product page and fills the gaps; asked again,
 // the wallet is in the answer. Fictional brands, illustrative only.
 
-type Product = { brand: string; name: string; price: string; rating: string; note: string; color: string; accent: string; you?: boolean };
+type Product = { brand: string; name: string; price: string; rating: string; note: string; image: string; you?: boolean };
 
 const QUESTION = 'best waterproof travel wallet under $80';
 
 const BEFORE: Product[] = [
-  { brand: 'Carrysmith', name: 'Voyager RFID Wallet', price: '$69', rating: '4.7', note: 'Waterproof, 6 cards', color: '#1f3a5f', accent: '#3d6fa8' },
-  { brand: 'Pathfold', name: 'Trek Zip Wallet', price: '$74', rating: '4.5', note: 'Water-resistant', color: '#3b3b3b', accent: '#7a7a7a' },
-  { brand: 'Northline', name: 'Passport Sleeve', price: '$58', rating: '4.4', note: 'Splash-proof', color: '#5a3a22', accent: '#9a6a44' },
+  { brand: 'Carrysmith', name: 'Voyager RFID Wallet', price: '$69', rating: '4.7', note: 'Waterproof, 6 cards', image: '/images/shop-demo/voyager.webp' },
+  { brand: 'Pathfold', name: 'Trek Zip Wallet', price: '$74', rating: '4.5', note: 'Water-resistant', image: '/images/shop-demo/trek.webp' },
+  { brand: 'Northline', name: 'Passport Sleeve', price: '$58', rating: '4.4', note: 'Splash-proof', image: '/images/shop-demo/northline.webp' },
 ];
 
-const YOURS: Product = { brand: 'Harbor Wallet Co.', name: 'Tide Waterproof Wallet', price: '$64', rating: '4.8', note: 'Waterproof · 3 colours · In stock', color: '#0f766e', accent: '#2dd4bf', you: true };
+const YOURS: Product = { brand: 'Harbor Wallet Co.', name: 'Tide Waterproof Wallet', price: '$64', rating: '4.8', note: 'Waterproof · 3 colours · In stock', image: '/images/shop-demo/tide.webp', you: true };
 const AFTER: Product[] = [BEFORE[0], YOURS, BEFORE[1]];
 
 const CHECKS = [
@@ -37,26 +37,6 @@ const SCENES = [
 ] as const;
 type SceneId = typeof SCENES[number]['id'];
 
-function Wallet({ color, accent, size = 64 }: { color: string; accent: string; size?: number }) {
-  const id = `w${color.slice(1)}`;
-  return (
-    <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={accent} />
-          <stop offset="1" stopColor={color} />
-        </linearGradient>
-      </defs>
-      <rect x="6" y="14" width="52" height="38" rx="7" fill={`url(#${id}g)`} />
-      <rect x="9" y="17" width="46" height="32" rx="5" fill="none" stroke="rgba(255,255,255,0.35)" strokeDasharray="2 2" />
-      <path d="M6 24 h52" stroke="rgba(0,0,0,0.25)" strokeWidth="1.5" />
-      <rect x="40" y="28" width="18" height="12" rx="4" fill={color} stroke="rgba(255,255,255,0.3)" />
-      <circle cx="46" cy="34" r="2.2" fill="rgba(255,255,255,0.75)" />
-      <rect x="14" y="10" width="20" height="8" rx="2" fill="#e8e2d6" transform="rotate(-6 24 14)" />
-    </svg>
-  );
-}
-
 function ProductCard({ p, delay }: { p: Product; delay: number }) {
   return (
     <motion.div
@@ -65,7 +45,7 @@ function ProductCard({ p, delay }: { p: Product; delay: number }) {
       transition={{ duration: 0.4, delay }}
       className={`flex items-center gap-3 rounded-xl border p-3 ${p.you ? 'border-teal-400/60 bg-teal-400/[0.08] shadow-[0_0_0_1px_rgba(45,212,191,0.25),0_10px_30px_-10px_rgba(45,212,191,0.45)]' : 'border-white/10 bg-white/[0.04]'}`}
     >
-      <div className="shrink-0 rounded-lg bg-[#f3efe8] p-1"><Wallet color={p.color} accent={p.accent} size={52} /></div>
+      <div className="shrink-0 rounded-lg bg-[#f3efe8] p-1"><img src={p.image} alt="" loading="lazy" width={52} height={52} className="h-[52px] w-[52px] object-cover rounded-lg" /></div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="truncate text-[13px] font-semibold text-white">{p.name}</span>
@@ -147,7 +127,7 @@ export default function ShopDemo() {
         <div className="rounded-2xl border border-white/10 bg-[#0b0b0b] p-5">
           <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500">Your product</div>
           <div className="mt-3 flex items-center gap-3">
-            <div className="rounded-lg bg-[#f3efe8] p-1"><Wallet color={YOURS.color} accent={YOURS.accent} size={56} /></div>
+            <div className="rounded-lg bg-[#f3efe8] p-1"><img src={YOURS.image} alt="" loading="lazy" width={56} height={56} className="h-[56px] w-[56px] object-cover rounded-lg" /></div>
             <div>
               <div className="text-[15px] font-semibold text-white">{YOURS.name}</div>
               <div className="text-[12px] text-neutral-400">{YOURS.brand} · $64</div>
