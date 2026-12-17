@@ -163,7 +163,7 @@ export default function Developers() {
               transition={{ duration: 0.6, delay: 0.25 }}
               className="flex flex-wrap items-center justify-center gap-3"
             >
-              {['Vibe Coders', 'API Documentation', 'README Files', 'Open Source', 'Indie Hackers', 'Cursor · Bolt · Lovable'].map(
+              {['API Documentation', 'README Files', 'SDKs & Libraries', 'Open Source', 'Developer Tools'].map(
                 (label) => (
                   <span
                     key={label}
@@ -211,17 +211,17 @@ export default function Developers() {
               className="text-center mb-14"
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
-                Vibe coders ask AI first. Your docs are what it reads.
+                Developers ask AI first. Your docs are what it reads.
               </h2>
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Independent developers ship fast with Cursor, Bolt, and Lovable. Then they ask AI to recommend tools. If AI can't read your README clearly, it has little to go on when it recommends tools.
+                Developers now ask ChatGPT, Claude or their code editor how to use a tool. The AI answers from your README and docs. If those are unclear, so is its answer.
               </p>
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {[
                 { label: 'The old assumption', body: 'Developers read docs. Write them clearly and people will find them via search.', dim: true },
-                { label: 'What\'s changed', body: 'Vibe coders ask AI first — Cursor, Bolt, Lovable, Claude. AI reads your docs and works from what it understands.', highlight: true },
+                { label: 'What\'s changed', body: 'Developers ask AI first, in a chat or right in their editor. AI reads your docs and answers from what it understands.', highlight: true },
                 { label: 'The Rain OS approach', body: 'Score your README, API docs, and guides for AI readability. Fix structure, clarity and snippet quality.', dim: false },
               ].map((c, i) => (
                 <motion.div
@@ -426,7 +426,7 @@ export default function Developers() {
                 Ship docs AI can read.
               </h2>
               <p className="text-neutral-400 text-lg mb-8 leading-relaxed">
-                You shipped your app in a weekend. Now check how AI reads it. Paste your README or connect your GitHub repo and get a full Documentation Score. Free to start.
+                Paste your README or scan your GitHub repo to see how clearly AI reads it, and what to fix. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
