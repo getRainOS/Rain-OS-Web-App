@@ -62,7 +62,7 @@ export function Gauge({ label, value, color = '#ffffff', dim = false }: { label:
   );
 }
 
-export default function TrackDemo() {
+export default function TrackDemo({ showLaneOnly = true }: { showLaneOnly?: boolean } = {}) {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { amount: 0.35 });
   const reduce = useReducedMotion();
@@ -148,7 +148,7 @@ export default function TrackDemo() {
             {CORE.map(i => (
               <Gauge key={SERIES[i].key} label={SERIES[i].label} value={gaugeValue(i)} color={PILLAR_CHART_COLORS[SERIES[i].key]} />
             ))}
-            {LANE_ONLY.map(i => (
+            {showLaneOnly && LANE_ONLY.map(i => (
               <Gauge key={SERIES[i].key} label={SERIES[i].label} value={0} color={PILLAR_CHART_COLORS[SERIES[i].key]} dim />
             ))}
           </div>
