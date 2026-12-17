@@ -730,7 +730,7 @@ function ToolsSection({ lane }: { lane: number }) {
 const WHO = [
   { Icon: MapPin, title: 'I run a local business', body: 'Plumbers, salons, dentists, restaurants. Help AI recommend you when people ask who\'s best nearby.', to: '/local-business' },
   { Icon: ShoppingBag, title: 'I sell products online', body: 'Shopify, Etsy, Amazon or your own store. Help AI suggest your products when people ask what to buy.', to: '/product-sellers' },
-  { Icon: PenLine, title: 'I write content', body: 'Blogs, newsletters and landing pages. Write things AI names and links to.', to: '/content-writers' },
+  { Icon: PenLine, title: 'I write or market content', body: 'Blogs, newsletters and landing pages. Write things AI names and links to.', to: '/content-writers' },
   { Icon: Sparkles, title: 'I build apps with AI tools', body: 'Bolt, Lovable, Replit, v0 or Cursor. Make sure AI can actually find what you built.', to: '/vibe-coders' },
   { Icon: Code2, title: 'I write code and docs', body: 'READMEs, documentation and API references. Help AI explain your project correctly.', to: '/developers' },
 ];

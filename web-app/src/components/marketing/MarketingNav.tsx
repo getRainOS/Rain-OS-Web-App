@@ -7,7 +7,7 @@ import { getApiKey } from '@/api/client.js';
 
 const SOLUTIONS = [
   {
-    label: 'Writers',
+    label: 'Writers & marketers',
     href: '/content-writers',
     icon: PenLine,
     plain: 'Get your blog posts and articles picked up when people ask AI for ideas.',
