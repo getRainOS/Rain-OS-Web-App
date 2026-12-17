@@ -98,10 +98,10 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-[#bdbdbd] font-bold tracking-wider text-xs uppercase mb-3 block">The new reality</span>
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">The new reality</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">People ask AI now, not just Google.</h2>
             <p className="text-neutral-400 max-w-2xl mx-auto text-lg leading-relaxed">
-              Customers used to search Google and pick from a list. Now many ask an AI one question and get one answer. If your business isn't in that answer, they won't see you.
+              Customers used to search Google and pick from a list. Now many ask an AI one question and get a short answer. If your business isn't in it, that customer may never see you.
             </p>
           </motion.div>
 
@@ -109,126 +109,34 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
             {[
               {
                 icon: Bot,
-                color: 'text-sky-400',
-                bg: 'bg-sky-500/10',
-                border: 'border-sky-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 title: 'AI names a few businesses',
-                body: 'Ask "best hair salon in Austin" and the AI names a few places, sometimes just one. If your website doesn\'t clearly say what you do and where, it won\'t be one of them.',
+                body: 'Ask "best hair salon in Austin" and the AI names a few places, sometimes just one. If your website doesn\'t clearly say what you do and where, you make it harder to be one of them.',
               },
               {
                 icon: PhoneCall,
-                color: 'text-emerald-400',
-                bg: 'bg-emerald-500/10',
-                border: 'border-emerald-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 title: 'Your details have to match',
-                body: 'AI compares your website with your Google Business Profile. If your name, address or phone number is different in each place, AI trusts you less.',
+                body: 'AI tools can see both your website and your Google Business Profile. If your name, address or phone number differs between them, it\'s harder to tell which is right.',
               },
               {
                 icon: AlertTriangle,
-                color: 'text-amber-400',
-                bg: 'bg-amber-500/10',
-                border: 'border-amber-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 title: 'Google ranking isn\'t enough',
                 body: 'You can be on page one of Google and still be missing from AI answers. AI reads plain, clear pages. Keyword tricks don\'t help.',
               },
             ].map((card, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className={`rounded-2xl p-7 border ${card.border} ${card.bg}`}>
+                className="border-t-2 border-white/30 pt-6">
                 <card.icon className={`w-7 h-7 ${card.color} mb-4`} />
                 <h3 className="text-lg font-bold text-white mb-3">{card.title}</h3>
-                <p className="text-neutral-400 text-sm leading-relaxed">{card.body}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="py-20 px-6 border-t border-white/[0.06]">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-sky-400 font-bold tracking-wider text-xs uppercase mb-3 block">How Rain OS works for local businesses</span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Three steps to check and improve your site</h2>
-          </motion.div>
-
-          <div className="flex flex-col gap-0">
-            {[
-              {
-                step: '01',
-                color: 'text-[#bdbdbd]',
-                borderColor: 'border-[#ffffff]/30',
-                bgColor: 'bg-[#ffffff]/10',
-                icon: Search,
-                title: 'We read your website',
-                body: 'Paste your homepage text or enter your web address. Rain OS reads your site the way an AI tool does, and checks the things AI uses to decide who to recommend.',
-                detail: 'Works with simple sites built on Squarespace, Wix or WordPress.',
-              },
-              {
-                step: '02',
-                color: 'text-sky-400',
-                borderColor: 'border-sky-400/30',
-                bgColor: 'bg-sky-500/10',
-                icon: BrainCircuit,
-                title: 'You get a score and clear fixes',
-                body: 'We score your site in three areas: how easily AI can read it, whether it looks trustworthy, and whether a visitor is likely to call or book.',
-                detail: 'Every fix is written in plain English, with the reason it matters.',
-              },
-              {
-                step: '03',
-                color: 'text-emerald-400',
-                borderColor: 'border-emerald-400/30',
-                bgColor: 'bg-emerald-500/10',
-                icon: TrendingUp,
-                title: 'Fix it and check again',
-                body: 'Make the changes and run the check again. Every check is saved, so you can see your score go up over time.',
-                detail: 'Send the fixes to your web designer, or paste them into your site builder.',
-              },
-            ].map((step, i) => (
-              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-                className="flex gap-6 items-start pb-12 last:pb-0 relative">
-                <div className="flex flex-col items-center shrink-0">
-                  <div className={`w-14 h-14 rounded-2xl ${step.bgColor} border ${step.borderColor} flex items-center justify-center`}>
-                    <step.icon className={`w-6 h-6 ${step.color}`} />
-                  </div>
-                  {i < 2 && <div className="w-px flex-1 bg-white/10 mt-3 min-h-[60px]" />}
-                </div>
-                <div className="pt-1 pb-8">
-                  <span className={`text-xs font-bold uppercase tracking-widest ${step.color} mb-2 block`}>Step {step.step}</span>
-                  <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                  <p className="text-neutral-400 leading-relaxed mb-3">{step.body}</p>
-                  <div className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-neutral-400 ${step.bgColor} border ${step.borderColor}`}>
-                    <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: step.color.replace('text-', '') }} />
-                    {step.detail}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Business types */}
-      <section className="py-20 px-6 border-t border-white/[0.06]">
-        <div className="max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
-            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">Who this is for</span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Built for local businesses of every size</h2>
-            <p className="text-neutral-400 max-w-xl mx-auto">If customers search for your service in your area, this is for you.</p>
-          </motion.div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
-            {[
-              { icon: Wrench, label: 'Plumbers & HVAC', color: 'text-sky-400' },
-              { icon: Scissors, label: 'Salons & Spas', color: 'text-rose-400' },
-              { icon: UtensilsCrossed, label: 'Restaurants & Cafes', color: 'text-amber-400' },
-              { icon: Stethoscope, label: 'Dentists & Clinics', color: 'text-emerald-400' },
-              { icon: Building2, label: 'Real Estate & Law', color: 'text-violet-400' },
-              { icon: Users, label: 'Any Local Service', color: 'text-neutral-400' },
-            ].map((type, i) => (
-              <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
-                className="flex flex-col items-center text-center gap-3 bg-white/[0.03] border border-white/[0.07] rounded-2xl p-5 hover:border-white/15 transition-all">
-                <type.icon className={`w-6 h-6 ${type.color}`} />
-                <span className="text-xs text-neutral-400 font-medium leading-tight">{type.label}</span>
+                <p className="text-neutral-400 text-base md:text-lg leading-relaxed">{card.body}</p>
               </motion.div>
             ))}
           </div>
@@ -239,10 +147,10 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-[#bdbdbd] font-bold tracking-wider text-xs uppercase mb-3 block">What we score</span>
-            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Three things AI checks on your website</h2>
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">What we score</span>
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Five things Rain OS checks for a local business</h2>
             <p className="text-neutral-400 max-w-2xl mx-auto">
-              AI looks at five pillars before it recommends a local business. Four are about your website and how you're described. The fifth, Local Presence, covers your Google listing, reviews and service area.
+              Four core pillars cover your website. The fifth, Local Presence, covers your Google listing, reviews and service area. All five count equally.
             </p>
           </motion.div>
 
@@ -250,9 +158,9 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
             {[
               {
                 icon: BrainCircuit,
-                color: 'text-sky-400',
-                bg: 'bg-sky-500/10',
-                border: 'border-sky-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 weight: 'Core pillar',
                 title: 'Structure',
                 tagline: 'Can AI understand what you offer?',
@@ -261,9 +169,9 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               },
               {
                 icon: ShieldCheck,
-                color: 'text-emerald-400',
-                bg: 'bg-emerald-500/10',
-                border: 'border-emerald-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 weight: 'Core pillar',
                 title: 'Digital Authority',
                 tagline: 'Does AI trust your business?',
@@ -272,14 +180,36 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               },
               {
                 icon: MousePointerClick,
-                color: 'text-violet-400',
-                bg: 'bg-violet-500/10',
-                border: 'border-violet-500/20',
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
                 weight: 'Core pillar',
                 title: 'Conversion Readiness',
                 tagline: 'When a visitor arrives, do they call?',
                 body: 'A visitor from AI still has to act. Your site should tell them what you do, why to trust you, and how to call or book in a few seconds.',
                 fixes: ['Show your phone number at the top of every page', 'Use a clear button: "Book now" or "Get a free quote"', 'State your hours, service area and emergency availability'],
+              },
+              {
+                icon: MessageSquare,
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
+                weight: 'Core pillar',
+                title: 'Easy to Quote',
+                tagline: 'Can AI lift a clear answer from your page?',
+                body: 'AI answers questions with short passages. Pages that answer common customer questions in plain sentences are easier for AI to use.',
+                fixes: ['Answer common questions in a short FAQ', 'Put prices and service areas in plain sentences', 'Keep each paragraph about one thing'],
+              },
+              {
+                icon: MapPin,
+                color: 'text-white',
+                bg: 'bg-white/[0.03]',
+                border: 'border-white/10',
+                weight: 'Local businesses',
+                title: 'Local Presence',
+                tagline: 'Do your listing, reviews and area line up?',
+                body: 'Your Google listing, reviews and the area you serve help AI decide which nearby businesses to name.',
+                fixes: ['Keep your Google Business Profile complete and current', 'Ask happy customers for reviews', 'Name the towns and neighbourhoods you serve'],
               },
             ].map((pillar, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -292,7 +222,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                 </div>
                 <h3 className={`text-xl font-bold ${pillar.color} mb-1`}>{pillar.title}</h3>
                 <p className="text-neutral-500 text-xs font-medium italic mb-4">{pillar.tagline}</p>
-                <p className="text-neutral-400 text-sm leading-relaxed mb-5">{pillar.body}</p>
+                <p className="text-neutral-400 text-base leading-relaxed mb-5">{pillar.body}</p>
                 <div className="space-y-2">
                   {pillar.fixes.map((fix, j) => (
                     <div key={j} className="flex items-start gap-2 text-xs text-neutral-300">
@@ -311,50 +241,41 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-5xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
-            <span className="text-amber-400 font-bold tracking-wider text-xs uppercase mb-3 block">Your Google listing</span>
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">Your Google listing</span>
             <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Your listing and your website should agree</h2>
             <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
               Google's AI can check details like your hours, prices and availability for customers. Your website and your Google Business Profile should tell the same story.
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
                 icon: Globe,
-                color: 'text-sky-400',
-                border: 'border-sky-500/20',
-                bg: 'rgba(14,165,233,0.05)',
+                color: 'text-white',
+                border: 'border-white/10',
+                bg: 'rgba(255,255,255,0.03)',
                 title: 'Your Google Business Profile',
-                body: 'Your Google listing shows calls, directions and website clicks. Visitors who click through should find what the listing promises.',
+                body: 'Your listing is often the first thing people see. Visitors who click through should find what the listing promises.',
                 insight: 'Rain OS checks that your website backs up your listing.',
               },
               {
                 icon: Bot,
-                color: 'text-violet-400',
-                border: 'border-violet-500/20',
-                bg: 'rgba(139,92,246,0.05)',
+                color: 'text-white',
+                border: 'border-white/10',
+                bg: 'rgba(255,255,255,0.03)',
                 title: 'Accurate details help',
                 body: 'When your hours, prices and phone number are right and easy to find, it is easier for Google\'s AI to recommend you.',
                 insight: 'Keep the same details on your website and your listing.',
               },
               {
-                icon: Star,
-                color: 'text-amber-400',
-                border: 'border-amber-500/20',
-                bg: 'rgba(245,158,11,0.05)',
-                title: 'Paid ads and trust',
-                body: 'Paid Google ads show above normal results. How trustworthy your business looks online still matters, and your website is a big part of that.',
-                insight: 'A clear website supports both paid and free visibility.',
-              },
-              {
                 icon: MessageSquare,
-                color: 'text-emerald-400',
-                border: 'border-emerald-500/20',
-                bg: 'rgba(16,185,129,0.05)',
+                color: 'text-white',
+                border: 'border-white/10',
+                bg: 'rgba(255,255,255,0.03)',
                 title: 'AI chat answers',
                 body: 'When someone asks Perplexity or ChatGPT for the best service in your city, the answer comes from pages AI can read. A clear site gives you a chance to be named.',
-                insight: 'This is a growing source of new customers, and many businesses don\'t track it yet.',
+                insight: 'Rain OS shows whether AI names you for the questions customers ask.',
               },
             ].map((card, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
@@ -374,6 +295,72 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
+      {/* How it works */}
+      <section className="py-20 px-6 border-t border-white/[0.06]">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-14">
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">How Rain OS works for local businesses</span>
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Three steps to check and improve your site</h2>
+          </motion.div>
+
+          <div className="flex flex-col gap-0">
+            {[
+              {
+                step: '01',
+                color: 'text-[#bdbdbd]',
+                borderColor: 'border-[#ffffff]/30',
+                bgColor: 'bg-[#ffffff]/10',
+                icon: Search,
+                title: 'We read your website',
+                body: 'Paste your homepage text or enter your web address. Rain OS reads your site the way an AI tool does, and checks the things AI uses to decide who to recommend.',
+                detail: 'Works with simple sites built on Squarespace, Wix or WordPress.',
+              },
+              {
+                step: '02',
+                color: 'text-white',
+                borderColor: 'border-white/20',
+                bgColor: 'bg-white/[0.03]',
+                icon: BrainCircuit,
+                title: 'You get a score and clear fixes',
+                body: 'We score your site on five pillars: how easily AI can read it, whether it looks trustworthy, whether visitors can call or book, whether AI can quote it, and your local presence.',
+                detail: 'Every fix is written in plain English, with the reason it matters.',
+              },
+              {
+                step: '03',
+                color: 'text-white',
+                borderColor: 'border-white/20',
+                bgColor: 'bg-white/[0.03]',
+                icon: TrendingUp,
+                title: 'Fix it and check again',
+                body: 'Make the changes and run the check again. Every check is saved, so you can see your score go up over time.',
+                detail: 'Send the fixes to your web designer, or paste them into your site builder.',
+              },
+            ].map((step, i) => (
+              <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                className="flex gap-6 items-start pb-12 last:pb-0 relative">
+                <div className="flex flex-col items-center shrink-0">
+                  <div className={`w-14 h-14 rounded-2xl ${step.bgColor} border ${step.borderColor} flex items-center justify-center`}>
+                    <step.icon className={`w-6 h-6 ${step.color}`} />
+                  </div>
+                  {i < 2 && <div className="w-px flex-1 bg-white/10 mt-3 min-h-[60px]" />}
+                </div>
+                <div className="pt-1 pb-8">
+                  <span className={`text-xs font-bold uppercase tracking-widest ${step.color} mb-2 block`}>Step {step.step}</span>
+                  <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
+                  <p className="text-neutral-400 leading-relaxed mb-3">{step.body}</p>
+                  <div className={`inline-flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-neutral-400 ${step.bgColor} border ${step.borderColor}`}>
+                    <Sparkles className="w-3.5 h-3.5 shrink-0"  />
+                    {step.detail}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <LaneProgressSection />
+      <LaneTrackingSection tool="share" laneName="Local businesses" />
       {/* Comparison */}
       <section className="py-20 px-6 border-t border-white/[0.06]">
         <div className="max-w-4xl mx-auto">
@@ -394,7 +381,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               ['Your website and Google listing don\'t match', 'Your name, address and phone checked across both'],
               ['You guess what AI says in the next town over', 'See the answer a customer gets, for the question they ask'],
               ['You don\'t know how you compare on Google Maps', 'See your rating, reviews and Maps position next to competitors'],
-              ['Visitors land on your site and leave', 'See the reasons visitors leave without calling'],
+              ['Visitors land on your site and leave', 'See what may stop visitors from calling or booking'],
             ].map(([without, with_], i) => (
               <div key={i} className="grid grid-cols-2 border-b border-white/[0.05] last:border-0 hover:bg-white/[0.02] transition-colors">
                 <div className="p-5 flex items-start gap-2 text-sm text-neutral-500">
@@ -411,25 +398,35 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
         </div>
       </section>
 
-      {/* Stats */}
-      <section className="py-16 px-6 border-t border-white/[0.06]">
-        <div className="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-          {[
-            { value: '1', label: 'pillar for your Google listing, reviews and service area, scored alongside four core pillars', color: 'text-white' },
-            { value: '5', label: 'pillars scored for every local business check', color: 'text-white' },
-            { value: 'Free', label: 'to start, no credit card needed', color: 'text-white' },
-          ].map((stat, i) => (
-            <motion.div key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1 }}
-              className="bg-white/[0.03] border border-white/10 rounded-2xl p-7">
-              <div className={`text-4xl font-bold mb-2 ${stat.color}`}>{stat.value}</div>
-              <div className="text-neutral-400 text-sm leading-snug">{stat.label}</div>
-            </motion.div>
-          ))}
+
+      {/* Business types */}
+      <section className="py-20 px-6 border-t border-white/[0.06]">
+        <div className="max-w-5xl mx-auto">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
+            <span className="text-neutral-500 font-bold tracking-wider text-xs uppercase mb-3 block">Who this is for</span>
+            <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Built for local businesses of every size</h2>
+            <p className="text-neutral-400 max-w-xl mx-auto">If customers search for your service in your area, this is for you.</p>
+          </motion.div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
+            {[
+              { icon: Wrench, label: 'Plumbers & HVAC', color: 'text-white' },
+              { icon: Scissors, label: 'Salons & Spas', color: 'text-white' },
+              { icon: UtensilsCrossed, label: 'Restaurants & Cafes', color: 'text-white' },
+              { icon: Stethoscope, label: 'Dentists & Clinics', color: 'text-white' },
+              { icon: Building2, label: 'Real Estate & Law', color: 'text-white' },
+              { icon: Users, label: 'Any Local Service', color: 'text-neutral-400' },
+            ].map((type, i) => (
+              <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.05 }}
+                className="flex flex-col items-center text-center gap-3 bg-white/[0.03] border border-white/[0.07] rounded-2xl p-5 hover:border-white/15 transition-all">
+                <type.icon className={`w-6 h-6 ${type.color}`} />
+                <span className="text-xs text-neutral-400 font-medium leading-tight">{type.label}</span>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
-      <LaneProgressSection />
-      <LaneTrackingSection tool="share" laneName="Local businesses" />
       <FAQ items={LOCAL_FAQS} title="Questions local businesses ask" />
       {/* CTA */}
       <section className="py-24 px-6 border-t border-white/[0.06] relative overflow-hidden">
