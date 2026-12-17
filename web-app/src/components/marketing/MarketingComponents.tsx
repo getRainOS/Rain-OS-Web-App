@@ -761,7 +761,7 @@ export const VibeFAQ = () => {
   const faqs = [
     { q: "My Bolt / Lovable / Cursor site looks great — why is my AI readability score low?", a: "Because AI crawlers don't see what your browser renders. They read the raw HTML. If your content is injected by JavaScript at runtime, AI engines see an empty page. Rain OS flags this and tells you exactly what's missing from the source." },
     { q: "What is the difference between scanning a URL and scanning my repo?", a: "A URL scan fetches the live rendered HTML and checks technical signals like schema, llms.txt, and open graph. A repo scan reads your actual source files — README, package.json, index.html, robots.txt — and finds issues invisible in the rendered output. For vibe-coded sites, repo analysis almost always finds more." },
-    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a simple text file (like robots.txt, but for AI crawlers) that tells AI models which parts of your site to read and which to ignore. Without it, AI engines guess. Many vibe-coded sites don't have one. Rain OS flags it as a high-priority fix if it's missing." },
+    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a short text file that summarises your site or docs. Coding assistants read it, so it helps developer docs. For being found in AI search, large studies have found no measurable effect so far, so for most websites Rain OS treats it as optional and low priority." },
     { q: "Why can't AI cite my site even though it loads fine in the browser?", a: "AI engines crawl your site statically — they don't execute JavaScript. If your content only exists after JS runs (which is the default for most React, Vue, and Svelte apps), AI sees nothing to quote. This is the single biggest AEO gap for vibe-coded sites, and Rain OS's repo analysis catches it every time." },
     { q: "Will Rain OS work for Next.js, Astro, SvelteKit, or other JS frameworks?", a: "Yes. Repo analysis works at the source level regardless of framework. URL scanning works best with server-rendered output (Next.js SSR, Astro static). For client-side-only apps (Vite SPA, CRA), repo analysis is more accurate than URL scanning." },
     { q: "Do I need to know how to code to fix the issues Rain OS finds?", a: "No. Every recommendation includes a plain-English explanation of what to fix and why it matters. For most issues — missing meta tags, llms.txt, schema markup — you can paste the recommendation straight into Cursor, Bolt, or Lovable and have it fixed in minutes." },
@@ -815,7 +815,7 @@ export const VibeCoderBand = ({ onGetStarted }: { onGetStarted?: () => void }) =
 
         <div className="max-w-2xl space-y-3">
           <p className="text-base text-neutral-300 leading-relaxed">
-            AI-generated sites have a blind spot: the rendered page looks fine, but the source is missing the signals that AI search engines actually look for — no llms.txt, no schema, JS-rendered content that crawlers can't parse.
+            AI-generated sites have a blind spot: the rendered page looks fine, but the source can be missing what AI tools rely on: content that only appears after JavaScript runs, thin or missing product and business details, and pages crawlers are blocked from.
           </p>
           <p className="text-sm text-neutral-500 leading-relaxed">
             Connect your GitHub repo and Rain OS reads your actual source files — README, package.json, robots.txt, index.html — and gives you a full AEO score at the code level. No URL parsing. No guessing. The real thing.

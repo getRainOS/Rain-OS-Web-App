@@ -84,7 +84,7 @@ const KB_DATA = {
       { label: 'Score History',     desc: 'Track every repo scan and URL check as you iterate on your project.' },
     ],
     tips: [
-      'Add llms.txt and robots.txt so AI crawlers understand your project.',
+      'Allow AI crawlers in robots.txt. llms.txt is optional; coding assistants read it.',
       'Ensure your README has clear H2s for features, install, and usage.',
       'Server-render critical content — AI does not execute JS.',
       'Re-scan after every major feature ship to track AI discoverability.',
