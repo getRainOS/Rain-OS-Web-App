@@ -56,7 +56,8 @@ export default function VibeCoders() {
               </h1>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Bolt, Lovable, Cursor, and v0 build beautiful sites fast. But AI crawlers can't read them. Missing structured data, no llms.txt, JS-rendered content — if LLMs can't parse your page, you won't be visible.
+                Sites built with Bolt, Lovable, Cursor or v0 often hide their content from AI.
+                Rain OS shows what's missing and how to fix it.
               </p>
             </motion.div>
 
