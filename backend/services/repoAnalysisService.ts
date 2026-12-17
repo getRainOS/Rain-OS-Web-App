@@ -60,6 +60,9 @@ export interface RepoSignals {
   hasMetaDescription: boolean;
   hasOpenGraph: boolean;
   hasSchemaMarkup: boolean;
+  // Schema that carries real facts (price, stock, reviews, address, dates...),
+  // not just a bare type. Studies find bare schema alone doesn't lift citations.
+  schemaIsRich: boolean;
   // Authority
   hasLicense: boolean;
   hasContributing: boolean;
@@ -336,6 +339,16 @@ function detectFramework(pkg: PackageJson | null): { framework: DetectedFramewor
 // ─── Template content analysis ─────────────────────────────────────────────
 
 /** Parse JSX/TSX/HTML template content for common HTML meta patterns. */
+const SCHEMA_FACT_KEYS = ['offers', 'price', 'availability', 'aggregaterating', 'review', 'address', 'telephone', 'datemodified', 'sameas', 'openinghours', 'brand', 'sku'];
+
+/** How many fact-carrying schema properties appear in a file that has JSON-LD. */
+export function schemaFactCount(content: string | null): number {
+  if (!content) return 0;
+  const lower = content.toLowerCase();
+  if (!/ld\+json|jsonld|json-ld/.test(lower)) return 0;
+  return SCHEMA_FACT_KEYS.filter(k => new RegExp(`["']?${k}["']?\\s*:`).test(lower)).length;
+}
+
 function parseTemplateSignals(content: string): {
   hasMetaDescription: boolean;
   hasOpenGraph: boolean;
@@ -378,13 +391,18 @@ function scoreAiReadability(signals: RepoSignals): number {
   if (signals.readmeHasHeadings) score += 8;
   if (signals.readmeWordCount > 200) score += 6;
   if (signals.readmeWordCount > 500) score += 4;
-  if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 15;
   if (!signals.isWebsite) {
+    // Libraries and docs: llms.txt helps coding assistants read them.
+    if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 15;
     // Not a website: schema, canonical and robots.txt don't apply.
     score += 12 + 5 + 17;
     return Math.min(100, score);
   }
-  if (signals.hasSchemaMarkup) score += 12;
+  // Websites: llms.txt has no shown effect on AI search, so it earns little;
+  // schema earns most when it carries real facts.
+  if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 5;
+  if (signals.hasSchemaMarkup) score += 6;
+  if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 16;
   if (signals.templateHasCanonical) score += 5;
   score += scoreAiCrawlerAccess(signals.hasRobotsTxt, signals.aiCrawlerAccess);
   return Math.min(100, score);
@@ -423,8 +441,12 @@ function scoreProductDiscoverability(signals: RepoSignals): number {
   if (signals.hasPackageJson) score += 9;
   if (signals.packageDescription) score += 13;
   if (signals.packageHasKeywords) score += 13;
-  if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 18;
-  if (signals.hasSchemaMarkup || !signals.isWebsite) score += 16;
+  if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += signals.isWebsite ? 5 : 18;
+  if (!signals.isWebsite) score += 16;
+  else {
+    if (signals.hasSchemaMarkup) score += 8;
+    if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 21;
+  }
   if (signals.hasOpenGraph || !signals.isWebsite) score += 6;
   return Math.min(100, score);
 }
@@ -459,9 +481,13 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
     recs.push({
       issue: signals.llmsTxtIsThin ? 'llms.txt is too thin to be useful' : 'llms.txt absent',
       recommendation: signals.llmsTxtIsThin
-        ? 'Replace the placeholder /llms.txt with real guidance for AI crawlers.'
-        : 'Add /llms.txt to your repo root (deploy to your site root) to guide AI crawlers.',
-      severity: 'high',
+        ? (signals.isWebsite
+          ? 'Optional: replace the placeholder /llms.txt with a real summary. Coding assistants read it; there is no evidence yet that AI search tools use it.'
+          : 'Replace the placeholder llms.txt with a real summary of your docs, so coding assistants can find the right pages.')
+        : (signals.isWebsite
+          ? 'Optional: add /llms.txt, a short summary of your site. Coding assistants read it; there is no evidence yet that AI search tools use it.'
+          : 'Add llms.txt, a short map of your docs, so coding assistants can find the right pages.'),
+      severity: signals.isWebsite ? 'low' : 'medium',
       artifact: {
         type: 'llms-txt',
         filename: 'llms.txt',
@@ -483,6 +509,14 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
         filename: 'robots.txt',
         content: `# Allow major AI crawlers\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: *\nAllow: /`,
       },
+    });
+  }
+
+  if (signals.isWebsite && signals.hasSchemaMarkup && !signals.schemaIsRich) {
+    recs.push({
+      issue: 'Schema markup has few real facts',
+      recommendation: 'Fill your structured data with concrete details: price and stock for products, address, phone and hours for a business, and a last-updated date for articles. Bare schema with only a name and type has not been shown to help.',
+      severity: 'medium',
     });
   }
 
@@ -798,6 +832,7 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     hasMetaDescription: indexHtmlHasMetaDescription || templateHasMetaDescription,
     hasOpenGraph: indexHtmlHasOpenGraph || templateHasOpenGraph,
     hasSchemaMarkup: indexHtmlHasSchemaMarkup || templateHasSchemaMarkup,
+    schemaIsRich: Math.max(schemaFactCount(indexHtml), schemaFactCount(appFileContent), schemaFactCount(layoutFileContent), schemaFactCount(documentFileContent)) >= 2,
     hasLicense: licenseExists,
     hasContributing: contributingExists,
     hasChangelog: changelogExists,

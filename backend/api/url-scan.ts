@@ -18,15 +18,28 @@ function getApiKey(req: express.Request): string | null {
   return (Array.isArray(h) ? h[0] : h)?.split(' ')[1] || null;
 }
 
-function applyTechnicalAdjustments(base: number, signals: Record<string, any>): number {
+export function hasRichSchema(signals: Record<string, any>): boolean {
+  return !!(
+    (signals.hasProductSchema && signals.productSchemaHasPrice && signals.productSchemaHasAvailability) ||
+    (signals.hasLocalBusinessSchema && signals.localBusinessSchemaHasAddress && signals.localBusinessSchemaHasPhone)
+  );
+}
+
+export function applyTechnicalAdjustments(base: number, signals: Record<string, any>): number {
   let adj = 0;
-  if (signals.hasSchemaMarkup) adj += 4;
+  // Schema earns full credit only when it carries real facts (price and stock,
+  // or address and phone). A bare tag earns half: controlled studies find
+  // bare schema alone doesn't lift AI citations.
+  if (signals.hasSchemaMarkup) adj += 2;
+  if (hasRichSchema(signals)) adj += 2;
   if (signals.hasFaqSchema) adj += 3;
   if (signals.hasSemanticHtml) adj += 2;
   if (signals.hasMetaDescription) adj += 2;
   if (signals.hasCanonicalTag) adj += 1;
   if (signals.hasOpenGraphTags) adj += 1;
-  if (signals.hasLlmsTxt) adj += 3;
+  // llms.txt: small credit only. Large studies find no link to AI search
+  // citations; coding assistants do read it for developer docs.
+  if (signals.hasLlmsTxt) adj += 1;
   if (signals.hasProperHeadingHierarchy) adj += 2;
   if (signals.hasViewportMeta) adj += 1;
   if (signals.hasTwitterCards) adj += 1;
