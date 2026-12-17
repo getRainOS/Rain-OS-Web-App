@@ -14,7 +14,7 @@ export const repoPillars = [
     score: 42,
     maxScore: 94,
     subSignals: [
-      { name: 'llms.txt', before: false, after: true, description: 'A file that tells AI crawlers how to read your site and what each page does.' },
+      { name: 'llms.txt', before: false, after: true, description: 'An optional summary file. Coding assistants read it; AI search tools have not been shown to use it.' },
       { name: 'Schema markup', before: false, after: true, description: 'Structured data (JSON-LD) that helps AI understand your organization, product, or content.' },
       { name: 'H1/H2 structure', before: true, after: true, description: 'Clear heading hierarchy so AI can quickly grasp the topic and sections of each page.' },
       { name: 'Meta tags', before: false, after: true, description: 'Title and description tags that show up in AI summaries and search results.' },
@@ -59,7 +59,7 @@ export const repoPillars = [
     score: 40,
     maxScore: 88,
     subSignals: [
-      { name: 'llms.txt', before: false, after: true, description: 'AI crawler instructions that help RAG systems chunk and retrieve your content correctly.' },
+      { name: 'llms.txt', before: false, after: true, description: 'An optional summary file that coding assistants read when they look at your docs.' },
       { name: 'H1/H2 structure', before: true, after: true, description: 'Clear heading hierarchy so vector databases can chunk your content semantically.' },
       { name: 'FAQ section', before: false, after: true, description: 'Structured Q&A content that retrieval systems can match directly to user queries.' },
       { name: 'Semantic tags', before: false, after: true, description: 'Proper HTML semantic tags that help embedding models understand context.' },
@@ -73,8 +73,8 @@ export const vibeSignals = [
     bg: 'rgba(255,255,255,0.04)',
     border: 'rgba(255,255,255,0.12)',
     Icon: FileCode,
-    name: 'llms.txt: a guide for AI',
-    desc: "A short file that tells AI what your app does and where its key information lives. Many vibe-coded sites don't have one.",
+    name: 'Specific facts in plain text',
+    desc: "Real numbers, prices and clear claims in the page text. Research finds specific, sourced facts make pages more likely to be used in AI answers.",
   },
   {
     color: '#ffffff',
@@ -98,7 +98,7 @@ export const vibeSignals = [
     border: 'rgba(255,255,255,0.12)',
     Icon: Code2,
     name: 'Structured data (JSON-LD)',
-    desc: "Labels that tell AI exactly what each page is about. Many vibe tools don't add them.",
+    desc: "Labels that describe each page, filled with real facts like price, stock or address. Bare labels with only a name help little.",
   },
   {
     color: '#ffffff',

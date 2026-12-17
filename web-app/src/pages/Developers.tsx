@@ -89,7 +89,7 @@ const fileTypes = [
   { icon: FileCode, label: 'OpenAPI / Swagger', desc: 'API endpoint specs' },
   { icon: GitBranch, label: 'CHANGELOG.md', desc: 'Version history & freshness' },
   { icon: BookOpen, label: 'Docs pages / MDX', desc: 'Guides, tutorials, how-tos' },
-  { icon: Terminal, label: 'llms.txt', desc: 'AI crawler instructions' },
+  { icon: Terminal, label: 'llms.txt', desc: 'A docs map coding assistants read' },
   { icon: Code2, label: 'Code comments', desc: 'Inline documentation quality' },
 ];
 
