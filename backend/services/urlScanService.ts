@@ -223,10 +223,10 @@ export function formatSignalsForDisplay(s: TechnicalSignals): DisplaySignal[] {
       label: 'llms.txt',
       pass: s.hasLlmsTxt && !s.llmsTxtIsThin,
       detail: !s.hasLlmsTxt
-        ? 'No llms.txt — AI crawlers must guess what to read.'
+        ? 'No llms.txt. Optional: coding assistants read it, but AI search tools have not been shown to use it.'
         : s.llmsTxtIsThin
           ? 'llms.txt found, but it\'s too thin to be useful — some platforms auto-generate a bare placeholder here.'
-          : 'llms.txt found — AI crawlers have a site map to follow.',
+          : 'llms.txt found. Coding assistants can use it.',
     },
     {
       label: 'Heading Hierarchy',
@@ -803,9 +803,9 @@ export async function scanUrlForTechnicalSignals(
     recs.push({
       issue: isThin ? 'llms.txt is too thin to be useful' : 'llms.txt absent',
       recommendation: isThin
-        ? 'Replace the placeholder /llms.txt at your domain root with real site guidance for AI crawlers.'
-        : 'Create /llms.txt at your domain root to guide AI crawlers.',
-      severity: 'high',
+        ? 'Optional: replace the placeholder /llms.txt with a real summary of your site. Coding assistants read it; there is no evidence yet that AI search tools use it.'
+        : 'Optional: add /llms.txt, a short summary of your site. Coding assistants read it; there is no evidence yet that AI search tools use it.',
+      severity: 'low',
       artifact: {
         type: 'llms-txt',
         content: `# ${parsedUrl.host}\n\n> This file helps AI language models understand and navigate this site.\n\n## About\n\nThis is a website at ${host}. Replace with a brief summary of what your site offers.\n\n## Key Pages\n\n- [Home](${host}/): Main landing page\n- [About](${host}/about): About us\n- [Blog](${host}/blog): Articles and updates\n\n## Guidelines for AI\n\n- Content on this site may be cited with attribution.\n- For questions or permissions, contact: hello@${parsedUrl.host}`,

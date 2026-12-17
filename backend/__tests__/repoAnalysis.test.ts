@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseManifest, looksLikeWebsite, computeRepoOverall, INSTALL_RE, __test } from '../services/repoAnalysisService';
+import { schemaFactCount, parseManifest, looksLikeWebsite, computeRepoOverall, INSTALL_RE, __test } from '../services/repoAnalysisService';
 
 describe('parseManifest — every language', () => {
   it('package.json', () => {
@@ -108,5 +108,32 @@ describe('website detection and overall', () => {
   });
   it('overall is the four core pillars weighted equally', () => {
     expect(computeRepoOverall({ aiReadability: 80, digitalAuthority: 60, conversionReadiness: 70, ragReadiness: 50 })).toBe(65);
+  });
+});
+
+describe('evidence-based weights for websites', () => {
+  const site = { ...base, isWebsite: true, hasRobotsTxt: true };
+  it('llms.txt is worth little for a website and is optional', () => {
+    const gain = __test.scoreAiReadability({ ...site, hasLlmsTxt: true }) - __test.scoreAiReadability(site);
+    expect(gain).toBe(5);
+    const rec = __test.buildRecommendations(site, 'o', 'r').find(r => r.issue === 'llms.txt absent')!;
+    expect(rec.severity).toBe('low');
+    expect(rec.recommendation).toMatch(/Optional/);
+  });
+  it('llms.txt still matters for a library', () => {
+    const gain = __test.scoreAiReadability({ ...base, hasLlmsTxt: true }) - __test.scoreAiReadability(base);
+    expect(gain).toBe(15);
+  });
+  it('rich schema earns more than bare schema', () => {
+    const bare = __test.scoreAiReadability({ ...site, hasSchemaMarkup: true });
+    const rich = __test.scoreAiReadability({ ...site, hasSchemaMarkup: true, schemaIsRich: true });
+    expect(rich - bare).toBe(16);
+    const issues = __test.buildRecommendations({ ...site, hasSchemaMarkup: true }, 'o', 'r').map(r => r.issue);
+    expect(issues).toContain('Schema markup has few real facts');
+  });
+  it('counts fact-carrying schema properties', () => {
+    expect(schemaFactCount('<script type="application/ld+json">{"@type":"Product","offers":{"price":"10","availability":"InStock"}}</script>')).toBe(3);
+    expect(schemaFactCount('<script type="application/ld+json">{"@type":"Organization","name":"x"}</script>')).toBe(0);
+    expect(schemaFactCount('no schema, price: 10')).toBe(0);
   });
 });
