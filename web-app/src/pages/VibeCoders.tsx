@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Check } from 'lucide-react';
+import TrackDemo from '../components/marketing/TrackDemo';
 import { useNavigate } from 'react-router-dom';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import VibeWorkflowDiagram from '@/components/VibeWorkflowDiagram';
@@ -117,10 +118,10 @@ export default function VibeCoders() {
               className="text-center mb-14"
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">
-                Vibe coding is fast. AI discoverability is slow.
+                Vibe coding is fast. Being found by AI takes more.
               </h2>
-              <p className="text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                You shipped in 10 minutes. But when someone asks ChatGPT "What's the best tool for X?" or searches on Perplexity, your site isn't even in the conversation. Here's why.
+              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+                When someone asks ChatGPT or Perplexity for a tool like yours, AI can only mention what it can read on your site.
               </p>
             </motion.div>
 
@@ -128,17 +129,17 @@ export default function VibeCoders() {
               {[
                 {
                   label: 'The vibe coder trap',
-                  body: 'You built something amazing in Bolt or Lovable. It looks perfect. But AI crawlers see a blank page or missing context. Zero readability = zero AI traffic.',
+                  body: 'Your site looks finished in Bolt or Lovable. But if its content only appears after JavaScript runs, crawlers may see an almost empty page.',
                   dim: true,
                 },
                 {
-                  label: 'What AI actually reads',
-                  body: "ChatGPT, Gemini, and Perplexity read your llms.txt, meta tags, structured data, and robots.txt before they ever render your React components. If those are missing, you're not in the index.",
+                  label: 'What AI reads',
+                  body: "Page titles, meta tags, structured data, robots.txt and the text in your HTML. When these are missing, AI has little to work with.",
                   highlight: true,
                 },
                 {
                   label: 'The Rain OS fix',
-                  body: 'Connect your repo or URL, run a scan, get a score, then copy a platform-specific prompt. Paste it back into your vibe builder and let AI fix what AI broke.',
+                  body: 'Scan your repo or URL, get a score, then copy a fix prompt made for your builder and paste it in.',
                   dim: false,
                 },
               ].map((c, i) => (
@@ -148,22 +149,10 @@ export default function VibeCoders() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: i * 0.1 }}
-                  className={`rounded-2xl border p-6 ${
-                    c.highlight
-                      ? 'border-white/20 bg-white/5'
-                      : c.dim
-                      ? 'border-white/5 bg-white/[0.03]'
-                      : 'border-white/10 bg-white/[0.03]'
-                  }`}
+                  className={`border-t-2 pt-6 ${c.dim ? 'border-white/10' : c.highlight ? 'border-white/40' : 'border-white'}`}
                 >
-                  <p
-                    className={`text-sm font-bold mb-2 ${
-                      c.highlight ? 'text-neutral-300' : c.dim ? 'text-neutral-400' : 'text-white'
-                    }`}
-                  >
-                    {c.label}
-                  </p>
-                  <p className={`text-sm leading-relaxed ${c.dim ? 'text-neutral-400' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-lg font-bold mb-2 ${c.dim ? 'text-neutral-600' : 'text-white'}`}>{c.label}</p>
+                  <p className={`text-base md:text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -184,8 +173,8 @@ export default function VibeCoders() {
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">8 signals scored</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">What we analyze in your repo or URL</h2>
-              <p className="text-neutral-400 max-w-xl leading-relaxed">
-                Each signal has a direct impact on whether AI search engines can discover, understand, and cite your vibe-coded project.
+              <p className="text-lg md:text-xl text-neutral-400 max-w-xl leading-relaxed">
+                Each signal affects how easily AI tools can find, understand and quote your project.
               </p>
             </motion.div>
 
@@ -238,28 +227,13 @@ export default function VibeCoders() {
               className="text-center mb-14"
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Inside Rain OS</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Built for people who ship fast</h2>
-              <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
-                You already watch your build's deploy logs. This is the same instinct, pointed at whether AI can actually read what you shipped — real trendlines, not a vibe check.
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Watch your score move as you ship</h2>
+              <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
+                Every scan adds a point to each pillar, so you can see what changed after each fix.
               </p>
             </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="rounded-2xl border border-white/10 overflow-hidden mb-6"
-              style={{ boxShadow: '0 40px 80px -20px rgba(0,0,0,0.6)' }}
-            >
-              <div className="flex items-center gap-2 px-4 py-3 bg-[#0a0a0a] border-b border-white/10">
-                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
-                <span className="ml-3 text-xs text-neutral-500 font-mono">getrainos.com/dashboard</span>
-              </div>
-              <img src="/screenshots/dashboard-chart.png" alt="Rain OS pillar breakdown dashboard showing Structure, Digital Authority, Conversion Readiness, and Easy to Quote trendlines" className="w-full block" />
-            </motion.div>
+            <TrackDemo />
 
           </div>
         </section>
@@ -276,7 +250,7 @@ export default function VibeCoders() {
             >
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Before you ship</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">Six things AI-built sites get wrong</h2>
-              <p className="text-neutral-400 max-w-xl mx-auto leading-relaxed">
+              <p className="text-lg md:text-xl text-neutral-400 max-w-xl mx-auto leading-relaxed">
                 Fast builds skip the parts search and AI tools rely on. These checks are worth running before launch and again after big changes.
               </p>
             </motion.div>
@@ -341,8 +315,8 @@ export default function VibeCoders() {
               className="rounded-[28px] border border-white/10 bg-white/[0.03] p-10"
             >
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Stop building in the dark.</h2>
-              <p className="text-neutral-400 mb-8 max-w-lg mx-auto leading-relaxed">
-                Scan your repo or URL for AI discoverability. Check any URL for technical AI-readiness signals. Free to start, no credit card required.
+              <p className="text-lg text-neutral-400 mb-8 max-w-lg mx-auto leading-relaxed">
+                Scan your repo or URL and see what AI can read. Free to start.
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
                 <button
