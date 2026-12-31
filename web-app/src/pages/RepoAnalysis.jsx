@@ -77,7 +77,7 @@ function buildFixPrompt(platform, result, repoUrl) {
 
 I ran an AI Readability scan and found the following issues that prevent ChatGPT, Gemini, and Perplexity from discovering and citing my site. Higher-severity items matter most:
 
-${issues.join('\n') || '- No critical issues found — consider adding llms.txt and schema markup for better AI readability'}
+${issues.join('\n') || '- No critical issues found — consider adding specific facts (prices, numbers, dates) to the page text'}
 ${frameworkNote}
 ${scoreNote}
 
@@ -456,12 +456,12 @@ export default function RepoAnalysis() {
                 { label: 'README has CTA', pass: result.signals.readmeHasCta },
                 { label: 'Install instructions', pass: result.signals.hasInstallInstructions },
                 { label: 'Demo / screenshots', pass: result.signals.hasDemoSection },
-                { label: 'llms.txt', pass: result.signals.hasLlmsTxt },
+                { label: 'llms.txt (optional)', pass: result.signals.hasLlmsTxt },
                 { label: 'robots.txt', pass: result.signals.hasRobotsTxt },
                 { label: 'AI crawlers allowed', pass: result.signals.robotsTxtAllowsAiCrawlers },
                 { label: 'index.html title', pass: result.signals.indexHtmlHasTitle },
                 { label: 'Meta description (any)', pass: result.signals.hasMetaDescription },
-                { label: 'Open Graph tags (any)', pass: result.signals.hasOpenGraph },
+                { label: 'Open Graph tags (link previews)', pass: result.signals.hasOpenGraph },
                 { label: 'JSON-LD schema (any)', pass: result.signals.hasSchemaMarkup },
                 { label: 'Canonical URL in template', pass: result.signals.templateHasCanonical },
                 { label: 'LICENSE file', pass: result.signals.hasLicense },

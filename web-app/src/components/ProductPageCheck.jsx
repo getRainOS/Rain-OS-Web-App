@@ -16,7 +16,7 @@ export default function ProductPageCheck({ check }) {
           <h3 className={styles.title}>Ready for AI shopping answers?{check.productName ? ` · ${check.productName}` : ''}</h3>
           <p className={styles.sub}>
             <strong>{check.passed} of {check.total}</strong> product checks pass. Exact checks of this page and its product schema,
-            the facts ChatGPT, Google and Perplexity use to compare and recommend products.
+            the facts AI shopping answers can read to compare products.
           </p>
         </div>
       </div>
@@ -34,6 +34,11 @@ export default function ProductPageCheck({ check }) {
           </li>
         ))}
       </ul>
+      <p className={styles.sub} style={{ marginTop: 16 }}>
+        <strong>Also send a product feed.</strong> Shopping assistants also read product feeds directly. Shopify stores reach ChatGPT
+        through Shopify Catalog; other stores can apply for a ChatGPT merchant feed and submit products to Google Merchant Center.
+        Keep the feed's prices and stock the same as the page.
+      </p>
     </div>
   );
 }
