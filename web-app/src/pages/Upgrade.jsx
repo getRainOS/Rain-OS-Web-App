@@ -183,7 +183,7 @@ export default function Upgrade() {
                     <span className={styles.checkmark} style={{ color: f.included ? plan.color : 'var(--text-dim)' }}>
                       {f.included ? '✓' : '—'}
                     </span>
-                    {f.label}
+                    <span>{!f.included && <span className="sr-only">Not included: </span>}{f.label}</span>
                   </li>
                 ))}
               </ul>

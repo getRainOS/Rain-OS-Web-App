@@ -497,7 +497,8 @@ export const Pricing = () => {
                         ? <CheckCircle2 className="w-4 h-4 mr-3 shrink-0" style={{ color: p.accentColor }} />
                         : <Minus className="w-4 h-4 mr-3 shrink-0 text-neutral-700" />
                       }
-                      <span>{f.label}</span>
+                      {/* Said in words too: screen readers and AI crawlers don't see the icon. */}
+                      <span>{!f.included && <span className="sr-only">Not included: </span>}{f.label}</span>
                     </li>
                   ))}
                 </ul>
