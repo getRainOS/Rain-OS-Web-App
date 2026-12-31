@@ -136,7 +136,7 @@ export const vibeSignals = [
 
 export const platforms = [
   'Bolt', 'Lovable', 'Cursor', 'v0', 'Replit', 'Windsurf',
-  'Base44', 'lovable.dev', 'Framer', 'Webflow',
+  'Base44', 'Framer', 'Webflow',
 ];
 
 export const FIX_PROMPT = `Add llms.txt to the root of the repo with a concise description of what this app does, how to install it, and where key files live. Then add JSON-LD schema markup to index.html (Organization type with name, url, description). Add meta description and Open Graph tags (og:title, og:description, og:image). Ensure H1/H2 hierarchy is clear and add an FAQ section with 3-5 questions in a <details> block. Update robots.txt to allow OAI-SearchBot, Claude-SearchBot and PerplexityBot.`;
@@ -439,8 +439,8 @@ export function ScoreCards({ pillars, animScores, demoFixed, phase }: {
   demoFixed: boolean;
   phase: string;
 }) {
-  const overallScore = Math.round(animScores.reduce((a, b) => a + b, 0) / 5);
-  const initialOverall = Math.round(pillars.map((p) => p.score).reduce((a, b) => a + b, 0) / 5);
+  const overallScore = Math.round(animScores.reduce((a, b) => a + b, 0) / pillars.length);
+  const initialOverall = Math.round(pillars.map((p) => p.score).reduce((a, b) => a + b, 0) / pillars.length);
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 items-start gap-3">
@@ -666,7 +666,7 @@ export function RepoDemo({ isVisible }: { isVisible: boolean }) {
       setPhase('improved'); setDemoFixed(true);
       animateScores(repoPillars.map((p) => p.maxScore));
       await wait(2000);
-      addLine('ok', `Score improved from 45 to ${Math.round(repoPillars.map((p) => p.maxScore).reduce((a, b) => a + b, 0) / 5)}`);
+      addLine('ok', `Score improved from 45 to ${Math.round(repoPillars.map((p) => p.maxScore).reduce((a, b) => a + b, 0) / pillars.length)}`);
       await wait(3000);
 
       setPhase('resetting'); setDemoFixed(false); setAnimScores(repoPillars.map((p) => p.score));

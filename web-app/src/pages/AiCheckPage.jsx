@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -99,13 +99,25 @@ function Result({ result, onFullReport }) {
 
 export default function AiCheckPage() {
   const navigate = useNavigate();
-  const [url, setUrl] = useState('');
+  const location = useLocation();
+  const sentUrl = location.state?.url || '';
+  const started = useRef(false);
+  const [url, setUrl] = useState(sentUrl);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
 
+  // Typed on another page: run it straight away, once. Clearing the state stops
+  // a page refresh from running it again.
+  useEffect(() => {
+    if (!sentUrl || started.current) return;
+    started.current = true;
+    navigate('.', { replace: true, state: null });
+    check();
+  }, []);
+
   async function check(e) {
-    e.preventDefault();
+    e?.preventDefault();
     if (!url.trim() || loading) return;
     setLoading(true);
     setError('');
