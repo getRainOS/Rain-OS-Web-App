@@ -234,8 +234,8 @@ export default function ProductSellers() {
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">See it in action</span>
-              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">A shopper asks AI. Is your product in the answer?</h2>
-              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">Watch a product page go from missing details to clear facts AI can show.</p>
+              <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">A shopper asks AI. What can it read about your product?</h2>
+              <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">AI shopping answers compare products on facts like price, size and stock. Here is how Rain OS finds the facts missing from your page, and what filling them in looks like.</p>
             </div>
             <ShopDemo />
           </div>
