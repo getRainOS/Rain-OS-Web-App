@@ -112,6 +112,13 @@ const PLATFORMS = [
   { value: 'generic', label: 'Other / Generic' },
 ];
 
+// The one fix that matters when a page arrives empty (the 'empty_page' answer).
+const EMPTY_PAGE_FIX = [{
+  issue: 'The page arrives empty and its text only appears after JavaScript runs',
+  severity: 'high',
+  recommendation: 'Put the real text of every public page in the HTML the server sends, using pre-rendering at build time or server-side rendering. Give each page its own title and meta description. Keep the design and behavior the same, and leave signed-in pages as they are. Then tell me how to confirm it with View Page Source (not Inspect).',
+}];
+
 function buildFixPrompt(platform, recommendations, url, overallScore) {
   const platformName = PLATFORMS.find(p => p.value === platform)?.label || platform;
 
@@ -407,6 +414,12 @@ export default function UrlScanner() {
           </p>
         )}
       </form>
+
+      {errorCode === 'empty_page' && (
+        <div style={{ marginTop: 20 }}>
+          <FixPromptGenerator recommendations={EMPTY_PAGE_FIX} url={url.trim()} />
+        </div>
+      )}
 
       {loading && (
         <div style={{ marginTop: 20 }}>

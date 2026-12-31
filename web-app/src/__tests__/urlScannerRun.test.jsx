@@ -99,4 +99,15 @@ describe('running a URL check', () => {
     expect(await screen.findByText('That site could not be reached')).toBeTruthy();
     expect(scanButton().disabled).toBe(false);
   });
+
+  it('offers a fix prompt when the page arrives empty', async () => {
+    api.scanUrl.mockRejectedValue(Object.assign(new Error('AI may see this page as empty.'), { code: 'empty_page' }));
+    renderScanner();
+
+    fireEvent.change(screen.getByPlaceholderText(URL_PLACEHOLDER), { target: { value: 'acme.com' } });
+    fireEvent.click(scanButton());
+
+    expect(await screen.findByText('AI may see this page as empty.')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Copy prompt' })).toBeTruthy();
+  });
 });

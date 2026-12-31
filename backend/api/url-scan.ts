@@ -95,6 +95,7 @@ function vibeAdjustment(signals: Record<string, any>, target: 'overall' | 'aiRea
 function applyAiReadabilityAdjustment(base: number, signals: Record<string, any>): number {
   let adj = 0;
   if (!signals.hasRobotsTxt) adj -= 2;
+  if (signals.isJsRendered) adj -= 8;
   const blocked = Array.isArray(signals.aiCrawlerAccess)
     ? signals.aiCrawlerAccess.filter((c: { access: string }) => c.access === 'blocked').length
     : 0;
@@ -169,6 +170,12 @@ export default async function handler(req: express.Request, res: express.Respons
     const brand = givenBrand || pageBrandName(rawHtml, url);
 
     if (!scan.extractedText || scan.extractedText.trim().length < 50) {
+      if (scan.signals.isJsRendered) {
+        return res.status(422).json({
+          error: 'empty_page',
+          message: "AI may see this page as empty. Its text only appears after JavaScript runs, and many AI crawlers don't run JavaScript. Fix this first, then scan again. This scan didn't use one of your analyses.",
+        } as ApiError);
+      }
       return res.status(422).json({
         error: 'insufficient_content',
         message: "We couldn't find enough text on this page to analyze. This usually means the content loads in after the page opens — which AI assistants can't see either. Try Repo Analysis instead, which reads your site's actual code.",

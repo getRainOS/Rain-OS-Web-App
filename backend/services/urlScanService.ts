@@ -28,6 +28,9 @@ export function detectPlatform(html: string): DetectedPlatform {
 // clearest case (next-to-nothing there) rather than judging quality.
 const LLMS_TXT_MIN_CONTENT_LENGTH = 40;
 
+// Where common frameworks draw the page once JavaScript runs.
+const APP_CONTAINERS = '#root,#app,#__next,#__nuxt,#___gatsby,#svelte,app-root';
+
 export interface TechnicalSignals {
   // Schema
   hasSchemaMarkup: boolean;
@@ -559,8 +562,17 @@ export async function scanUrlForTechnicalSignals(
       .length > 0;
 
   // ─── JS rendering detection ─────────────────────────────────────────────────
-  const bodyText = $('body').text().replace(/\s+/g, ' ').trim();
-  const jsRendered = bodyText.length < 200 && $('script').length > 5;
+  // What a reader that doesn't run JavaScript gets. Code and "please enable
+  // JavaScript" notices are not page text. Sites from builders such as Lovable
+  // and Bolt often load just one script into an empty container, so a container
+  // like that counts as a sign on its own.
+  const $visible = cheerio.load(html);
+  $visible('script,style,noscript,template').remove();
+  const visibleLength = $visible('body').text().replace(/\s+/g, ' ').trim().length;
+  const codeScripts = $('script').filter((_, el) => !/json/i.test($(el).attr('type') || '')).length;
+  const emptyAppContainer = $visible(APP_CONTAINERS).toArray()
+    .some(el => $visible(el).text().trim().length < 50);
+  const jsRendered = visibleLength < 200 && (codeScripts > 5 || (codeScripts > 0 && emptyAppContainer));
   signals.isJsRendered = jsRendered;
   signals.jsRenderingWarning = jsRendered
     ? 'Page requires JavaScript. AI crawlers see an empty page.'
@@ -789,7 +801,7 @@ export async function scanUrlForTechnicalSignals(
   if (signals.isJsRendered) {
     recs.push({
       issue: 'JavaScript-rendered content blocking AI crawlers',
-      recommendation: 'CRITICAL: Page requires JavaScript. AI crawlers see an empty page. Implement SSR immediately.',
+      recommendation: 'The page arrives almost empty, and its text only appears after JavaScript runs. Many AI crawlers do not run JavaScript. Put the text in the HTML itself by pre-rendering the public pages or using server-side rendering (SSR), then check it with View Page Source.',
       severity: 'high',
       artifact: {
         type: 'robots-txt',

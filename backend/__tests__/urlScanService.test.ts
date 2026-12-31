@@ -204,6 +204,29 @@ describe('scanUrlForTechnicalSignals — JS rendering detection', () => {
     expect(r.signals.jsRenderingWarning).toMatch(/AI crawlers/i);
   });
 
+  it('flags a builder site with one script and an empty container', async () => {
+    const html = wrap('<noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script type="module" src="/assets/index.js"></script>');
+    const r = await scanUrlForTechnicalSignals(html, 'https://x.test/');
+    expect(r.signals.isJsRendered).toBe(true);
+  });
+
+  it('does not count inline code as page text', async () => {
+    const html = wrap(`<div id="__next"></div><script>${'var a = 1; '.repeat(60)}</script>`);
+    const r = await scanUrlForTechnicalSignals(html, 'https://x.test/');
+    expect(r.signals.isJsRendered).toBe(true);
+  });
+
+  it('does not flag an app whose text is already in the HTML', async () => {
+    const html = wrap(`<div id="root"><main>${'word '.repeat(200)}</main></div><script type="module" src="/a.js"></script>`);
+    const r = await scanUrlForTechnicalSignals(html, 'https://x.test/');
+    expect(r.signals.isJsRendered).toBe(false);
+  });
+
+  it('does not flag a short plain page with no app container', async () => {
+    const r = await scanUrlForTechnicalSignals(wrap('<p>Short page.</p><script src="/a.js"></script>'), 'https://x.test/');
+    expect(r.signals.isJsRendered).toBe(false);
+  });
+
   it('does not flag content-rich pages as JS-rendered', async () => {
     const longText = 'word '.repeat(200); // > 200 chars body text
     const r = await scanUrlForTechnicalSignals(wrap(`<p>${longText}</p>`), 'https://x.test/');

@@ -220,6 +220,21 @@ describe('POST /api/url-scan — fetch & content failures', () => {
     expect(res.body.message).toMatch(/ECONNREFUSED/);
   });
 
+  it('says the page is empty, without using an analysis, when its text needs JavaScript', async () => {
+    targetResponse = new Response('<html><body><div id="root"></div><script type="module" src="/a.js"></script></body></html>', {
+      status: 200,
+      headers: { 'content-type': 'text/html' },
+    });
+    const res = await request(app)
+      .post('/api/url-scan')
+      .set('Authorization', 'Bearer k')
+      .send({ url: 'https://target.test/' });
+    expect(res.status).toBe(422);
+    expect(res.body.error).toBe('empty_page');
+    expect(analyzeContent).not.toHaveBeenCalled();
+    expect(incrementUsageAndSaveAnalysis).not.toHaveBeenCalled();
+  });
+
   it('returns 422 when the page has insufficient readable text', async () => {
     targetResponse = new Response('<html><body><p>tiny</p></body></html>', {
       status: 200,

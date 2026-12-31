@@ -207,9 +207,13 @@ function camelToLabel(key) {
  * fixed-point items, while Repo Analysis's REPO_SIGNAL_GROUPS path (the
  * only other caller) still renders plain pass/fail chips.
  */
-function buildCrawlerItems(hasRobotsTxt, aiCrawlerAccess, numeric = false) {
+function buildCrawlerItems(hasRobotsTxt, aiCrawlerAccess, numeric = false, isJsRendered) {
   const items = [];
   const item = (label, ok) => numeric ? { label, value: ok ? 100 : 0 } : { label, pass: ok };
+  // Only page scans know this: is the text in the HTML, or does it need JavaScript?
+  if (isJsRendered !== undefined) {
+    items.push(item('Page Text Readable Without JavaScript', !isJsRendered));
+  }
   if (hasRobotsTxt !== undefined) {
     items.push(item('robots.txt Present', !!hasRobotsTxt));
   }
@@ -289,7 +293,7 @@ function buildSubItems(pillarKey, detailKey, result) {
       return { label: item.label, value: gradedScore(raw, item.threshold, item.higherIsBetter), caption: item.format(raw) };
     });
     return items.concat(
-      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess, true)
+      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess, true, result?.technical_signals?.isJsRendered)
     );
   }
 
@@ -326,7 +330,7 @@ function buildSubItems(pillarKey, detailKey, result) {
     : [];
   if (pillarKey === 'ai_readability') {
     items = items.concat(
-      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess)
+      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess, false, result?.technical_signals?.isJsRendered)
     );
   }
   return items;
