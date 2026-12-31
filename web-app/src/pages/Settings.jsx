@@ -4,7 +4,7 @@ import { useApp } from '../context/AppContext.jsx';
 import { api, getApiKey, clearApiKey } from '../api/client.js';
 import { supabase } from '../lib/supabase.js';
 import { LANES } from '../lib/lanes.js';
-import { PRICE_TO_PLAN } from '../lib/plans.js';
+import { PAYMENTS_OPEN, PRICE_TO_PLAN } from '../lib/plans.js';
 import PageHeader from '../components/PageHeader.jsx';
 import Select from '../components/Select.jsx';
 import { US_STATES } from '../lib/usStates.js';
@@ -301,7 +301,7 @@ export default function Settings() {
           )}
 
           <div className={styles.billingActions}>
-            {user?.subscriptionStatus === 'active' ? (
+            {PAYMENTS_OPEN && user?.subscriptionStatus === 'active' ? (
               <button
                 className="btn btn-ghost"
                 onClick={handleManageBilling}
@@ -314,7 +314,7 @@ export default function Settings() {
                 className="btn btn-primary"
                 onClick={() => navigate('/upgrade')}
               >
-                Upgrade Plan →
+                {PAYMENTS_OPEN ? 'Upgrade Plan →' : 'See plans →'}
               </button>
             )}
           </div>

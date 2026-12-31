@@ -160,6 +160,15 @@ function Traffic() {
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Visitors (30 days)</h2>
       <p className={styles.note}>Daily totals by where people came from. Page views, not unique people. Signed-in visits are not counted.</p>
       {error && <p className={styles.note}>{error}</p>}
+      {data?.waitlist?.length > 0 && (
+        <div className={styles.tableWrap} style={{ marginBottom: 16 }}>
+          <table className={styles.table}>
+            <thead><tr><th>Early access requests</th><th>Plan</th><th>Date (UTC)</th></tr></thead>
+            <tbody>{data.waitlist.map(w => <tr key={w.email + w.plan}><td>{w.email}</td><td>{w.plan}</td><td>{w.day}</td></tr>)}</tbody>
+          </table>
+        </div>
+      )}
+      {data && data.waitlist?.length === 0 && <p className={styles.note}>No early access requests yet.</p>}
       {data && data.sources.length === 0 && <p className={styles.note}>Nothing counted yet.</p>}
       {data && data.sources.length > 0 && (
         <>

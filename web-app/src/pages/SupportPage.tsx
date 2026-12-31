@@ -79,7 +79,7 @@ const faqGroups = [
     items: [
       {
         q: 'How do I upgrade my plan?',
-        a: 'Go to Upgrade in the web app sidebar. Choose your plan and click the upgrade button — you will be taken to a Stripe checkout page. Once payment is confirmed your limits update immediately. You can also manage your subscription from Settings → Manage Subscription.',
+        a: 'Paid plans are not open yet. Go to Plans in the web app and click Get early access on the plan you want. We will email you when it opens, and nothing is charged until you choose to pay.',
       },
       {
         q: 'Can I cancel my subscription?',

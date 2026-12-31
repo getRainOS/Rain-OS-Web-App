@@ -4,6 +4,7 @@
 // FIX: Use express.Request and express.Response to avoid conflicts with global types.
 import express from 'express';
 import { stripe, handleWebhookEvent } from '../../services/stripeService';
+import { paymentsOpen } from '../../services/payments';
 import type { ApiError } from '../../types';
 
 export default async function handler(req: express.Request, res: express.Response) {
@@ -23,6 +24,13 @@ export default async function handler(req: express.Request, res: express.Respons
   } catch (err: any) {
     console.error(`Stripe webhook signature error: ${err.message}`);
     return res.status(400).json({ error: 'bad_request', message: `Webhook signature error: ${err.message}` } as ApiError);
+  }
+
+  // Until payments open, Stripe is in test mode and its test cards are public.
+  // Acting on those events would hand out paid plans for free.
+  if (!paymentsOpen()) {
+    console.log(`Stripe event ignored, payments are closed: ${event.type}`);
+    return res.json({ received: true, ignored: true });
   }
 
   // Handle the event

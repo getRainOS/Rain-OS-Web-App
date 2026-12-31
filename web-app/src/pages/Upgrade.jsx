@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
 import { api } from '../api/client.js';
-import { PRICE_IDS, PRICE_TO_PLAN } from '../lib/plans.js';
+import { PAYMENTS_OPEN, PRICE_IDS, PRICE_TO_PLAN } from '../lib/plans.js';
+import { clearPendingScan } from '../lib/pendingScan.js';
 import PageHeader from '../components/PageHeader.jsx';
 import styles from './Upgrade.module.css';
 
@@ -78,6 +79,32 @@ export default function Upgrade() {
   const [portalLoading, setPortalLoading] = useState(false);
   const [error, setError] = useState('');
   const [updateSuccess, setUpdateSuccess] = useState(false);
+  // Plans this person has asked for while payments are closed.
+  const [joined, setJoined] = useState([]);
+  const [searchParams] = useSearchParams();
+  const asked = searchParams.get('early');
+  const canJoin = !PAYMENTS_OPEN && !!user && !user.isDemo;
+
+  async function joinEarlyAccess(plan) {
+    setError('');
+    setLoadingPlan(plan);
+    try {
+      const { data } = await api.joinPlanInterest(plan);
+      setJoined(data.plans);
+    } catch (err) {
+      setError(err.message || 'Could not add you to the list. Please try again.');
+    } finally {
+      setLoadingPlan(null);
+    }
+  }
+
+  useEffect(() => {
+    if (!canJoin) return;
+    clearPendingScan();
+    // They already asked on the pricing page, so finish that request here.
+    if (asked === 'pro' || asked === 'business') { joinEarlyAccess(asked); return; }
+    api.planInterest().then(({ data }) => setJoined(data.plans)).catch(() => {});
+  }, [canJoin, asked]);
 
   const currentPriceId = user?.stripePriceId ?? null;
 
@@ -136,9 +163,17 @@ export default function Upgrade() {
 
   return (
     <div className={`${styles.root} fade-in`}>
-      <PageHeader title="Plans" subtitle="An analysis is one check of one page or one question. Pick the plan that fits how many you run. Change or cancel any time." />
+      <PageHeader title="Plans" subtitle={PAYMENTS_OPEN
+        ? 'An analysis is one check of one page or one question. Pick the plan that fits how many you run. Change or cancel any time.'
+        : 'An analysis is one check of one page or one question. Paid plans open soon. Ask for early access and we\'ll email you first.'} />
 
       {error && <p className={styles.error}>{error}</p>}
+
+      {!PAYMENTS_OPEN && joined.length > 0 && (
+        <div className={styles.updateSuccess} role="status">
+          <span>You're on the early access list. We'll email {user?.email} when paid plans open. You haven't been charged.</span>
+        </div>
+      )}
 
       {updateSuccess && (
         <div className={styles.updateSuccess}>
@@ -193,6 +228,19 @@ export default function Upgrade() {
                   <span className={styles.currentBadge}>Current Plan</span>
                 ) : plan.priceId === 'price_1SeCHg3NMjs4uYdguOgkr3SQ' ? (
                   <span className={styles.currentBadge} style={{ opacity: 0.5 }}>Trial</span>
+                ) : !PAYMENTS_OPEN ? (
+                  isLower || user?.isDemo ? null : joined.includes(plan.name.toLowerCase()) ? (
+                    <span className={styles.currentBadge}>You're on the list</span>
+                  ) : (
+                    <button
+                      className={styles.ctaBtn}
+                      style={{ background: plan.color }}
+                      onClick={() => joinEarlyAccess(plan.name.toLowerCase())}
+                      disabled={loadingPlan === plan.name.toLowerCase()}
+                    >
+                      {loadingPlan === plan.name.toLowerCase() ? 'Adding you…' : 'Get early access'}
+                    </button>
+                  )
                 ) : (
                   <button
                     className={isLower ? `btn btn-ghost ${styles.ctaBtn}` : styles.ctaBtn}
@@ -213,7 +261,7 @@ export default function Upgrade() {
         })}
       </div>
 
-      {isSubscribed && (
+      {PAYMENTS_OPEN && isSubscribed && (
         <div className={styles.billingRow}>
           <span className={styles.billingText}>Manage your subscription, invoices, and payment methods:</span>
           <button
@@ -226,6 +274,7 @@ export default function Upgrade() {
         </div>
       )}
 
+      {PAYMENTS_OPEN ? (
       <p className={styles.note}>
         All plans billed monthly. Cancel anytime. Subscribed users can manage billing directly from the
         "Manage Billing" button above or from{' '}
@@ -233,6 +282,9 @@ export default function Upgrade() {
           getrainos.com
         </a>.
       </p>
+      ) : (
+        <p className={styles.note}>No payment is taken today. When paid plans open, you choose whether to join.</p>
+      )}
     </div>
   );
 }

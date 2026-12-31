@@ -71,6 +71,8 @@ export const api = {
   setAnalysisBrand: (id, brand) => request('POST', `/api/history/${id}/brand`, { brand }),
   aiCheck: (url, source) => request('POST', '/api/public/ai-check', { url, source }),
   countVisit: (path, source) => request('POST', '/api/public/visit', { path, source }),
+  planInterest: () => request('GET', '/api/plan-interest'),
+  joinPlanInterest: (plan) => request('POST', '/api/plan-interest', { plan }),
   traffic: () => request('GET', '/api/admin/traffic'),
   scanUrl: (url, opts = {}) => request('POST', '/api/url-scan', { url, ...opts }),
   citationCheck: ({ name, topic, url, ...rest }) => request('POST', '/api/citation-check', { name, topic, url, ...rest }),

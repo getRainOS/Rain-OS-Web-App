@@ -2,6 +2,7 @@
 import express from 'express';
 import { findUserByApiKey } from '../../services/dbService';
 import { createPortalSession } from '../../services/stripeService';
+import { paymentsOpen, PAYMENTS_CLOSED } from '../../services/payments';
 import type { ApiError } from '../../types';
 
 const getApiKey = (req: express.Request): string | null => {
@@ -21,6 +22,8 @@ export default async function handler(req: express.Request, res: express.Respons
   if (!user) {
     return res.status(401).json({ error: 'unauthorized', message: 'Invalid API key.' } as ApiError);
   }
+
+  if (!paymentsOpen()) return res.status(503).json(PAYMENTS_CLOSED);
 
   const { returnUrl } = req.body;
 

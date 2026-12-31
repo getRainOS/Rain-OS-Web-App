@@ -362,6 +362,19 @@ export const MIGRATIONS: Migration[] = [
       'ALTER TABLE site_counts_daily ENABLE ROW LEVEL SECURITY',
     ],
   },
+  {
+    // Who asked for a paid plan before payments open, and which one.
+    id: '006_plan_interest',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS plan_interest (
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        plan TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (user_id, plan)
+      )`,
+      'ALTER TABLE plan_interest ENABLE ROW LEVEL SECURITY',
+    ],
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.

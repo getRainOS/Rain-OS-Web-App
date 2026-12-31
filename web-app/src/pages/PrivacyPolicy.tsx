@@ -14,6 +14,7 @@ const sections = [
       'API key: We issue a unique API key per account, which is stored securely in our database. You are responsible for keeping your key private.',
       'Payment information: Billing is handled entirely by Stripe. We never see or store your full card number. We store your Stripe customer ID and subscription status to manage your plan.',
       'Technical data: We collect standard server logs including IP addresses, request timestamps, and HTTP status codes. These are used for security monitoring and debugging and are not sold or shared.',
+      'Early access requests: If you ask for early access to a paid plan, we record the plan and the date with your account so we can email you when it opens.',
       'Visit counts: We keep daily totals of visits to our public pages, free checks and signups, grouped by the site or link people came from. These totals do not include IP addresses or anything that identifies you. If your browser sends a Global Privacy Control signal, we do not count your visits.',
     ],
   },

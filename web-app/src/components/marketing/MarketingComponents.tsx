@@ -1,3 +1,6 @@
+import { getApiKey } from '@/api/client.js';
+import { PAYMENTS_OPEN } from '@/lib/plans.js';
+import { savePendingPlan } from '@/lib/pendingScan.js';
 import { useLiveEngines, joinNames } from '@/lib/liveEngines';
 import React, { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion, type Variants } from 'framer-motion';
@@ -398,6 +401,7 @@ export const ComparisonTable = () => {
 };
 
 export const Pricing = () => {
+  const signedIn = !!getApiKey();
   type PlanFeature = { label: string; included: boolean };
   type Plan = {
     plan: string; price: string; period?: string; checkCount: string;
@@ -480,12 +484,14 @@ export const Pricing = () => {
                 <p className="text-neutral-400 text-sm mb-6">{p.description}</p>
                 
                 <a
-                  href="/login"
+                  href={signedIn ? (p.plan === 'Free' ? '/dashboard' : `/upgrade?early=${p.plan.toLowerCase()}`) : '/login'}
+                  onClick={() => { if (!signedIn && p.plan !== 'Free' && !PAYMENTS_OPEN) savePendingPlan(p.plan); }}
                   className={`block w-full text-center py-3 rounded-lg font-medium transition-colors mb-8 ${p.isPopular ? 'text-black' : 'bg-white/5 hover:bg-white/10 text-white border border-white/10'}`}
                   style={p.isPopular ? { background: '#ffffff', color: '#000000' } : undefined}
                 >
-                  {p.buttonText}
+                  {p.plan !== 'Free' && !PAYMENTS_OPEN ? 'Get early access' : p.buttonText}
                 </a>
+                {p.plan !== 'Free' && !PAYMENTS_OPEN && <p className="-mt-5 mb-6 text-center text-xs text-neutral-500">Opening soon. No payment taken today.</p>}
                 
                 <div className="text-xs font-semibold uppercase tracking-widest mb-6 px-3 py-1.5 rounded-md inline-block" style={{ color: p.accentColor, background: `${p.accentColor}18`, border: `1px solid ${p.accentColor}30` }}>
                   {p.checkCount}
