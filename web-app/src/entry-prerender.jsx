@@ -21,9 +21,9 @@ import BlogPost from './pages/BlogPost.tsx';
 import AIReadabilityPage from './pages/AIReadabilityPage.tsx';
 import HowWeScorePage from './pages/HowWeScorePage.tsx';
 import AiCheckPage from './pages/AiCheckPage.jsx';
-import { PUBLIC_PATHS, TOOL_PATHS, getPageMeta } from './lib/pageMeta.js';
+import { PUBLIC_PATHS, SITE, TOOL_PATHS, getPageMeta } from './lib/pageMeta.js';
 
-export { PUBLIC_PATHS, getPageMeta };
+export { PUBLIC_PATHS, SITE, getPageMeta };
 
 const PAGES = {
   '/': <Home />,
