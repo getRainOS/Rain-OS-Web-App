@@ -27,7 +27,7 @@ const REPO_SIGNAL_GROUPS = {
     { key: 'hasReadme', label: 'Has README' },
     { key: 'readmeHasHeadings', label: 'README Has Headings' },
     { label: 'Substantial README (200+ words)', pass: s => s.readmeWordCount > 200 },
-    { key: 'hasLlmsTxt', label: 'llms.txt Present' },
+    { key: 'hasLlmsTxt', label: 'llms.txt Present (optional)' },
     { key: 'hasSchemaMarkup', label: 'Schema Markup Present' },
     { key: 'templateHasCanonical', label: 'Canonical Tag In Template' },
   ],

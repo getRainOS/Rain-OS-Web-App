@@ -95,6 +95,7 @@ const comparisons = [
 ];
 
 const SELLER_FAQS = [
+  { q: "Should I also send a product feed?", a: "Yes. Shopping assistants read product feeds as well as pages. OpenAI says ChatGPT uses structured product data such as price and availability, and Shopify stores are connected through Shopify Catalog. Other stores can apply for a ChatGPT merchant feed and use Google Merchant Center. Keep the feed and the page saying the same thing." },
   { q: "Do I need to change my store platform?", a: "No. Rain OS reads your product page the way a shopping assistant would, so it works with any store that publishes the page. Paste the copy or enter the page address." },
   { q: "What is the product facts sheet?", a: "A short form with your product's identity, price, specs, fit, buying terms and reviews. Filling it in gives AI exact facts to quote. You find it in the app under Product facts." },
   { q: "Does Rain OS track whether AI recommends my products?", a: "Yes. Citation Monitor checks whether AI answers link to your pages. Share of Voice and How AI describes you show how often AI names your brand and how it describes it. Those two are on the Business plan." },

@@ -70,6 +70,35 @@ export default function HowWeScorePage() {
           ))}
         </div>
 
+        <h2 className="mt-14 text-2xl font-semibold">What the research supports</h2>
+        <p className="mt-4 text-neutral-400 leading-relaxed">
+          We weight checks by the evidence we can find, and we change them when it changes. Most studies in this field
+          show patterns rather than proof of cause, so we treat them as a guide.
+        </p>
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-neutral-400 leading-relaxed">
+          <li>
+            <span className="text-white">Specific, sourced facts count most.</span> In the GEO study (Aggarwal et al., KDD 2024),
+            adding statistics, quotations and cited sources made pages noticeably more visible in AI answers, while keyword
+            stuffing did not help. <a className="underline hover:text-white" href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noreferrer">Read the paper</a>.
+          </li>
+          <li>
+            <span className="text-white">Content must be in the page itself.</span> Measurements of the crawlers behind ChatGPT,
+            Claude and Perplexity found they do not run JavaScript, so text that only appears after a script runs may not be seen.
+          </li>
+          <li>
+            <span className="text-white">Markup is a small bonus.</span> A large controlled test found no citation lift from adding
+            JSON-LD schema, so facts in the visible text earn more than the same facts in markup.
+          </li>
+          <li>
+            <span className="text-white">llms.txt is optional.</span> Large studies found almost no AI search bot reads it. Coding
+            assistants do, so it still counts for developer docs.
+          </li>
+          <li>
+            <span className="text-white">Being mentioned elsewhere matters.</span> Mentions on other sites track AI visibility
+            closely. We can't score that from your page, so Citation Monitor shows which sites AI used and where to get mentioned.
+          </li>
+        </ul>
+
         <h2 className="mt-14 text-2xl font-semibold">What the score does not show</h2>
         <ul className="mt-4 list-disc space-y-3 pl-5 text-neutral-400 leading-relaxed">
           <li>The weights are our choice, not a standard.</li>
