@@ -8,7 +8,13 @@ import './index.css';
 import './marketing.css';
 import App from './App.jsx';
 
-createRoot(document.getElementById('root')).render(
+// Public pages arrive with their text already in the HTML (scripts/prerender.mjs)
+// for readers that don't run JavaScript. The app draws its own copy, so clear it.
+const root = document.getElementById('root');
+root.replaceChildren();
+root.removeAttribute('data-prerendered');
+
+createRoot(root).render(
   <StrictMode>
     <ErrorBoundary><App /></ErrorBoundary>
   </StrictMode>

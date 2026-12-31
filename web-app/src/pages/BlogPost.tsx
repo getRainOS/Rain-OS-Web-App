@@ -99,7 +99,7 @@ export default function BlogPost() {
               <Link2 size={14} />
             </button>
             <a
-              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(window.location.href)}`}
+              href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`https://getrainos.com/blog/${post.slug}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               title="Share on X"
