@@ -375,6 +375,20 @@ export const MIGRATIONS: Migration[] = [
       'ALTER TABLE plan_interest ENABLE ROW LEVEL SECURITY',
     ],
   },
+  {
+    // The free month of Pro for the first people who ask for early access.
+    // One row per person, kept after it ends so nobody gets a second one.
+    id: '007_founder_months',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS founder_months (
+        user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+        started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+        ends_at TIMESTAMPTZ NOT NULL,
+        ended BOOLEAN NOT NULL DEFAULT FALSE
+      )`,
+      'ALTER TABLE founder_months ENABLE ROW LEVEL SECURITY',
+    ],
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.

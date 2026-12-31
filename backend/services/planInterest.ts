@@ -15,10 +15,12 @@ export async function plansFor(userId: string): Promise<string[]> {
   return res.rows.map(r => r.plan);
 }
 
-export async function waitlist(): Promise<{ email: string; plan: string; day: string }[]> {
+export async function waitlist(): Promise<{ email: string; plan: string; day: string; free_until: string | null }[]> {
   const res = await pool.query(
-    `SELECT u.email, p.plan, to_char(p.created_at, 'YYYY-MM-DD') AS day
-     FROM plan_interest p JOIN users u ON u.id = p.user_id ORDER BY p.created_at DESC LIMIT 200`
+    `SELECT u.email, p.plan, to_char(p.created_at, 'YYYY-MM-DD') AS day,
+            to_char(f.ends_at, 'YYYY-MM-DD') AS free_until
+     FROM plan_interest p JOIN users u ON u.id = p.user_id
+     LEFT JOIN founder_months f ON f.user_id = p.user_id ORDER BY p.created_at DESC LIMIT 200`
   );
   return res.rows;
 }

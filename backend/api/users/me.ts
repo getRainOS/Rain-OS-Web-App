@@ -49,8 +49,6 @@ export default async function handler(req: express.Request, res: express.Respons
     // Lets the app show staff-only links; the admin endpoints check again.
     (clientSafeUser as any).isAdmin = isAdminEmail(user.email);
 
-    console.log('Fetched user:', clientSafeUser);
-
     return res.status(200).json(clientSafeUser);
 
   } catch (error) {

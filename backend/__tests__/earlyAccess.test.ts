@@ -9,6 +9,10 @@ const sendEmail = vi.fn(async () => {});
 const createCheckoutSession = vi.fn();
 const createPortalSession = vi.fn();
 const handleWebhookEvent = vi.fn();
+const grantFounderMonth = vi.fn(async () => true);
+vi.mock('../services/founderMonths', () => ({
+  FOUNDER_DAYS: 30, grantFounderMonth: () => grantFounderMonth(), founderStatus: async () => ({ founder: { active: true, placesLeft: 19 } }),
+}));
 vi.mock('../services/dbService', () => ({ findUserByApiKey: (...a: unknown[]) => findUserByApiKey(...a) }));
 vi.mock('../services/emailService', () => ({ sendEmail: (...a: unknown[]) => (sendEmail as any)(...a), escapeHtml: (s: string) => s }));
 vi.mock('../services/stripeService', () => ({
@@ -40,10 +44,16 @@ const post = (path: string, body: object = {}) => request(app).post(path).set('A
 
 describe('early access', () => {
   it('adds a signed-in person once and sends one notice', async () => {
-    expect((await post('/i', { plan: 'pro' })).body.plans).toEqual(['pro']);
+    const first = await post('/i', { plan: 'pro' });
+    expect(first.body).toMatchObject({ plans: ['pro'], founder: { active: true } });
+    grantFounderMonth.mockResolvedValue(false);
     expect((await post('/i', { plan: 'pro' })).body.plans).toEqual(['pro']);
     expect(sendEmail).toHaveBeenCalledTimes(1);
     expect((sendEmail.mock.calls as any)[0][0]).toBe('support@getrainos.com');
+    const html = (sendEmail.mock.calls as any)[0][2];
+    expect(html).toContain('mailto:a%40b.co');
+    expect(decodeURIComponent(html)).toContain("I've turned on Pro for you, free for 30 days");
+    expect(decodeURIComponent(html)).toContain('What would feel like a fair monthly price?');
   });
   it('needs an account and a real plan', async () => {
     expect((await post('/i', { plan: 'gold' })).status).toBe(400);

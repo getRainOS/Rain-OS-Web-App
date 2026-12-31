@@ -1,6 +1,7 @@
 // services/stripeService.ts
 import Stripe from 'stripe';
 import { findUserByStripeCustomerId, updateUserSubscription, resetUserUsage } from './dbService';
+import { closeFounderMonth } from './founderMonths';
 import type { User } from '../types';
 
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -222,6 +223,8 @@ const handleSubscriptionChange = async (subscription: Stripe.Subscription) => {
       stripePriceId: priceId,
       usageLimit: newLimit,
     });
+    // They pay now, so the end of a free month must not take the plan away.
+    await closeFounderMonth(user.id);
 
     if (isUpgrade) {
       await resetUserUsage(user.id, 'upgrade');

@@ -1,4 +1,5 @@
 // services/schedulerService.ts — runs due tracked queries on a timer inside the API server.
+import { endFounderMonths } from './founderMonths';
 import { pool } from './db';
 import { findUserById, saveCitationCheck } from './dbService';
 import { mentionedIn } from './brandMatch';
@@ -223,6 +224,11 @@ export function startScheduler(): void {
           await runSchedulerTick();
         } catch (err) {
           console.error('[scheduler] tick failed:', err instanceof Error ? err.message : err);
+        }
+        try {
+          await endFounderMonths();
+        } catch (err) {
+          console.error('[founders] failed:', err instanceof Error ? err.message : err);
         }
         try {
           await sendWeeklyDigests();

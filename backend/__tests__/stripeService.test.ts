@@ -5,6 +5,7 @@ import type Stripe from 'stripe';
 const findUserByStripeCustomerId = vi.fn();
 const updateUserSubscription = vi.fn();
 const resetUserUsage = vi.fn();
+vi.mock('../services/founderMonths', () => ({ closeFounderMonth: vi.fn(async () => {}) }));
 vi.mock('../services/dbService', () => ({
   findUserByStripeCustomerId: (...args: unknown[]) => findUserByStripeCustomerId(...args),
   updateUserSubscription: (...args: unknown[]) => updateUserSubscription(...args),

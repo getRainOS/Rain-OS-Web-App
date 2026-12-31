@@ -73,7 +73,7 @@ const PLANS = [
 ];
 
 export default function Upgrade() {
-  const { user, refreshUserUntilPlanChanges } = useApp();
+  const { user, refreshUser, refreshUserUntilPlanChanges } = useApp();
   const navigate = useNavigate();
   const [loadingPlan, setLoadingPlan] = useState(null);
   const [portalLoading, setPortalLoading] = useState(false);
@@ -81,6 +81,7 @@ export default function Upgrade() {
   const [updateSuccess, setUpdateSuccess] = useState(false);
   // Plans this person has asked for while payments are closed.
   const [joined, setJoined] = useState([]);
+  const [founder, setFounder] = useState(null); // { until, active, placesLeft }
   const [searchParams] = useSearchParams();
   const asked = searchParams.get('early');
   const canJoin = !PAYMENTS_OPEN && !!user && !user.isDemo;
@@ -91,6 +92,8 @@ export default function Upgrade() {
     try {
       const { data } = await api.joinPlanInterest(plan);
       setJoined(data.plans);
+      setFounder(data.founder);
+      if (data.founder?.active) refreshUser();
     } catch (err) {
       setError(err.message || 'Could not add you to the list. Please try again.');
     } finally {
@@ -103,7 +106,7 @@ export default function Upgrade() {
     clearPendingScan();
     // They already asked on the pricing page, so finish that request here.
     if (asked === 'pro' || asked === 'business') { joinEarlyAccess(asked); return; }
-    api.planInterest().then(({ data }) => setJoined(data.plans)).catch(() => {});
+    api.planInterest().then(({ data }) => { setJoined(data.plans); setFounder(data.founder); }).catch(() => {});
   }, [canJoin, asked]);
 
   const currentPriceId = user?.stripePriceId ?? null;
@@ -169,7 +172,23 @@ export default function Upgrade() {
 
       {error && <p className={styles.error}>{error}</p>}
 
-      {!PAYMENTS_OPEN && joined.length > 0 && (
+      {!PAYMENTS_OPEN && joined.length === 0 && founder?.placesLeft > 0 && currentPlan === 'Trial' && (
+        <p className={styles.note} style={{ textAlign: 'left', marginBottom: 16 }}>
+          The first {founder.places} people to ask get Pro free for {founder.days} days. {founder.placesLeft} {founder.placesLeft === 1 ? 'place' : 'places'} left. No card needed.
+        </p>
+      )}
+
+      {!PAYMENTS_OPEN && founder?.active && (
+        <div className={styles.updateSuccess} role="status">
+          <span>
+            Pro is on, free until {new Date(founder.until).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. No card, and nothing to cancel.
+            After that you go back to the free plan and keep your results.
+          </span>
+          <button type="button" className={styles.backToDashboardBtn} onClick={() => navigate('/dashboard')}>Start using Pro</button>
+        </div>
+      )}
+
+      {!PAYMENTS_OPEN && joined.length > 0 && !founder?.active && (
         <div className={styles.updateSuccess} role="status">
           <span>You're on the early access list. We'll email {user?.email} when paid plans open. You haven't been charged.</span>
         </div>

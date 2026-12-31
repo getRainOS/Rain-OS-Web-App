@@ -163,8 +163,8 @@ function Traffic() {
       {data?.waitlist?.length > 0 && (
         <div className={styles.tableWrap} style={{ marginBottom: 16 }}>
           <table className={styles.table}>
-            <thead><tr><th>Early access requests</th><th>Plan</th><th>Date (UTC)</th></tr></thead>
-            <tbody>{data.waitlist.map(w => <tr key={w.email + w.plan}><td>{w.email}</td><td>{w.plan}</td><td>{w.day}</td></tr>)}</tbody>
+            <thead><tr><th>Early access requests</th><th>Plan</th><th>Date (UTC)</th><th>Free Pro until</th></tr></thead>
+            <tbody>{data.waitlist.map(w => <tr key={w.email + w.plan}><td>{w.email}</td><td>{w.plan}</td><td>{w.day}</td><td>{w.free_until || '—'}</td></tr>)}</tbody>
           </table>
         </div>
       )}
