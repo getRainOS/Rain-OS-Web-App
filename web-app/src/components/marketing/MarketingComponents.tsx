@@ -412,7 +412,7 @@ export const Pricing = () => {
     {
       plan: "Free", price: "$0", checkCount: "5 analyses to start",
       accentColor: "#a3a3a3",
-      description: "Try Rain OS and see how AI reads your content — no credit card needed.",
+      description: "Score a page, see what to fix, and check if Gemini links to you. No credit card needed.",
       buttonText: "Get Started",
       features: [
         { label: "Content Optimizer", included: true },
@@ -420,8 +420,11 @@ export const Pricing = () => {
         { label: "Actionable recommendations", included: true },
         { label: "URL Scanner", included: true },
         { label: "Repo Analysis (GitHub)", included: true },
-        { label: "Is AI Citing Me?", included: false },
-        { label: "Weekly citation tracking", included: false },
+        { label: "Is AI Citing Me? on Gemini", included: true },
+        { label: "Quick Tools: titles, meta, summarize", included: true },
+        { label: "Score History", included: true },
+        { label: "ChatGPT, Google AI, Perplexity and Claude checks", included: false },
+        { label: "Weekly tracking of AI links", included: false },
         { label: "How AI Describes Me", included: false },
         { label: "Who AI Recommends", included: false },
       ]
@@ -433,15 +436,10 @@ export const Pricing = () => {
       buttonText: "Get Started",
       features: [
         { label: "Everything in Free", included: true },
-        { label: "Content Optimizer", included: true },
-        { label: "URL Scanner", included: true },
-        { label: "Repo Analysis (GitHub)", included: true },
         { label: "Is AI Citing Me? on 6 AI tools", included: true },
         { label: "Weekly tracking of AI links (10 questions)", included: true },
         { label: "Check from any US state or country", included: true },
         { label: "Local checks: Google Business Profile, reviews, Maps", included: true },
-        { label: "Quick Tools — titles, meta, summarize", included: true },
-        { label: "Score History", included: true },
         { label: "How AI Describes Me", included: false },
         { label: "Who AI Recommends", included: false },
       ]
@@ -453,7 +451,6 @@ export const Pricing = () => {
       buttonText: "Get Started",
       features: [
         { label: "Everything in Pro", included: true },
-        { label: "Is AI Citing Me?", included: true },
         { label: "Weekly tracking of AI links (30 questions)", included: true },
         { label: "How AI Describes Me on each AI tool we check", included: true },
         { label: "Who AI Recommends on each AI tool we check", included: true },
@@ -498,7 +495,7 @@ export const Pricing = () => {
                 </div>
                 <ul className="space-y-3">
                   {p.features.map((f, j) => (
-                    <li key={j} className={`flex items-center text-sm ${f.included ? 'text-neutral-300' : 'text-neutral-600'}`}>
+                    <li key={j} className={`flex items-center text-sm ${f.included ? 'text-neutral-300' : 'text-neutral-500'}`}>
                       {f.included
                         ? <CheckCircle2 className="w-4 h-4 mr-3 shrink-0" style={{ color: p.accentColor }} />
                         : <Minus className="w-4 h-4 mr-3 shrink-0 text-neutral-700" />

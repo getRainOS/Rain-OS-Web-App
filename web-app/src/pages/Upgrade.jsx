@@ -10,7 +10,7 @@ import styles from './Upgrade.module.css';
 
 const PLANS = [
   {
-    name: 'Trial',
+    name: 'Free',
     price: '$0',
     period: '',
     priceId: PRICE_IDS.FREE,
@@ -24,7 +24,10 @@ const PLANS = [
       { label: 'Basic recommendations', included: true },
       { label: 'Check a Web Page', included: true },
       { label: 'GitHub Code Check', included: true },
-      { label: 'Is AI Citing Me?', included: false },
+      { label: 'Is AI Citing Me? on Gemini', included: true },
+      { label: 'Quick Tools (titles, meta, summarize)', included: true },
+      { label: 'Score History', included: true },
+      { label: 'ChatGPT, Google AI, Perplexity and Claude checks', included: false },
       { label: 'Weekly citation tracking', included: false },
       { label: 'How AI Describes Me', included: false },
       { label: 'Who AI Recommends', included: false },
@@ -35,20 +38,15 @@ const PLANS = [
     price: '$29',
     period: '/ month',
     priceId: PRICE_IDS.PRO,
-    description: 'Everything in Trial, plus the full set of checks for writers, sellers and small businesses.',
+    description: 'Everything in Free, plus the full set of checks for writers, sellers and small businesses.',
     color: 'var(--text)',
     featured: true,
     limit: '200 analyses / month',
     features: [
       { label: '200 analyses / month', included: true },
-      { label: 'Everything in Trial', included: true },
-      { label: 'Check My Writing', included: true },
-      { label: 'Check a Web Page', included: true },
-      { label: 'GitHub Code Check', included: true },
-      { label: 'Is AI Citing Me?', included: true },
+      { label: 'Everything in Free', included: true },
+      { label: 'Is AI Citing Me? on 6 AI tools', included: true },
       { label: 'Weekly citation tracking (10 questions)', included: true },
-      { label: 'Quick Tools (titles, meta, summarize)', included: true },
-      { label: 'Score History', included: true },
       { label: 'How AI Describes Me', included: false },
       { label: 'Who AI Recommends', included: false },
     ],
@@ -64,7 +62,6 @@ const PLANS = [
     features: [
       { label: '500 analyses / month', included: true },
       { label: 'Everything in Pro', included: true },
-      { label: 'Is AI Citing Me?', included: true },
       { label: 'Weekly citation tracking (30 questions)', included: true },
       { label: 'How AI Describes Me', included: true },
       { label: 'Who AI Recommends', included: true },
@@ -113,7 +110,7 @@ export default function Upgrade() {
 
   function getCurrentPlanName() {
     const name = PRICE_TO_PLAN[currentPriceId];
-    return !currentPriceId || !name || name === 'Free' ? 'Trial' : name;
+    return currentPriceId && name ? name : 'Free';
   }
 
   const currentPlan = getCurrentPlanName();
@@ -172,7 +169,7 @@ export default function Upgrade() {
 
       {error && <p className={styles.error}>{error}</p>}
 
-      {!PAYMENTS_OPEN && joined.length === 0 && founder?.placesLeft > 0 && currentPlan === 'Trial' && (
+      {!PAYMENTS_OPEN && joined.length === 0 && founder?.placesLeft > 0 && currentPlan === 'Free' && (
         <p className={styles.note} style={{ textAlign: 'left', marginBottom: 16 }}>
           The first {founder.places} people to ask get Pro free for {founder.days} days. {founder.placesLeft} {founder.placesLeft === 1 ? 'place' : 'places'} left. No card needed.
         </p>
@@ -246,7 +243,7 @@ export default function Upgrade() {
                 {isCurrent ? (
                   <span className={styles.currentBadge}>Current Plan</span>
                 ) : plan.priceId === 'price_1SeCHg3NMjs4uYdguOgkr3SQ' ? (
-                  <span className={styles.currentBadge} style={{ opacity: 0.5 }}>Trial</span>
+                  <span className={styles.currentBadge} style={{ opacity: 0.5 }}>Free</span>
                 ) : !PAYMENTS_OPEN ? (
                   isLower || user?.isDemo ? null : joined.includes(plan.name.toLowerCase()) ? (
                     <span className={styles.currentBadge}>You're on the list</span>

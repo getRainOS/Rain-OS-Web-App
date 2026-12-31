@@ -219,10 +219,10 @@ export default function ProductSellers() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className={`border-t-2 pt-6 ${c.dim ? 'border-white/10' : c.highlight ? 'border-white/40' : 'border-white'}`}
                 >
-                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-300' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-base md:text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-base md:text-lg leading-relaxed text-neutral-400`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
@@ -391,7 +391,7 @@ export default function ProductSellers() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-y border-white/10">
               {[
-                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Pro and Business plans' },
+                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Gemini on Free, all six on Pro' },
                 { Icon: TrendingUp, title: 'Who AI recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
                 { Icon: Search, title: 'How AI describes you', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
               ].map(({ Icon, title, desc, plan }) => (
