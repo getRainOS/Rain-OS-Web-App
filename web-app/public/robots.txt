@@ -13,4 +13,4 @@ Disallow: /auth
 Disallow: /confirm
 Disallow: /api/
 
-Sitemap: https://getrainos.com/sitemap.xml
+Sitemap: https://www.getrainos.com/sitemap.xml

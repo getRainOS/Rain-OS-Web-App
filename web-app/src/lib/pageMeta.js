@@ -3,7 +3,7 @@
 import { BLOG_POSTS, getPostBySlug } from '../data/blogPosts';
 import { TOOL_PAGES } from '../content/toolPages';
 
-export const SITE = 'https://getrainos.com';
+export const SITE = 'https://www.getrainos.com';
 
 export const DEFAULT_META = {
   title: 'rain OS: See how AI answers about your business',
