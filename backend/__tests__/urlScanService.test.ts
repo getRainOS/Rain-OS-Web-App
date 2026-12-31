@@ -665,3 +665,16 @@ describe('scanUrlForTechnicalSignals — estimated score impact on each fix', ()
     expect(r.recommendations.every((x) => typeof x.scoreImpact === 'number')).toBe(true);
   });
 });
+
+import { hasVisibleDate } from '../services/urlScanService';
+describe('hasVisibleDate', () => {
+  it('finds common date formats next to updated/published', () => {
+    expect(hasVisibleDate('Last updated March 12, 2026 by the team')).toBe(true);
+    expect(hasVisibleDate('Published: 2026-03-12')).toBe(true);
+    expect(hasVisibleDate('Updated 12 Mar 2026')).toBe(true);
+  });
+  it('ignores dates without a label, and labels without a date', () => {
+    expect(hasVisibleDate('Founded in 2012. We serve Austin.')).toBe(false);
+    expect(hasVisibleDate('Recently updated our menu')).toBe(false);
+  });
+});
