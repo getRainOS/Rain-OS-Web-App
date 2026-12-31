@@ -120,6 +120,18 @@ return res.status(status).json(body as ApiError);
 // Content Optimizer's "Quick Tools" panel. Kept separate from
 // handleAnalyze, which always runs the full multi-pillar scoring pass
 // and was never meant to serve these.
+// Quick Tools don't use up analyses, so this caps what one account can cost in a
+// day. In memory is enough: a restart resetting it early is harmless.
+const QUICK_TOOL_DAILY_LIMIT = 40;
+const quickToolUses = new Map<string, number[]>();
+export function takeQuickToolSlot(userId: string, now = Date.now()): boolean {
+const recent = (quickToolUses.get(userId) || []).filter(t => now - t < 24 * 60 * 60 * 1000);
+const ok = recent.length < QUICK_TOOL_DAILY_LIMIT;
+if (ok) recent.push(now);
+quickToolUses.set(userId, recent);
+return ok;
+}
+
 export async function handleQuickTool(req: express.Request, res: express.Response) {
 const apiKey = getApiKey(req);
 if (!apiKey) {
@@ -137,6 +149,9 @@ const { action, content } = req.body as { action?: string; content?: string };
 const safeContent = typeof content === 'string' ? content.slice(0, 12000) : '';
 if (!safeContent.trim()) {
 return res.status(400).json({ error: 'bad_request', message: 'content is required' } as ApiError);
+}
+if (!takeQuickToolSlot(user.id)) {
+return res.status(429).json({ error: 'rate_limit_exceeded', message: 'You have used Quick Tools 40 times today. Try again tomorrow.' } as ApiError);
 }
 
 try {
