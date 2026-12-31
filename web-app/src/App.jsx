@@ -7,24 +7,7 @@ import { isDemo, startDemo, exitDemo } from './lib/demo.js';
 import { AppContext } from './context/AppContext.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import Layout from './components/Layout.jsx';
-import Report from './pages/Report.jsx';
-import AdminUsage from './pages/AdminUsage.jsx';
 import { LANES } from './lib/lanes.js';
-import Dashboard from './pages/Dashboard.jsx';
-import ContentAnalyzer from './pages/ContentAnalyzer.jsx';
-import UrlScanner from './pages/UrlScanner.jsx';
-import RepoAnalysis from './pages/RepoAnalysis.jsx';
-import CitationMonitor from './pages/CitationMonitor.jsx';
-import Questions from './pages/Questions.jsx';
-import Opportunities from './pages/Opportunities.jsx';
-import ImproveQuestion from './pages/ImproveQuestion.jsx';
-import FullCheck from './pages/FullCheck.jsx';
-import BrandVisibility from './pages/BrandVisibility.jsx';
-import ShareOfVoice from './pages/ShareOfVoice.jsx';
-import History from './pages/History.jsx';
-import ProductFacts from './pages/ProductFacts.jsx';
-import Upgrade from './pages/Upgrade.jsx';
-import Settings from './pages/Settings.jsx';
 import ConfirmEmail from './pages/ConfirmEmail.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { nextPathAfterAuth } from './lib/pendingScan.js';
@@ -32,6 +15,25 @@ import VisitCounter from './components/VisitCounter.jsx';
 import { getSource } from './lib/visits.js';
 import RouteMeta from './components/RouteMeta.jsx';
 import LandingWrapper from './components/LandingWrapper.jsx';
+
+// Loaded when first opened, so visitors to the public site don't download the app.
+const Report = lazyWithRetry(() => import('./pages/Report.jsx'));
+const AdminUsage = lazyWithRetry(() => import('./pages/AdminUsage.jsx'));
+const Dashboard = lazyWithRetry(() => import('./pages/Dashboard.jsx'));
+const ContentAnalyzer = lazyWithRetry(() => import('./pages/ContentAnalyzer.jsx'));
+const UrlScanner = lazyWithRetry(() => import('./pages/UrlScanner.jsx'));
+const RepoAnalysis = lazyWithRetry(() => import('./pages/RepoAnalysis.jsx'));
+const CitationMonitor = lazyWithRetry(() => import('./pages/CitationMonitor.jsx'));
+const Questions = lazyWithRetry(() => import('./pages/Questions.jsx'));
+const Opportunities = lazyWithRetry(() => import('./pages/Opportunities.jsx'));
+const ImproveQuestion = lazyWithRetry(() => import('./pages/ImproveQuestion.jsx'));
+const FullCheck = lazyWithRetry(() => import('./pages/FullCheck.jsx'));
+const BrandVisibility = lazyWithRetry(() => import('./pages/BrandVisibility.jsx'));
+const ShareOfVoice = lazyWithRetry(() => import('./pages/ShareOfVoice.jsx'));
+const History = lazyWithRetry(() => import('./pages/History.jsx'));
+const ProductFacts = lazyWithRetry(() => import('./pages/ProductFacts.jsx'));
+const Upgrade = lazyWithRetry(() => import('./pages/Upgrade.jsx'));
+const Settings = lazyWithRetry(() => import('./pages/Settings.jsx'));
 
 const Home = lazyWithRetry(() => import('./pages/Home.tsx'));
 const LocalBusinessPage = lazyWithRetry(() => import('./pages/LocalBusinessPage.tsx'));
@@ -300,6 +302,7 @@ function AppRoutes({ apiKey, onAuth }) {
 
   return (
     <Layout>
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/demo" element={<DemoStart />} />
@@ -325,7 +328,7 @@ function AppRoutes({ apiKey, onAuth }) {
         <Route path="/upgrade" element={<Upgrade />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/local-business" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/ai-check" element={<LandingWrapper light><Suspense fallback={null}><AiCheckPage /></Suspense></LandingWrapper>} />
+        <Route path="/ai-check" element={<LandingWrapper light><AiCheckPage /></LandingWrapper>} />
         <Route path="/content-writers" element={<LandingWrapper><ContentWriters /></LandingWrapper>} />
         <Route path="/pricing" element={<LandingWrapper><PricingPage /></LandingWrapper>} />
         <Route path="/product-sellers" element={<LandingWrapper><ProductSellers /></LandingWrapper>} />
@@ -336,8 +339,13 @@ function AppRoutes({ apiKey, onAuth }) {
           <Route path="/trust" element={<LandingWrapper><TrustPage /></LandingWrapper>} />
         <Route path="/terms" element={<LandingWrapper><TermsOfService /></LandingWrapper>} />
         <Route path="/support" element={<LandingWrapper><SupportPage /></LandingWrapper>} />
+        <Route path="/blog" element={<LandingWrapper><BlogIndex /></LandingWrapper>} />
+        <Route path="/blog/:slug" element={<LandingWrapper><BlogPost /></LandingWrapper>} />
+        <Route path="/ai-readability" element={<LandingWrapper><AIReadabilityPage /></LandingWrapper>} />
+        <Route path="/how-we-score" element={<LandingWrapper><HowWeScorePage /></LandingWrapper>} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
+      </Suspense>
     </Layout>
   );
 }
