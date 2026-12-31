@@ -39,7 +39,7 @@ const CONTROLS = [
   'Export your history as CSV, or print a full report, at any time.',
   'Disconnect GitHub from Settings, which deletes the stored token.',
   'Turn off citation alert emails in Settings.',
-  'Delete your account yourself from Settings. It cancels any paid plan and deletes your account and everything saved in it straight away.',
+  'Delete your account yourself from Settings. It cancels any paid plan and deletes your account and everything saved in it straight away. We keep only a one-way code, for up to a year, that shows how much of the free offer was used.',
 ];
 
 const NOT_YET = [

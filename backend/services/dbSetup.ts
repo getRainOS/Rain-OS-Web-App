@@ -416,6 +416,20 @@ export const MIGRATIONS: Migration[] = [
       'users', 'citation_checks', 'content_analyses', 'sov_checks', 'brand_visibility_checks', 'oauth_states',
     ].map(table => `ALTER TABLE IF EXISTS ${table} ENABLE ROW LEVEL SECURITY`),
   },
+  {
+    // What a deleted account already used of the free offer, so deleting it and
+    // coming back doesn't start the offer over. The email is a one-way code.
+    id: '010_past_accounts',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS past_accounts (
+        email_code TEXT PRIMARY KEY,
+        analyses_used INTEGER NOT NULL DEFAULT 0,
+        had_founder_month BOOLEAN NOT NULL DEFAULT FALSE,
+        deleted_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )`,
+      'ALTER TABLE past_accounts ENABLE ROW LEVEL SECURITY',
+    ],
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.

@@ -56,6 +56,7 @@ const sections = [
       'Your analysis history (scores, pillar breakdowns, timestamps) is retained for as long as your account exists so you can review progress over time.',
       'Text pasted into Content Optimizer is kept with its analysis until you delete the analysis or your account. Repository files fetched for Repo Analysis are not kept.',
       'You can delete your account and all associated data at any time from Settings, or by emailing support@getrainos.com, in which case we complete deletion within 30 days.',
+      'After deletion we keep one thing for up to a year: how much of the free offer was used, stored against a one-way code made from your email. It stops the free offer being claimed again and again. The code cannot be turned back into your email address.',
     ],
   },
   {

@@ -4,7 +4,7 @@
 // Fix: Import Buffer to make it available in this module.
 import { Buffer } from 'buffer';
 import type { User, SubscriptionStatus, PillarRecommendation, CitedSource } from '../types';
-import { randomBytes, createHash, createCipheriv, createDecipheriv } from 'crypto';
+import { createHmac, randomBytes, createHash, createCipheriv, createDecipheriv } from 'crypto';
 import { hashPassword } from './passwords';
 import { pool } from './db';
 import { isAdminEmail, STAFF_USAGE_LIMIT } from './planLimits';
@@ -197,6 +197,12 @@ export const findUserByConfirmationToken = async (hashedToken: string): Promise<
     return res.rows[0] ? mapRowToUser(res.rows[0]) : null;
 };
 
+const FREE_ANALYSES = 5;
+
+// A one-way code for an email, so a returning person can be recognised without
+// keeping their address.
+export const emailCode = (email: string) => createHmac('sha256', secretKey).update(`past-account:${email.toLowerCase()}`).digest('hex');
+
 export const createUser = async (
     email: string,
     password?: string,
@@ -225,8 +231,10 @@ export const createUser = async (
         subscriptionStatus: 'active',
         emailConfirmed,
         confirmationToken,
-        usage: { count: 0, limit: 5 },
+        usage: { count: 0, limit: FREE_ANALYSES },
     };
+    const past = await pool.query('SELECT analyses_used FROM past_accounts WHERE email_code = $1', [emailCode(email)]);
+    if (past.rows[0]) newUser.usage.count = past.rows[0].analyses_used;
     if (password) {
         newUser.hashedPassword = hashPassword(password);
     }
@@ -1012,6 +1020,18 @@ export const deleteUserAccount = async (userId: string): Promise<void> => {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    // Kept for a year: only what they used of the free offer, against a code made
+    // from their email that can't be turned back into it.
+    const row = (await client.query(
+      `SELECT email, LEAST((usage->>'count')::int, $2::int) AS used, EXISTS (SELECT 1 FROM founder_months WHERE user_id = $1) AS founder
+       FROM users WHERE id = $1`, [userId, FREE_ANALYSES])).rows[0];
+    if (row && (row.used > 0 || row.founder)) {
+      await client.query(
+        `INSERT INTO past_accounts (email_code, analyses_used, had_founder_month) VALUES ($1, $2, $3)
+         ON CONFLICT (email_code) DO UPDATE SET analyses_used = GREATEST(past_accounts.analyses_used, EXCLUDED.analyses_used),
+           had_founder_month = past_accounts.had_founder_month OR EXCLUDED.had_founder_month, deleted_at = NOW()`,
+        [emailCode(row.email), row.founder ? FREE_ANALYSES : row.used, row.founder]);
+    }
     await client.query('DELETE FROM oauth_states WHERE user_id = $1', [userId]);
     await client.query('DELETE FROM users WHERE id = $1', [userId]);
     await client.query('COMMIT');

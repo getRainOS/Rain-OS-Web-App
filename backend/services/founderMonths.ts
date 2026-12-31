@@ -1,6 +1,7 @@
 // services/founderMonths.ts — a free month of Pro for the first people who ask
 // for early access. It starts by itself and ends by itself.
 import { pool } from './db';
+import { emailCode } from './dbService';
 
 export const FOUNDER_PLACES = 20;
 export const FOUNDER_DAYS = 30;
@@ -16,6 +17,9 @@ export async function grantFounderMonth(userId: string): Promise<boolean> {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
+    const email = (await client.query('SELECT email FROM users WHERE id = $1', [userId])).rows[0]?.email;
+    const hadOne = email && (await client.query('SELECT 1 FROM past_accounts WHERE email_code = $1 AND had_founder_month', [emailCode(email)])).rowCount;
+    if (!email || hadOne) { await client.query('ROLLBACK'); return false; }
     // One at a time, so two people can't take the last place together.
     await client.query('SELECT pg_advisory_xact_lock($1)', [PLACES_LOCK_KEY]);
     const given = await client.query(
@@ -68,6 +72,7 @@ export async function endFounderMonths(): Promise<number> {
      WHERE id IN (SELECT user_id FROM over)`,
     [FREE_LIMIT]
   );
+  await pool.query("DELETE FROM past_accounts WHERE deleted_at < NOW() - INTERVAL '1 year'");
   if (res.rowCount) console.log(`[founders] ended ${res.rowCount} free month(s)`);
   return res.rowCount ?? 0;
 }
