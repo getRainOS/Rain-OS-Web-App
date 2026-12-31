@@ -346,6 +346,22 @@ export const MIGRATIONS: Migration[] = [
       'DROP TABLE IF EXISTS ai_content_profiles',
     ],
   },
+  {
+    // Daily totals for page visits, free checks and signups by where people
+    // came from. Totals only: nothing here points to a person.
+    id: '005_site_counts',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS site_counts_daily (
+        day DATE NOT NULL,
+        kind TEXT NOT NULL,
+        label TEXT NOT NULL,
+        source TEXT NOT NULL,
+        total INTEGER NOT NULL DEFAULT 0,
+        PRIMARY KEY (day, kind, label, source)
+      )`,
+      'ALTER TABLE site_counts_daily ENABLE ROW LEVEL SECURITY',
+    ],
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.

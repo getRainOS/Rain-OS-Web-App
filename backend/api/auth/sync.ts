@@ -3,6 +3,7 @@ import express from 'express';
 import { createClient } from '@supabase/supabase-js';
 import { findUserByEmail, createUser, updateUser } from '../../services/dbService';
 import { sendWelcomeEmail } from '../../services/emailService';
+import { cleanSource, countSite } from '../../services/siteCounts';
 import type { User, ApiError } from '../../types';
 
 // Initialize Supabase Client
@@ -50,6 +51,7 @@ export default async function handler(req: express.Request, res: express.Respons
         // Create new user. Google already verified this email, so it's confirmed immediately.
         user = await createUser(email, undefined, googleId, { emailConfirmed: true, name: providerName });
         isNewUser = true;
+        countSite('signup', 'account', cleanSource(req.body?.source));
 
       } catch (createError: any) {
         // Handle Race Condition: If user was created by another parallel request

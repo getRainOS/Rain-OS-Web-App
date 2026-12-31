@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Check, X } from 'lucide-react';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { api, getApiKey } from '../api/client.js';
 import { emptyPagePrompt } from '../lib/emptyPageFix.js';
+import { getSource } from '../lib/visits.js';
 import { savePendingScan } from '../lib/pendingScan.js';
 
 const VERDICTS = {
@@ -31,7 +32,7 @@ const FAQ = [
   { q: 'My site looks fine in my browser. Why would it be empty?', a: 'Your browser runs JavaScript and draws the page. Many sites made with AI tools send an empty page first and fill it in afterwards. People see the finished page. A crawler that stops at the first step sees nothing.' },
   { q: 'Does this affect sites built with Lovable or Bolt?', a: "It depends on the host. Lovable says apps created since May 13, 2026 send full pages, and older ones it hosts send AI crawlers a ready-made copy. Bolt offers something similar on paid plans. If you exported your code and host it somewhere else, check it here." },
   { q: 'Will passing get me mentioned by ChatGPT?', a: "No one can promise that. Being readable is the first step: AI can't quote a page it can't read." },
-  { q: 'Do you save my address?', a: "No. We only count how many checks were run and what the result was. If you ask for the full report, your browser remembers the address for a day so you don't have to type it again." },
+  { q: 'Do you save my address?', a: "No. We only keep daily totals of checks, their results and which site visitors came from. If you ask for the full report, your browser remembers the address for a day so you don't have to type it again." },
 ];
 
 function CheckRow({ ok, children }) {
@@ -98,7 +99,6 @@ function Result({ result, onFullReport }) {
 
 export default function AiCheckPage() {
   const navigate = useNavigate();
-  const [params] = useSearchParams();
   const [url, setUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -111,7 +111,7 @@ export default function AiCheckPage() {
     setError('');
     setResult(null);
     try {
-      const { data } = await api.aiCheck(url.trim(), params.get('ref') || undefined);
+      const { data } = await api.aiCheck(url.trim(), getSource());
       setResult(data);
     } catch (err) {
       setError(err.status ? err.message : "We couldn't reach the checker. Please try again.");

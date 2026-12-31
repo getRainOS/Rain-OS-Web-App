@@ -16,6 +16,13 @@ vi.mock('../services/safeFetch', () => ({
 vi.mock('../services/dbService', () => ({ findUserByApiKey: vi.fn(), incrementUsageAndSaveAnalysis: vi.fn() }));
 vi.mock('../services/geminiService', () => ({ analyzeContent: vi.fn() }));
 
+vi.mock('../services/db', () => ({ pool: { query: vi.fn() } }));
+const countSite = vi.fn();
+vi.mock('../services/siteCounts', async () => ({
+  ...(await vi.importActual<typeof import('../services/siteCounts')>('../services/siteCounts')),
+  countSite: (...a: unknown[]) => countSite(...a),
+}));
+
 let app: express.Express;
 beforeAll(async () => {
   const mod = await import('../api/ai-check');
@@ -70,13 +77,12 @@ describe('POST /api/public/ai-check', () => {
     expect((await check({ url: 'https://e.test/x.pdf' })).body.error).toBe('not_a_page');
   });
 
-  it('logs the result and source, never the address', async () => {
-    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+  it('counts the result and source, never the address', async () => {
+    countSite.mockClear();
     pages['https://f.test'] = { body: SHELL };
-    await check({ url: 'f.test', ref: 'reddit' });
-    await check({ url: 'f.test', ref: 'bad ref\n!' });
-    expect(log.mock.calls.map(c => c[0])).toEqual(['ai-check verdict=empty ref=reddit', 'ai-check verdict=empty ref=none']);
-    log.mockRestore();
+    await check({ url: 'f.test', source: 'Reddit' });
+    await check({ url: 'f.test', source: 'bad source\n!' });
+    expect(countSite.mock.calls).toEqual([['check', 'empty', 'reddit'], ['check', 'empty', 'direct']]);
   });
 
   it('limits repeated checks from one visitor', async () => {

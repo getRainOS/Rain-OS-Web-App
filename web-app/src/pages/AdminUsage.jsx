@@ -63,6 +63,7 @@ export default function AdminUsage() {
         The allowance and price are the published figures for Gemini 2.5 grounding as we last checked them. Google bills by its own day
         boundary and can change prices, so treat the cost as an estimate and confirm it in Google Cloud billing. Content scoring does not use Google Search and is not counted here.
       </p>
+      <Traffic />
       <TestAccountReset />
     </div>
   );
@@ -141,6 +142,38 @@ function TestAccountReset() {
             <button type="button" className="btn btn-secondary" disabled={busy || job?.running} onClick={retry} title="Runs only the ones without an analysis. Nothing is deleted.">
               Retry failed
             </button>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
+// Staff-only: where visitors, free checks and signups came from.
+function Traffic() {
+  const [data, setData] = useState(null);
+  const [error, setError] = useState('');
+  useEffect(() => { api.traffic().then(({ data }) => setData(data)).catch(err => setError(err.message || 'Could not load visitors.')); }, []);
+
+  return (
+    <section style={{ marginTop: 32 }}>
+      <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Visitors (30 days)</h2>
+      <p className={styles.note}>Daily totals by where people came from. Page views, not unique people. Signed-in visits are not counted.</p>
+      {error && <p className={styles.note}>{error}</p>}
+      {data && data.sources.length === 0 && <p className={styles.note}>Nothing counted yet.</p>}
+      {data && data.sources.length > 0 && (
+        <>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead><tr><th>Source</th><th>Page views</th><th>Free checks</th><th>Signups</th></tr></thead>
+              <tbody>{data.sources.map(s => <tr key={s.source}><td>{s.source}</td><td>{s.visits}</td><td>{s.checks}</td><td>{s.signups}</td></tr>)}</tbody>
+            </table>
+          </div>
+          <div className={styles.tableWrap} style={{ marginTop: 16 }}>
+            <table className={styles.table}>
+              <thead><tr><th>Page</th><th>Page views</th></tr></thead>
+              <tbody>{data.pages.map(p => <tr key={p.path}><td>{p.path}</td><td>{p.visits}</td></tr>)}</tbody>
+            </table>
           </div>
         </>
       )}

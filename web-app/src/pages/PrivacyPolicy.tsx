@@ -2,7 +2,7 @@ import MarketingNav from '@/components/marketing/MarketingNav';
 import { useNavigate } from 'react-router-dom';
 
 import SiteFooter from '@/components/marketing/SiteFooter';
-const LAST_UPDATED = 'October 17, 2026';
+const LAST_UPDATED = 'December 31, 2026';
 
 const sections = [
   {
@@ -14,6 +14,7 @@ const sections = [
       'API key: We issue a unique API key per account, which is stored securely in our database. You are responsible for keeping your key private.',
       'Payment information: Billing is handled entirely by Stripe. We never see or store your full card number. We store your Stripe customer ID and subscription status to manage your plan.',
       'Technical data: We collect standard server logs including IP addresses, request timestamps, and HTTP status codes. These are used for security monitoring and debugging and are not sold or shared.',
+      'Visit counts: We keep daily totals of visits to our public pages, free checks and signups, grouped by the site or link people came from. These totals do not include IP addresses or anything that identifies you. If your browser sends a Global Privacy Control signal, we do not count your visits.',
     ],
   },
   {
@@ -61,6 +62,7 @@ const sections = [
     body: [
       'The web app stores your API key in your browser\'s localStorage for session persistence. This data never leaves your browser except as the Authorization header on API requests.',
       'Your selected solution lane preference is also stored in localStorage.',
+      'Your browser remembers the site or link that first brought you here for up to 30 days, so a signup can be added to that source\'s daily total. If you ask for a full report from the free check, it also remembers the address you entered for one day.',
       'We do not use third-party advertising cookies. We may use minimal first-party session cookies for authentication if you sign in via email/password.',
     ],
   },

@@ -69,7 +69,9 @@ export const api = {
   },
   getAnalysisById: (id) => request('GET', `/api/history/${id}`),
   setAnalysisBrand: (id, brand) => request('POST', `/api/history/${id}/brand`, { brand }),
-  aiCheck: (url, ref) => request('POST', '/api/public/ai-check', { url, ref }),
+  aiCheck: (url, source) => request('POST', '/api/public/ai-check', { url, source }),
+  countVisit: (path, source) => request('POST', '/api/public/visit', { path, source }),
+  traffic: () => request('GET', '/api/admin/traffic'),
   scanUrl: (url, opts = {}) => request('POST', '/api/url-scan', { url, ...opts }),
   citationCheck: ({ name, topic, url, ...rest }) => request('POST', '/api/citation-check', { name, topic, url, ...rest }),
   citationHistory: (params) => {

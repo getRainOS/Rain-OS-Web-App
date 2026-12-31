@@ -8,6 +8,7 @@ import { readWithoutJs } from '../services/urlScanService';
 import { checkAllCrawlers } from '../services/robotsCheck';
 import { assertPublicHttpUrl, safeFetch } from '../services/safeFetch';
 import { fetchFailureMessage } from './url-scan';
+import { cleanSource, countSite } from '../services/siteCounts';
 
 export const aiCheckLimiter = rateLimit({
   windowMs: 10 * 60 * 1000,
@@ -41,8 +42,8 @@ const get = (url: string, ms: number) => safeFetch(url, { signal: AbortSignal.ti
 
 export default async function handler(req: express.Request, res: express.Response) {
   const raw = typeof req.body?.url === 'string' ? req.body.url.trim().slice(0, 2000) : '';
-  // Where the visitor came from (?ref=reddit), kept only as a count in the logs.
-  const ref = typeof req.body?.ref === 'string' && /^[a-z0-9-]{1,30}$/i.test(req.body.ref) ? req.body.ref.toLowerCase() : 'none';
+  // Where the visitor came from (?ref=reddit), kept only as a daily total.
+  const source = cleanSource(req.body?.source);
   if (!raw) return res.status(400).json({ error: 'bad_request', message: 'Enter a web address to check.' });
   const target = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
 
@@ -77,7 +78,7 @@ export default async function handler(req: express.Request, res: express.Respons
   const { text, isEmpty, builderCopy } = readWithoutJs(html, finalUrl);
   const words = text ? text.split(' ').length : 0;
   const verdict = isEmpty ? (builderCopy ? 'unsure' : 'empty') : words < 50 ? 'thin' : 'readable';
-  console.log(`ai-check verdict=${verdict} ref=${ref}`);
+  countSite('check', verdict, source);
 
   return res.status(200).json({
     url: target,

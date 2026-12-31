@@ -28,6 +28,8 @@ import Settings from './pages/Settings.jsx';
 import ConfirmEmail from './pages/ConfirmEmail.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import { nextPathAfterAuth } from './lib/pendingScan.js';
+import VisitCounter from './components/VisitCounter.jsx';
+import { getSource } from './lib/visits.js';
 import RouteMeta from './components/RouteMeta.jsx';
 import LandingWrapper from './components/LandingWrapper.jsx';
 
@@ -59,6 +61,7 @@ async function syncWithBackend(accessToken) {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${accessToken}`,
     },
+    body: JSON.stringify({ source: getSource() }),
   });
   if (!res.ok) throw new Error('Account sync failed');
   return res.json();
@@ -182,6 +185,7 @@ export default function App() {
       <BrowserRouter>
         <ScrollToTop />
         <RouteMeta />
+        <VisitCounter />
         <AppRoutes apiKey={apiKey} onAuth={onAuth} onLogout={onLogout} refreshUser={refreshUser} />
       </BrowserRouter>
     </AppContext.Provider>

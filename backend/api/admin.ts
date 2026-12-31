@@ -42,7 +42,7 @@ export async function groundingUsageHandler(req: express.Request, res: express.R
 // ─── Test account reset (staff only; acts on the staff account only) ───────
 import { previewReset, startReset, startRetry, job as resetJob, TEST_EMAIL } from '../services/testAccountSeed';
 
-async function staff(req: express.Request, res: express.Response) {
+export async function staff(req: express.Request, res: express.Response) {
   const h = req.headers.authorization;
   const apiKey = (Array.isArray(h) ? h[0] : h)?.split(' ')[1];
   const user = apiKey ? await findUserByApiKey(apiKey) : null;

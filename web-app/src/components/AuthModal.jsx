@@ -1,3 +1,4 @@
+import { getSource } from '../lib/visits.js';
 import Logo from './Logo.tsx';
 import { useState } from 'react';
 import { supabase } from '../lib/supabase.js';
@@ -13,6 +14,7 @@ async function syncWithBackend(accessToken) {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${accessToken}`,
     },
+    body: JSON.stringify({ source: getSource() }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

@@ -28,7 +28,7 @@ describe('the free AI check page', () => {
 
   it('shows an empty page result with a fix prompt, and passes on where the visitor came from', async () => {
     await run({ verdict: 'empty' });
-    expect(api.aiCheck).toHaveBeenCalledWith('acme.com', 'reddit');
+    expect(api.aiCheck).toHaveBeenCalledWith('acme.com', 'direct');
     expect(screen.getByRole('button', { name: 'Copy fix prompt' })).toBeTruthy();
   });
 
