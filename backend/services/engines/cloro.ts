@@ -4,6 +4,7 @@
 //   POST https://api.cloro.dev/v1/monitor/<engine>  { prompt, country, state? }
 //   → { success, result: { text, sources: [{ position, label, url }], entities } }
 //   credits in the X-Credits-Charged response header.
+import { recordProviderCall } from '../providerUsage';
 import { extractDomain, findCitedSourceIndex, buildSummary, type CitationCheckResult, type CitationSource } from '../citationCheckService';
 import { matchableDomain } from '../sharedPlatforms';
 import { buildAnswerExcerpt } from '../textExcerpt';
@@ -80,6 +81,7 @@ async function cloroRequest(engine: string, prompt: string, key: string, opts: {
         body,
         signal: ctrl.signal,
       });
+      if (res.status !== 429) recordProviderCall('cloro');
       if (res.status !== 429 || attempt >= 4) break;
       await new Promise(r => setTimeout(r, 5000 * 2 ** attempt));
     }

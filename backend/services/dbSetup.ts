@@ -389,6 +389,21 @@ export const MIGRATIONS: Migration[] = [
       'ALTER TABLE founder_months ENABLE ROW LEVEL SECURITY',
     ],
   },
+  {
+    // Calls a day to each outside service we pay for, for the usage alert.
+    id: '008_provider_calls',
+    statements: [
+      `CREATE TABLE IF NOT EXISTS provider_calls_daily (
+        day DATE NOT NULL,
+        provider TEXT NOT NULL,
+        calls INTEGER NOT NULL DEFAULT 0,
+        cost_usd NUMERIC NOT NULL DEFAULT 0,
+        alert_level SMALLINT NOT NULL DEFAULT 0,
+        PRIMARY KEY (day, provider)
+      )`,
+      'ALTER TABLE provider_calls_daily ENABLE ROW LEVEL SECURITY',
+    ],
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.

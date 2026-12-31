@@ -8,6 +8,7 @@
 // UNVERIFIED like the rest of the DataForSEO adapter: built from the documented
 // API and tested on sample responses (__tests__/fixtures/dataforseo/). It runs
 // only when DATAFORSEO_VERIFIED=true.
+import { recordProviderCall } from './providerUsage';
 import { US_STATE_NAMES } from './engines/location';
 import { EngineError } from './engines/engineError';
 import { extractDomain } from './citationCheckService';
@@ -145,6 +146,8 @@ export async function dfs(method: 'GET' | 'POST', path: string, body?: unknown, 
       signal: ctrl.signal,
     });
     const json: any = await res.json().catch(() => ({}));
+    // Reading back a finished task is free; asking for one is not.
+    if (method === 'POST') recordProviderCall('dataforseo', typeof json?.cost === 'number' ? json.cost : null);
     if (!res.ok || json?.status_code !== 20000) {
       console.error(`[dataforseo] ${path} failed:`, json?.status_code, json?.status_message);
       throw new EngineError('Google listing data is temporarily unavailable. Try again later.', 503, 'engine_unavailable');

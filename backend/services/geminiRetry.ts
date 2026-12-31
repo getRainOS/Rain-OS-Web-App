@@ -1,6 +1,7 @@
 // services/geminiRetry.ts — retries Gemini calls that fail for transient
 // reasons (429 rate limit, 503 "high demand", timeouts) with a short backoff,
 // so one busy moment on Google's side doesn't fail the user's check.
+import { recordProviderCall } from './providerUsage';
 import type { GenerativeModel } from '@google/generative-ai';
 
 export async function generateContentWithRetry(
@@ -11,6 +12,7 @@ export async function generateContentWithRetry(
 ) {
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     try {
+      recordProviderCall('gemini');
       return await Promise.race([
         model.generateContent(request),
         new Promise<never>((_, reject) =>

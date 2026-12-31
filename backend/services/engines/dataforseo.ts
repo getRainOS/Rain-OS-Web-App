@@ -11,6 +11,7 @@
 //   Perplexity    POST /v3/ai_optimization/perplexity/llm_responses/live
 //   Claude        POST /v3/ai_optimization/claude/llm_responses/live
 // Auth is HTTP Basic with the account login and API password.
+import { recordProviderCall } from '../providerUsage';
 import { extractDomain, findCitedSourceIndex, buildSummary, type CitationCheckResult, type CitationSource } from '../citationCheckService';
 import { matchableDomain } from '../sharedPlatforms';
 import { buildAnswerExcerpt } from '../textExcerpt';
@@ -132,6 +133,7 @@ export async function dataforseoAnswer(
       signal: ctrl.signal,
     });
     const json: any = await res.json().catch(() => ({}));
+    recordProviderCall('dataforseo', typeof json?.cost === 'number' ? json.cost : null);
     const taskStatus = json?.tasks?.[0]?.status_code;
     if (!res.ok || json?.status_code !== 20000 || (taskStatus && taskStatus !== 20000)) {
       const msg = json?.tasks?.[0]?.status_message || json?.status_message || `Request failed (${res.status})`;

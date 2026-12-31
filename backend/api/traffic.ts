@@ -2,6 +2,7 @@
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import { staff } from './admin';
+import { providerTotals } from '../services/providerUsage';
 import { waitlist } from '../services/planInterest';
 import { cleanSource, countSite, summarize, trafficRows } from '../services/siteCounts';
 
@@ -19,7 +20,7 @@ export function visitHandler(req: express.Request, res: express.Response) {
 export async function trafficHandler(req: express.Request, res: express.Response) {
   try {
     if (!(await staff(req, res))) return;
-    return res.status(200).json({ success: true, days: DAYS, ...summarize(await trafficRows(DAYS)), waitlist: await waitlist() });
+    return res.status(200).json({ success: true, days: DAYS, ...summarize(await trafficRows(DAYS)), waitlist: await waitlist(), providers: await providerTotals() });
   } catch (err) {
     console.error('Reading traffic failed:', err);
     return res.status(500).json({ error: 'internal_server_error', message: 'Could not read the totals.' });

@@ -160,6 +160,14 @@ function Traffic() {
       <h2 style={{ fontSize: 18, margin: '0 0 4px' }}>Visitors (30 days)</h2>
       <p className={styles.note}>Daily totals by where people came from. Page views, not unique people. Signed-in visits are not counted.</p>
       {error && <p className={styles.note}>{error}</p>}
+      {data?.providers?.length > 0 && (
+        <div className={styles.tableWrap} style={{ marginBottom: 16 }}>
+          <table className={styles.table}>
+            <thead><tr><th>Paid service</th><th>Calls today (UTC)</th><th>Calls, 30 days</th><th>Reported cost, 30 days</th></tr></thead>
+            <tbody>{data.providers.map(p => <tr key={p.provider}><td>{p.name}</td><td>{p.today}</td><td>{p.month}</td><td>{p.cost > 0 ? `$${p.cost.toFixed(2)}` : 'See its own dashboard'}</td></tr>)}</tbody>
+          </table>
+        </div>
+      )}
       {data?.waitlist?.length > 0 && (
         <div className={styles.tableWrap} style={{ marginBottom: 16 }}>
           <table className={styles.table}>
