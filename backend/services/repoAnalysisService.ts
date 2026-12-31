@@ -12,6 +12,7 @@ const LLMS_TXT_MIN_CONTENT_LENGTH = 40;
 
 export type DetectedFramework =
   | 'Next.js' | 'Nuxt' | 'SvelteKit' | 'Remix' | 'Astro'
+  | 'TanStack Start' | 'React Router'
   | 'React (SPA)' | 'Vue (SPA)' | 'Angular' | 'Svelte' | 'Unknown';
 
 export interface RepoSignals {
@@ -132,17 +133,47 @@ interface GitHubContentsItem {
 
 const GH_API = 'https://api.github.com';
 
+/** GitHub refused or failed. Never score a repo from answers we didn't get. */
+export class GithubError extends Error {
+  constructor(public status: number) { super(`GitHub answered ${status}`); }
+}
+
+// Null only when GitHub says the file isn't there. Anything else stops the scan.
 async function ghFetch<T>(path: string, token: string): Promise<T | null> {
-  const res = await fetch(`${GH_API}${path}`, {
-    headers: {
-      'Authorization': `Bearer ${token}`,
-      'Accept': 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-    },
-    signal: AbortSignal.timeout(8000),
-  });
-  if (!res.ok) return null;
-  return res.json() as Promise<T>;
+  for (let attempt = 0; ; attempt++) {
+    let status = 0;
+    try {
+      const res = await fetch(`${GH_API}${path}`, {
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (res.ok) return await res.json() as T;
+      status = res.status;
+    } catch { /* timed out or no connection: status stays 0 */ }
+    if (status === 404) return null;
+    if (attempt === 0 && (status === 0 || status >= 500)) continue;
+    throw new GithubError(status);
+  }
+}
+
+// Reads one file, or null when the repo doesn't have it.
+type ReadFile = (path: string) => Promise<string | null>;
+
+// The folder that holds the website: '' for the root, or e.g. 'web-app/'.
+const WEB_MARKER = /^(index\.html|public\/index\.html|(src\/)?app\/layout\.[jt]sx?|(src\/)?pages\/_(document|app)\.[jt]sx?|src\/App\.[jt]sx?|(next|nuxt|astro|svelte|vite)\.config\.\w+)$/;
+const SKIP_DIR = /(^|\/)(node_modules|examples?|templates?|fixtures|tests?|__tests__|e2e|dist|build|vendor)\//;
+export function findWebRoot(paths: string[]): string {
+  if (paths.some(p => WEB_MARKER.test(p))) return '';
+  const dirs = paths
+    .filter(p => p.endsWith('/package.json') && !SKIP_DIR.test(p))
+    .map(p => p.slice(0, -'package.json'.length))
+    .filter(dir => paths.some(p => p.startsWith(dir) && WEB_MARKER.test(p.slice(dir.length))));
+  const likely = (d: string) => (/(web|site|front|client|www|app)/i.test(d) ? 0 : 1);
+  return dirs.sort((a, b) => a.split('/').length - b.split('/').length || likely(a) - likely(b) || a.localeCompare(b))[0] ?? '';
 }
 
 interface RepoMetadata {
@@ -257,55 +288,30 @@ export function looksLikeWebsite(input: {
 /** Install commands across languages and package managers. */
 export const INSTALL_RE = /\b(npm (install|i)|yarn add|pnpm add|bun add|npx |pip3? install|pipx install|poetry add|uv (add|pip install)|conda install|cargo (add|install)|go (get|install)|gem install|bundle add|composer require|dotnet add|nuget install|mvn |gradle|<dependency>|swift package|\.package\(url|(flutter|dart) pub add|mix deps|install\.packages|brew install|apt(-get)? install|docker (run|pull)|curl .*\| *(sh|bash))/i;
 
-async function fetchManifest(owner: string, repo: string, token: string): Promise<{ file: string; content: string } | null> {
+async function fetchManifest(read: ReadFile, rootFiles: string[]): Promise<{ file: string; content: string } | null> {
   const fixed = MANIFEST_FILES.filter(f => !f.startsWith('*'));
-  const contents = await Promise.all(fixed.map(f => fetchFileContent(owner, repo, f, token).catch(() => null)));
+  const contents = await Promise.all(fixed.map(read));
   const i = contents.findIndex(c => c !== null);
   if (i >= 0) return { file: fixed[i], content: contents[i]! };
   // Wildcard manifests (*.gemspec, *.csproj): look in the root listing.
-  const root = await ghFetch<GitHubContentsItem[]>(`/repos/${owner}/${repo}/contents/`, token).catch(() => null);
-  const hit = Array.isArray(root) ? root.find(f => /\.(gemspec|csproj)$/i.test(f.name ?? ''))?.name : undefined;
-  if (!hit) return null;
-  const content = await fetchFileContent(owner, repo, hit, token).catch(() => null);
-  return content ? { file: hit.endsWith('.gemspec') ? '*.gemspec' : '*.csproj', content } : null;
+  const hit = rootFiles.find(f => /\.(gemspec|csproj)$/i.test(f));
+  const content = hit ? await read(hit) : null;
+  return hit && content ? { file: hit.endsWith('.gemspec') ? '*.gemspec' : '*.csproj', content } : null;
 }
 
 async function fetchFileContent(owner: string, repo: string, path: string, token: string): Promise<string | null> {
-  const data = await ghFetch<GitHubContentsItem>(`/repos/${owner}/${repo}/contents/${path}`, token);
+  const data = await ghFetch<GitHubContentsItem>(`/repos/${owner}/${repo}/contents/${path.split('/').map(encodeURIComponent).join('/')}`, token);
   if (!data || data.encoding !== 'base64' || !data.content) return null;
   return Buffer.from(data.content.replace(/\n/g, ''), 'base64').toString('utf-8');
 }
 
-/**
- * Try each path in order; return the first non-null content found.
- * Fixes the `promiseA || promiseB` anti-pattern: a Promise is always truthy,
- * so right-hand fallbacks in `||` chains are never executed.
- */
-async function fetchFirstContent(
-  owner: string, repo: string, paths: string[], token: string
-): Promise<string | null> {
+/** The first of these files that exists. */
+async function fetchFirstContent(read: ReadFile, paths: string[]): Promise<string | null> {
   for (const path of paths) {
-    try {
-      const content = await fetchFileContent(owner, repo, path, token);
-      if (content !== null) return content;
-    } catch {}
+    const content = await read(path);
+    if (content !== null) return content;
   }
   return null;
-}
-
-/**
- * Return true if any of the given paths exists in the repo.
- */
-async function anyExists(
-  owner: string, repo: string, paths: string[], token: string
-): Promise<boolean> {
-  for (const path of paths) {
-    try {
-      const data = await ghFetch<GitHubContentsItem | GitHubContentsItem[]>(`/repos/${owner}/${repo}/contents/${path}`, token);
-      if (data !== null && !Array.isArray(data)) return true;
-    } catch {}
-  }
-  return false;
 }
 
 // ─── Framework detection ───────────────────────────────────────────────────
@@ -322,14 +328,20 @@ function detectFramework(pkg: PackageJson | null): { framework: DetectedFramewor
   if (deps['@sveltejs/kit']) return { framework: 'SvelteKit', hasSSR: true, jsRenderingRisk: 'low' };
   if (deps['@remix-run/react'] || deps['@remix-run/node']) return { framework: 'Remix', hasSSR: true, jsRenderingRisk: 'low' };
   if (deps['astro']) return { framework: 'Astro', hasSSR: true, jsRenderingRisk: 'low' };
+  if (deps['@tanstack/react-start'] || deps['@tanstack/start']) return { framework: 'TanStack Start', hasSSR: true, jsRenderingRisk: 'low' };
+  if (deps['@react-router/dev']) return { framework: 'React Router', hasSSR: true, jsRenderingRisk: 'low' };
+
+  // A browser-drawn app that writes its pages to HTML at build time is fine too.
+  const prerenders = /prerender|react-snap|vite-ssg|vite-react-ssg/.test(scriptText)
+    || Object.keys(deps).some(d => /prerender|react-snap|vite-ssg|vite-react-ssg|^vike$/.test(d));
 
   // SPA frameworks without SSR — high JS-rendering risk unless scripts hint at SSR
   if (deps['react'] || deps['react-dom']) {
-    const hasServerEntry = scriptText.includes('server') || scriptText.includes('ssr');
+    const hasServerEntry = prerenders || scriptText.includes('ssr');
     return { framework: 'React (SPA)', hasSSR: hasServerEntry, jsRenderingRisk: hasServerEntry ? 'medium' : 'high' };
   }
   if (deps['vue']) {
-    const hasServerEntry = scriptText.includes('server') || scriptText.includes('ssr');
+    const hasServerEntry = prerenders || scriptText.includes('ssr');
     return { framework: 'Vue (SPA)', hasSSR: hasServerEntry, jsRenderingRisk: hasServerEntry ? 'medium' : 'high' };
   }
   if (deps['@angular/core']) {
@@ -360,15 +372,19 @@ function parseTemplateSignals(content: string): {
   hasCanonical: boolean;
 } {
   const lower = content.toLowerCase();
+  // Next.js App Router sets these in an exported metadata object, not in tags.
+  const nextMeta = /export\s+(const\s+metadata\b|(async\s+)?function\s+generatemetadata\b)/.test(lower);
   return {
     // meta name="description" or <Meta name="description" (Next.js Head)
     hasMetaDescription:
+      (nextMeta && /\bdescription\s*[:,]/.test(lower)) ||
       lower.includes('name="description"') ||
       lower.includes("name='description'") ||
       lower.includes('name={`description`}') ||
       /name=\{['"` ]?description/.test(lower),
     // og: property
     hasOpenGraph:
+      (nextMeta && /\bopengraph\s*:/.test(lower)) ||
       lower.includes('property="og:') ||
       lower.includes("property='og:") ||
       lower.includes('property={`og:'),
@@ -379,6 +395,7 @@ function parseTemplateSignals(content: string): {
       lower.includes('json-ld'),
     // canonical link
     hasCanonical:
+      (nextMeta && /\bcanonical\s*:/.test(lower)) ||
       lower.includes('rel="canonical"') ||
       lower.includes("rel='canonical'") ||
       /rel=\{['"` ]?canonical/.test(lower),
@@ -487,6 +504,15 @@ function scoreRagReadiness(signals: RepoSignals): number {
 
 function buildRecommendations(signals: RepoSignals, owner: string, repo: string): RepoRecommendation[] {
   const recs: RepoRecommendation[] = [];
+
+  // First, because nothing else helps a page that arrives with no text.
+  if (signals.isWebsite && signals.jsRenderingRisk === 'high') {
+    recs.push({
+      issue: 'Pages may arrive empty for AI crawlers',
+      recommendation: `This looks like a ${signals.detectedFramework} app that draws its pages in the browser. Many AI crawlers don't run JavaScript, so they may get a page with no text. Confirm it first: open the live site and choose View Page Source (not Inspect), or run the free check at getrainos.com/ai-check. If Lovable or Bolt hosts it, look at its SEO settings before changing code. To fix it, put the real text of every public page in the HTML the server sends, using pre-rendering at build time or server-side rendering. Give each page its own title and meta description, and leave signed-in pages as they are.`,
+      severity: 'high',
+    });
+  }
 
   if (!signals.hasLlmsTxt || signals.llmsTxtIsThin) {
     recs.push({
@@ -704,81 +730,64 @@ export const __test = { scoreAiReadability, scoreDigitalAuthority, scoreConversi
 // ─── Main export ───────────────────────────────────────────────────────────
 
 export async function analyzeRepo(owner: string, repo: string, token: string): Promise<RepoAnalysisResult> {
-  // ── Fetch all source files in parallel using sequential fallbacks ─────────
+  const repoData = await ghFetch<RepoMetadata>(`/repos/${owner}/${repo}`, token);
+  if (!repoData) throw new GithubError(404);
+
+  // One listing of every file name, so we only ask for files that are there. It
+  // is missing for an empty repo and cut short for a huge one; then we just try.
+  const listing = await ghFetch<{ tree?: { path: string; type: string }[]; truncated?: boolean }>(
+    `/repos/${owner}/${repo}/git/trees/${encodeURIComponent(repoData.default_branch)}?recursive=1`, token,
+  ).catch((err: unknown) => { if (err instanceof GithubError && err.status === 409) return null; throw err; });
+  const paths = (listing?.tree ?? []).filter(f => f.type === 'blob').map(f => f.path);
+  const known = listing?.tree && !listing.truncated ? new Set(paths) : null;
+  const read: ReadFile = async path => (known && !known.has(path) ? null : fetchFileContent(owner, repo, path, token));
+
+  // Many repos keep the website in a folder of its own, such as web/ or apps/site/.
+  const root = findWebRoot(paths);
+  const web = (list: string[]) => list.map(f => root + f);
+  const exists = async (list: string[]) => (known ? list.some(f => known.has(f)) : (await fetchFirstContent(read, list)) !== null);
+
   const [
-    repoData,
-    readme,
-    llmsTxt,
-    robotsTxt,
-    manifest,
-    indexHtml,
-    licenseExists,
-    contributingExists,
-    changelogExists,
-    openApiExists,
-    appFileContent,
-    layoutFileContent,
-    documentFileContent,
+    readme, llmsTxt, robotsTxt, manifest, webPackage, indexHtml,
+    licenseExists, contributingExists, changelogExists, openApiExists,
+    appFileContent, layoutFileContent, documentFileContent,
   ] = await Promise.all([
-    ghFetch<RepoMetadata>(`/repos/${owner}/${repo}`, token),
-
-    // README — try .md then no extension
-    fetchFirstContent(owner, repo, ['README.md', 'readme.md', 'Readme.md', 'README'], token),
-
-    // llms.txt — root only
-    fetchFileContent(owner, repo, 'llms.txt', token).catch(() => null),
-
-    // robots.txt — public/ first, then root
-    fetchFirstContent(owner, repo, ['public/robots.txt', 'robots.txt', 'static/robots.txt'], token),
-
-    // Project manifest in any language — first one found wins
-    fetchManifest(owner, repo, token).catch(() => null),
-
-    // index.html — root then public/
-    fetchFirstContent(owner, repo, ['index.html', 'public/index.html', 'src/index.html'], token),
-
-    // LICENSE — try multiple common filenames
-    anyExists(owner, repo, ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license', 'LICENCE'], token),
-
-    // CONTRIBUTING
-    anyExists(owner, repo, ['CONTRIBUTING.md', 'CONTRIBUTING', '.github/CONTRIBUTING.md'], token),
-
-    // CHANGELOG
-    anyExists(owner, repo, ['CHANGELOG.md', 'CHANGELOG', 'CHANGES.md', 'HISTORY.md'], token),
-
-    // OpenAPI spec
-    anyExists(owner, repo, ['openapi.yaml', 'openapi.json', 'swagger.yaml', 'swagger.json', 'api/openapi.yaml'], token),
-
-    // App entry file — fetch content for template analysis
-    fetchFirstContent(owner, repo, [
+    fetchFirstContent(read, ['README.md', 'readme.md', 'Readme.md', 'README']),
+    fetchFirstContent(read, [...new Set([...web(['public/llms.txt', 'llms.txt']), 'llms.txt'])]),
+    fetchFirstContent(read, web(['public/robots.txt', 'robots.txt', 'static/robots.txt'])),
+    fetchManifest(read, paths.filter(p => !p.includes('/'))),
+    root ? read(`${root}package.json`) : Promise.resolve(null),
+    fetchFirstContent(read, web(['index.html', 'public/index.html', 'src/index.html'])),
+    exists(['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'license', 'LICENCE']),
+    exists(['CONTRIBUTING.md', 'CONTRIBUTING', '.github/CONTRIBUTING.md']),
+    exists(['CHANGELOG.md', 'CHANGELOG', 'CHANGES.md', 'HISTORY.md']),
+    exists(['openapi.yaml', 'openapi.json', 'swagger.yaml', 'swagger.json', 'api/openapi.yaml']),
+    fetchFirstContent(read, web([
       'src/App.tsx', 'src/App.jsx', 'src/app.tsx', 'src/app.jsx',
-      'app/page.tsx', 'app/page.jsx',  // Next.js App Router root page
-    ], token),
-
-    // Layout / _document — fetch content for template analysis
-    fetchFirstContent(owner, repo, [
-      'app/layout.tsx', 'app/layout.jsx',         // Next.js App Router layout
-      'pages/_document.tsx', 'pages/_document.js', // Next.js Pages Router _document
+      'app/page.tsx', 'app/page.jsx', 'src/app/page.tsx', 'src/app/page.jsx', // Next.js App Router
+    ])),
+    fetchFirstContent(read, web([
+      'app/layout.tsx', 'app/layout.jsx', 'src/app/layout.tsx', 'src/app/layout.jsx', // Next.js App Router
+      'pages/_document.tsx', 'pages/_document.js', // Next.js Pages Router
       'src/layouts/default.vue',                   // Nuxt
       'src/layouts/Layout.astro',                  // Astro
       'src/components/Layout.tsx', 'src/components/Layout.jsx',
       'src/Layout.tsx', 'src/Layout.jsx',
-    ], token),
-
-    // pages/_document specifically (Next.js)
-    fetchFirstContent(owner, repo, ['pages/_document.tsx', 'pages/_document.js', 'pages/_document.jsx'], token),
+    ])),
+    fetchFirstContent(read, web(['pages/_document.tsx', 'pages/_document.js', 'pages/_document.jsx'])),
   ]);
 
   // ── Parse package.json ────────────────────────────────────────────────────
   let pkg: PackageJson | null = null;
-  if (manifest?.file === 'package.json') {
-    try { pkg = JSON.parse(manifest.content) as PackageJson; } catch {}
+  const pkgText = webPackage ?? (manifest?.file === 'package.json' ? manifest.content : null);
+  if (pkgText) {
+    try { pkg = JSON.parse(pkgText) as PackageJson; } catch {}
   }
   const info = manifest ? parseManifest(manifest.file, manifest.content) : null;
-  const topics = Array.isArray(repoData?.topics) ? repoData!.topics! : [];
-  const projectDescription = info?.description || repoData?.description || null;
+  const topics = Array.isArray(repoData.topics) ? repoData.topics! : [];
+  const projectDescription = info?.description || repoData.description || null;
   const projectKeywords = (info?.keywords.length ? info.keywords : topics);
-  const manifestFile = info?.file ?? ((repoData?.description || topics.length) ? 'github' : null);
+  const manifestFile = info?.file ?? ((repoData.description || topics.length) ? 'github' : null);
 
   // ── Parse template signals from fetched content ───────────────────────────
   const appSignals = appFileContent ? parseTemplateSignals(appFileContent) : null;
@@ -874,9 +883,9 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     repoUrl: `https://github.com/${owner}/${repo}`,
     owner,
     repo,
-    defaultBranch: repoData?.default_branch || 'main',
-    description: repoData?.description || null,
-    stars: repoData?.stargazers_count || 0,
+    defaultBranch: repoData.default_branch || 'main',
+    description: repoData.description || null,
+    stars: repoData.stargazers_count || 0,
     signals,
     pillarScores,
     overallScore,

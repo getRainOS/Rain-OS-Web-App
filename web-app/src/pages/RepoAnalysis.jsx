@@ -66,7 +66,7 @@ function buildFixPrompt(platform, result, repoUrl) {
     frameworkNote = `\nDetected framework: ${detectedFramework}. `;
     if (['React (SPA)', 'Vue (SPA)', 'Angular', 'Svelte'].includes(detectedFramework)) {
       frameworkNote += 'Since this is a client-side SPA, consider adding prerendering (e.g., Vite-plugin-ssr, Astro, or Next.js SSR) so AI crawlers see content without running JavaScript.';
-    } else if (['Next.js', 'Astro', 'Nuxt', 'SvelteKit', 'Remix'].includes(detectedFramework)) {
+    } else if (['Next.js', 'Astro', 'Nuxt', 'SvelteKit', 'Remix', 'TanStack Start', 'React Router'].includes(detectedFramework)) {
       frameworkNote += 'Good — this framework supports server-side rendering, which helps AI crawlers read your content.';
     }
   }

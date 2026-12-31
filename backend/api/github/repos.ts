@@ -4,7 +4,7 @@
 
 import express from 'express';
 import { findUserByApiKey, getUserGithubToken, disconnectGithub, incrementUsageAndSaveAnalysis } from '../../services/dbService';
-import { analyzeRepo } from '../../services/repoAnalysisService';
+import { analyzeRepo, GithubError } from '../../services/repoAnalysisService';
 import type { ApiError } from '../../types';
 
 // Minimal shape of a GitHub /user/repos entry we care about
@@ -160,8 +160,16 @@ export async function analyzeRepoHandler(req: express.Request, res: express.Resp
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : 'Analysis failed';
     console.error('Repo analysis error:', message);
-    if (message.includes('404') || message.includes('Not Found')) {
+    // Nothing is saved or counted when a scan stops here.
+    const status = err instanceof GithubError ? err.status : null;
+    if (status === 404) {
       return res.status(404).json({ error: 'not_found', message: "We couldn't find that repository, or your GitHub account doesn't have access to it. Double-check the URL, and make sure the repo is public or that your GitHub connection has access to it if it's private." });
+    }
+    if (status === 401) {
+      return res.status(400).json({ error: 'token_invalid', message: 'Your GitHub connection has expired or lost access. Reconnect it in Settings to continue.' });
+    }
+    if (status !== null) {
+      return res.status(502).json({ error: 'github_unavailable', message: "GitHub didn't let us read this repo just now. This didn't use an analysis. Wait a few minutes and try again." });
     }
     return res.status(500).json({ error: 'analysis_failed', message: 'Something went wrong analyzing this repo. Try again in a moment — if it keeps failing, reconnect GitHub in Settings.' });
   }
