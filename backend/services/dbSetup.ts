@@ -404,6 +404,18 @@ export const MIGRATIONS: Migration[] = [
       'ALTER TABLE provider_calls_daily ENABLE ROW LEVEL SECURITY',
     ],
   },
+  {
+    // Supabase lets anyone with the public key read and write tables that don't
+    // have row level security. The server owns these tables, so it is not
+    // affected. Every new table needs this line too (see tableLocks.test.ts).
+    id: '009_lock_public_tables',
+    statements: [
+      'brand_site_links', 'domain_countries', 'grounded_calls_daily', 'product_defaults',
+      'product_facts', 'schema_migrations', 'tracked_queries',
+      // Already on in production, where it was set by hand. Here so a new database gets it too.
+      'users', 'citation_checks', 'content_analyses', 'sov_checks', 'brand_visibility_checks', 'oauth_states',
+    ].map(table => `ALTER TABLE IF EXISTS ${table} ENABLE ROW LEVEL SECURITY`),
+  },
 ];
 
 // Stops two instances from migrating at once when they start together.
