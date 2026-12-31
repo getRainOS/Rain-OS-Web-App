@@ -218,7 +218,7 @@ export default function VibeCoders() {
         >
           <RepoDemo isVisible={repoDemoVisible} />
           <div className="-mt-6 flex flex-col items-center gap-3 px-6 pb-20 text-center">
-            <p className="text-base text-neutral-400">Code on GitHub? Scan the whole repo with a free account.</p>
+            <p className="text-base text-neutral-400">Code on GitHub? Scan the files AI crawlers and assistants look at first. Free account.</p>
             <button
               onClick={() => navigate('/login')}
               className="group flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5"
