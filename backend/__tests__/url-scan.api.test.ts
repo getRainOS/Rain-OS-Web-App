@@ -260,6 +260,18 @@ describe('POST /api/url-scan — happy path', () => {
     });
   });
 
+  it.each(['general', 'product_sellers', 'vibe_coders', 'developers', 'local_business'])('returns and saves the page access checks for the %s lane', async module => {
+    const res = await request(app)
+      .post('/api/url-scan')
+      .set('Authorization', 'Bearer k')
+      .send({ url: 'https://target.test/some/path', module });
+    expect(res.status).toBe(200);
+    expect(res.body.page_access.isJsRendered).toBe(false);
+    const saved = incrementUsageAndSaveAnalysis.mock.calls.at(-1)![1];
+    expect(saved.lane).toBe(module);
+    expect(saved.result_json.page_access.isJsRendered).toBe(false);
+  });
+
   it('returns 200, increments usage, sets X-Usage-Info, and merges Gemini + technical signals', async () => {
     const res = await request(app)
       .post('/api/url-scan')

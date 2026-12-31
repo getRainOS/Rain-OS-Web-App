@@ -225,6 +225,13 @@ function buildCrawlerItems(hasRobotsTxt, aiCrawlerAccess, numeric = false, isJsR
   return items;
 }
 
+// Page scans send these checks as page_access, which is also saved with the
+// analysis. technical_signals covers an answer from an older backend.
+function pageAccessItems(result, numeric = false) {
+  const s = result?.page_access ?? result?.technical_signals;
+  return buildCrawlerItems(s?.hasRobotsTxt, s?.aiCrawlerAccess, numeric, s?.isJsRendered);
+}
+
 /**
  * Build this pillar's pass/fail breakdown. Repo Analysis has no Gemini
  * detail object — it has `result.signals`, so it's resolved from
@@ -276,7 +283,9 @@ function buildSubItems(pillarKey, detailKey, result) {
       { label: 'Publish date', pass: !!a.hasPublishDate },
       { label: 'Organization named', pass: !!a.hasOrganization },
     ] : [];
-    return [...judged, ...measured, ...authorship];
+    // Can AI reach and read the page: known only when a live page was scanned.
+    const access = pillarKey === 'ai_readability' ? pageAccessItems(result) : [];
+    return [...access, ...judged, ...measured, ...authorship];
   }
 
   // AI Readability: prefer the deterministic algorithmic breakdown when the
@@ -293,7 +302,7 @@ function buildSubItems(pillarKey, detailKey, result) {
       return { label: item.label, value: gradedScore(raw, item.threshold, item.higherIsBetter), caption: item.format(raw) };
     });
     return items.concat(
-      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess, true, result?.technical_signals?.isJsRendered)
+      pageAccessItems(result, true)
     );
   }
 
@@ -330,7 +339,7 @@ function buildSubItems(pillarKey, detailKey, result) {
     : [];
   if (pillarKey === 'ai_readability') {
     items = items.concat(
-      buildCrawlerItems(result?.technical_signals?.hasRobotsTxt, result?.technical_signals?.aiCrawlerAccess, false, result?.technical_signals?.isJsRendered)
+      pageAccessItems(result)
     );
   }
   return items;

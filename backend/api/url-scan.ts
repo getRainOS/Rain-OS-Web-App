@@ -219,6 +219,13 @@ export default async function handler(req: express.Request, res: express.Respons
       pillarScores: adjustedPillarScores,
       // flat signals object — kept for isJsRendered check
       technical_signals: scan.signals,
+      // Can AI reach and read the page: shown under AI Readability and kept
+      // with the saved analysis.
+      page_access: {
+        isJsRendered: scan.signals.isJsRendered,
+        hasRobotsTxt: scan.signals.hasRobotsTxt,
+        aiCrawlerAccess: scan.signals.aiCrawlerAccess,
+      },
       // display-ready signals array — rendered in the UI
       signals: scan.displaySignals,
       technical_recommendations: scan.recommendations,
