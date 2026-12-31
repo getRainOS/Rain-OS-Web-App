@@ -30,9 +30,12 @@ export function applyTechnicalAdjustments(base: number, signals: Record<string, 
   // Schema earns full credit only when it carries real facts (price and stock,
   // or address and phone). A bare tag earns half: controlled studies find
   // bare schema alone doesn't lift AI citations.
-  if (signals.hasSchemaMarkup) adj += 2;
-  if (hasRichSchema(signals)) adj += 2;
-  if (signals.hasFaqSchema) adj += 3;
+  // AI tools read the visible page text during retrieval and have not been
+  // shown to use JSON-LD, so schema is a small bonus. The facts themselves are
+  // judged from the visible text (figure density and source links).
+  if (signals.hasSchemaMarkup) adj += 1;
+  if (hasRichSchema(signals)) adj += 1;
+  if (signals.hasFaqSchema) adj += 1; // evidence is correlation only
   if (signals.hasSemanticHtml) adj += 2;
   if (signals.hasMetaDescription) adj += 2;
   if (signals.hasCanonicalTag) adj += 1;
@@ -42,7 +45,8 @@ export function applyTechnicalAdjustments(base: number, signals: Record<string, 
   if (signals.hasLlmsTxt) adj += 1;
   if (signals.hasProperHeadingHierarchy) adj += 2;
   if (signals.hasViewportMeta) adj += 1;
-  if (signals.hasTwitterCards) adj += 1;
+  // Twitter / X cards only shape link previews: no score.
+  if (signals.hasVisibleDate) adj += 1; // AI answers lean towards recently updated pages
   if (signals.isJsRendered) adj -= 8;
   if (!signals.hasMetaDescription) adj -= 3;
   if (!signals.hasSemanticHtml) adj -= 2;

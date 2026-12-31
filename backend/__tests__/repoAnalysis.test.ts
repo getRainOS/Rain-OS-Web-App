@@ -127,7 +127,7 @@ describe('evidence-based weights for websites', () => {
   it('rich schema earns more than bare schema', () => {
     const bare = __test.scoreAiReadability({ ...site, hasSchemaMarkup: true });
     const rich = __test.scoreAiReadability({ ...site, hasSchemaMarkup: true, schemaIsRich: true });
-    expect(rich - bare).toBe(16);
+    expect(rich - bare).toBe(6);
     const issues = __test.buildRecommendations({ ...site, hasSchemaMarkup: true }, 'o', 'r').map(r => r.issue);
     expect(issues).toContain('Schema markup has few real facts');
   });
@@ -135,5 +135,26 @@ describe('evidence-based weights for websites', () => {
     expect(schemaFactCount('<script type="application/ld+json">{"@type":"Product","offers":{"price":"10","availability":"InStock"}}</script>')).toBe(3);
     expect(schemaFactCount('<script type="application/ld+json">{"@type":"Organization","name":"x"}</script>')).toBe(0);
     expect(schemaFactCount('no schema, price: 10')).toBe(0);
+  });
+});
+
+describe('visible facts outweigh markup', () => {
+  const site = { ...base, isWebsite: true, hasRobotsTxt: true };
+  it('specific facts in the README earn more than rich schema', () => {
+    const facts = __test.scoreAiReadability({ ...site, hasSpecificFacts: true }) - __test.scoreAiReadability(site);
+    const schema = __test.scoreAiReadability({ ...site, hasSchemaMarkup: true, schemaIsRich: true }) - __test.scoreAiReadability(site);
+    expect(facts).toBeGreaterThan(schema);
+  });
+  it('Open Graph is worth little; cited sources count', () => {
+    expect(__test.scoreDigitalAuthority({ ...site, hasOpenGraph: true }) - __test.scoreDigitalAuthority(site)).toBe(3);
+    expect(__test.scoreDigitalAuthority({ ...site, readmeHasMultipleExternalLinks: true }) - __test.scoreDigitalAuthority(site)).toBe(7);
+  });
+  it('every pillar still tops out at 100 for a perfect website', () => {
+    const perfect = { ...site, hasLlmsTxt: true, hasSchemaMarkup: true, schemaIsRich: true, hasSpecificFacts: true, templateHasCanonical: true,
+      aiCrawlerAccess: [{ crawler: 'GPTBot', access: 'allowed' }, { crawler: 'ClaudeBot', access: 'allowed' }, { crawler: 'Google-Extended', access: 'allowed' }, { crawler: 'PerplexityBot', access: 'allowed' }],
+      hasOpenGraph: true, readmeHasMultipleExternalLinks: true, hasOpenApiSpec: true, hasMetaDescription: true, indexHtmlHasTitle: true, hasSrcDocumentFile: true };
+    expect(__test.scoreAiReadability(perfect)).toBe(100);
+    expect(__test.scoreDigitalAuthority(perfect)).toBe(100);
+    expect(__test.scoreProductDiscoverability(perfect)).toBe(100);
   });
 });

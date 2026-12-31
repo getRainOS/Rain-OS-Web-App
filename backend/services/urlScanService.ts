@@ -97,6 +97,8 @@ export interface TechnicalSignals {
   wordCount: number;
   isWordCountSufficient: boolean;
   extractedText: string;
+  // A visible 'Updated' or 'Published' date in the page text.
+  hasVisibleDate: boolean;
 }
 
 // Points each fix is worth, from the same weights the scoring uses in the
@@ -120,6 +122,7 @@ export const FIX_PILLAR: Record<string, string> = {
   'JavaScript-rendered content blocking AI crawlers': 'AI Readability',
   'llms.txt is too thin to be useful': 'AI Readability',
   'llms.txt absent': 'AI Readability',
+  'No visible last-updated date': 'Digital Authority',
   'Missing mobile viewport meta tag': 'AI Readability',
   'Page is set to noindex': 'AI Readability',
   'Images missing alt text': 'AI Readability',
@@ -148,8 +151,8 @@ export const FIX_SCORE_POINTS: Record<string, number> = {
   'Missing canonical tag': 1,
   'Open Graph tags missing': 1,
   'Missing mobile viewport meta tag': 1,
-  'Twitter / X card tags missing': 1,
   'Generic anchor text': 1,
+  'No visible last-updated date': 1,
 };
 
 export interface UrlScanRecommendation {
@@ -288,8 +291,8 @@ export function formatSignalsForDisplay(s: TechnicalSignals): DisplaySignal[] {
       label: 'FAQ Schema',
       pass: s.hasFaqSchema,
       detail: s.hasFaqSchema
-        ? 'FAQPage schema found — eligible for AI answer-box extraction.'
-        : 'No FAQPage schema — add one if your page has Q&A content.',
+        ? 'FAQPage schema found. Clear questions and answers in the visible text matter more than the markup.'
+        : 'No FAQPage schema. Optional: visible questions and answers matter more than the markup.',
     },
     {
       label: 'Image Alt Text',
@@ -636,6 +639,7 @@ export async function scanUrlForTechnicalSignals(
   signals.wordCount = Math.min(wordsSplit.length, 8000);
   signals.isWordCountSufficient = signals.wordCount >= 300;
   signals.extractedText = extractedText;
+  signals.hasVisibleDate = hasVisibleDate(extractedText);
 
   // ─── Recommendations with code artifacts ─────────────────────────────────────
   const recs: UrlScanRecommendation[] = [];
@@ -798,6 +802,16 @@ export async function scanUrlForTechnicalSignals(
     });
   }
 
+  if (!signals.hasVisibleDate && signals.wordCount >= 300) {
+    recs.push({
+      issue: 'No visible last-updated date',
+      recommendation: 'Show when the page was published or last updated, and update it when you change the content. AI answers lean slightly towards recently updated pages.',
+      severity: 'low',
+      nonTechnicalFix: 'Add a line such as "Last updated 12 March 2026" near the top or bottom of the page, and change it only when the content changes.',
+      technicalFix: 'Render a visible <time datetime="..."> date for published and last-updated, and keep dateModified in your schema in step with it.',
+    });
+  }
+
   if (!signals.hasLlmsTxt || signals.llmsTxtIsThin) {
     const isThin = signals.hasLlmsTxt && signals.llmsTxtIsThin;
     recs.push({
@@ -823,8 +837,8 @@ export async function scanUrlForTechnicalSignals(
   if (!signals.hasOpenGraphTags) {
     recs.push({
       issue: 'Open Graph tags missing',
-      recommendation: 'Add Open Graph meta tags (og:title, og:description, og:image).',
-      severity: 'medium',
+      recommendation: 'Add Open Graph meta tags (og:title, og:description, og:image) so your link shows a proper preview when shared. They shape previews; they have not been shown to affect AI answers.',
+      severity: 'low',
       artifact: {
         type: 'html',
         content: `<meta property="og:title" content="Your Page Title" />\n<meta property="og:description" content="A compelling description (150-160 characters)." />\n<meta property="og:image" content="${host}/og-image.jpg" />\n<meta property="og:url" content="${pageUrl}" />\n<meta property="og:type" content="website" />`,
@@ -955,4 +969,12 @@ export async function scanUrlForTechnicalSignals(
 
   const scoredRecs = recs.map(r => ({ ...r, pillar: r.pillar ?? FIX_PILLAR[r.issue], scoreImpact: FIX_SCORE_POINTS[r.issue] ?? 0 }));
   return { signals, displaySignals, extractedText, recommendations: scoredRecs, detectedPlatform: platform };
+}
+
+const MONTHS = '(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+/** True when the page text shows when it was published or last updated. */
+export function hasVisibleDate(text: string): boolean {
+  const date = `(?:${MONTHS}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+${MONTHS}\\s+\\d{4}|\\d{4}-\\d{2}-\\d{2}|\\d{1,2}/\\d{1,2}/\\d{2,4})`;
+  const re = new RegExp(`\\b(?:updated|last updated|published|posted|reviewed)\\b[^.\\n]{0,25}?\\b${date}`, 'i');
+  return re.test(text || '');
 }

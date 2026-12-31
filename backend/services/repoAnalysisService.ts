@@ -2,6 +2,7 @@
 // Fetches key source files from a GitHub repo and scores them against
 // the 5 AEO pillars: AI Readability, Digital Authority,
 // Conversion Readiness, Product Discoverability, and Easy to Quote.
+import { computeReadabilityMetrics } from './readability';
 import { checkAllCrawlers, scoreAiCrawlerAccess, type CrawlerStatus } from './robotsCheck';
 
 // Below this many trimmed characters, a committed llms.txt is treated as
@@ -63,6 +64,9 @@ export interface RepoSignals {
   // Schema that carries real facts (price, stock, reviews, address, dates...),
   // not just a bare type. Studies find bare schema alone doesn't lift citations.
   schemaIsRich: boolean;
+  // README carries specific figures (numbers, prices, versions, sizes):
+  // the GEO study found specific facts lift AI visibility.
+  hasSpecificFacts: boolean;
   // Authority
   hasLicense: boolean;
   hasContributing: boolean;
@@ -401,8 +405,11 @@ function scoreAiReadability(signals: RepoSignals): number {
   // Websites: llms.txt has no shown effect on AI search, so it earns little;
   // schema earns most when it carries real facts.
   if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += 5;
-  if (signals.hasSchemaMarkup) score += 6;
-  if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 16;
+  // AI tools read visible text and have not been shown to use JSON-LD, so
+  // most of these points go to specific facts in the text.
+  if (signals.hasSchemaMarkup) score += 4;
+  if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 6;
+  if (signals.hasSpecificFacts) score += 12;
   if (signals.templateHasCanonical) score += 5;
   score += scoreAiCrawlerAccess(signals.hasRobotsTxt, signals.aiCrawlerAccess);
   return Math.min(100, score);
@@ -414,7 +421,9 @@ function scoreDigitalAuthority(signals: RepoSignals): number {
   if (signals.hasContributing) score += 8;
   if (signals.hasChangelog) score += 8;
   if (signals.hasOpenApiSpec) score += 10;
-  if (signals.hasOpenGraph || !signals.isWebsite) score += 10;
+  if (signals.hasOpenGraph || !signals.isWebsite) score += 3;
+  // Linking to sources: the GEO study found citing sources lifts AI visibility.
+  if (signals.readmeHasMultipleExternalLinks) score += 7;
   if (signals.hasReadme && signals.readmeWordCount > 300) score += 8;
   if (signals.packageHasKeywords) score += 8;
   if (signals.templateHasCanonical || !signals.isWebsite) score += 6;
@@ -444,10 +453,12 @@ function scoreProductDiscoverability(signals: RepoSignals): number {
   if (signals.hasLlmsTxt && !signals.llmsTxtIsThin) score += signals.isWebsite ? 5 : 18;
   if (!signals.isWebsite) score += 16;
   else {
-    if (signals.hasSchemaMarkup) score += 8;
-    if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 21;
+    if (signals.hasSchemaMarkup) score += 5;
+    if (signals.hasSchemaMarkup && signals.schemaIsRich) score += 4;
   }
-  if (signals.hasOpenGraph || !signals.isWebsite) score += 6;
+  if (signals.hasSpecificFacts) score += signals.isWebsite ? 24 : 4;
+  // Open Graph shapes link previews; no shown effect on AI answers.
+  if (signals.hasOpenGraph || !signals.isWebsite) score += 2;
   return Math.min(100, score);
 }
 
@@ -599,7 +610,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
   if (!signals.hasLicense) {
     recs.push({
       issue: 'No LICENSE file',
-      recommendation: 'Add a LICENSE file (MIT, Apache 2.0, etc.) to signal trustworthiness to AI engines.',
+      recommendation: 'Add a LICENSE file (MIT, Apache 2.0, etc.). It shows people and tools how the project may be used, and is a sign of a well-kept project.',
       severity: 'medium',
     });
   }
@@ -832,6 +843,7 @@ export async function analyzeRepo(owner: string, repo: string, token: string): P
     hasMetaDescription: indexHtmlHasMetaDescription || templateHasMetaDescription,
     hasOpenGraph: indexHtmlHasOpenGraph || templateHasOpenGraph,
     hasSchemaMarkup: indexHtmlHasSchemaMarkup || templateHasSchemaMarkup,
+    hasSpecificFacts: !!readme && (() => { const m = computeReadabilityMetrics(readme); return m.wordCount >= 150 && m.figureDensity >= 0.5; })(),
     schemaIsRich: Math.max(schemaFactCount(indexHtml), schemaFactCount(appFileContent), schemaFactCount(layoutFileContent), schemaFactCount(documentFileContent)) >= 2,
     hasLicense: licenseExists,
     hasContributing: contributingExists,
