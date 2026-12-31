@@ -7,10 +7,10 @@ import { ENGINE_ICONS } from './engineIcons';
 // fixed, so every visit draws the same picture.
 
 // `icon` keys into ENGINE_ICONS, or 'chatgpt' for the blossom drawn below.
-const ENGINES: { name: string; icon?: string }[] = [
+const ENGINES: { name: string; short?: string; icon?: string }[] = [
   { name: 'ChatGPT', icon: 'chatgpt' },
-  { name: 'Google AI Overviews', icon: 'google' },
-  { name: 'Google AI Mode', icon: 'google' },
+  { name: 'Google AI Overviews', short: 'AI Overviews', icon: 'google' },
+  { name: 'Google AI Mode', short: 'AI Mode', icon: 'google' },
   { name: 'Gemini', icon: 'gemini' },
   { name: 'Perplexity', icon: 'perplexity' },
   { name: 'Claude', icon: 'claude' },
@@ -82,7 +82,9 @@ export default function SourceNetwork() {
         const dy = still ? 0 : Math.cos(t * 0.0006 + k * 2.3) * 8;
         return {
           ...engine,
-          x: width * SPOTS[k].x + dx,
+          // On a phone the full Google names run off the edge; the G mark says the rest.
+          name: width < 460 ? engine.short ?? engine.name : engine.name,
+          x: width * (width < 460 && SPOTS[k].x < 0.5 ? 0.42 : SPOTS[k].x) + dx,
           y: height * SPOTS[k].y + dy,
         };
       });
