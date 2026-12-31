@@ -233,10 +233,10 @@ export default function Developers() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className={`border-t-2 pt-6 ${c.dim ? 'border-white/10' : c.highlight ? 'border-white/40' : 'border-white'}`}
                 >
-                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-600' : 'text-white'}`}>
+                  <p className={`text-lg font-bold mb-2 ${c.highlight ? 'text-white' : c.dim ? 'text-neutral-300' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`text-base md:text-lg leading-relaxed ${c.dim ? 'text-neutral-600' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`text-base md:text-lg leading-relaxed text-neutral-400`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>

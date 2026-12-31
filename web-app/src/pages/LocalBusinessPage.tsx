@@ -433,7 +433,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
               Check my business free
               <ArrowRight className="w-5 h-5" />
             </a>
-            <p className="text-neutral-600 text-xs mt-4">Free plan includes 5 analyses in total. No credit card required.</p>
+            <p className="text-neutral-400 text-xs mt-4">Free plan includes 5 analyses in total. No credit card required.</p>
           </motion.div>
         </div>
       </section>

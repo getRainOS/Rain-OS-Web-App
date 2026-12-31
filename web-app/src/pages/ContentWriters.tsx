@@ -267,7 +267,7 @@ export default function ContentWriters() {
                   <p className={`mt-6 text-xl md:text-2xl font-semibold leading-snug ${c.dim ? 'text-neutral-500' : 'text-white'}`}>
                     {c.label}
                   </p>
-                  <p className={`mt-4 text-base leading-relaxed ${c.dim ? 'text-neutral-600' : c.featured ? 'text-neutral-200' : 'text-neutral-400'}`}>{c.body}</p>
+                  <p className={`mt-4 text-base leading-relaxed ${c.dim ? 'text-neutral-400' : c.featured ? 'text-neutral-200' : 'text-neutral-400'}`}>{c.body}</p>
                 </motion.div>
               ))}
             </div>
