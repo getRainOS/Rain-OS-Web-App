@@ -26,9 +26,9 @@ const EXAMPLES: LaneExample[] = [
     tab: 'Local business',
     blurb: "Customers searching near you",
     how: "We check the questions people ask AI about your area and which of your pages it can read. Then we show you what's missing: hours, services, licensing and reviews.",
-    question: "Who's the best dog groomer near Austin that takes walk-ins on Saturday?",
-    before: 'Here are well-reviewed dog groomers in Austin with Saturday hours: Acme Pet Spa, Sample Paws Grooming and Riverside Pet Salon.',
-    after: 'Here are well-reviewed dog groomers in Austin with Saturday walk-ins: Acme Pet Spa, Example Grooming Co. (licensed, walk-ins 9 to 4, 4.9 stars from 300 reviews) and Sample Paws Grooming.',
+    question: "Who's the best dog groomer near Raleigh that takes walk-ins on Saturday?",
+    before: 'Here are well-reviewed dog groomers in Raleigh with Saturday hours: Acme Pet Spa, Sample Paws Grooming and Riverside Pet Salon.',
+    after: 'Here are well-reviewed dog groomers in Raleigh with Saturday walk-ins: Acme Pet Spa, Example Grooming Co. (licensed, walk-ins 9 to 4, 4.9 stars from 300 reviews) and Sample Paws Grooming.',
     afterNote: 'Licensing and 24/7 dispatch added to the first paragraph.',
     drawing: [
       { d: 'M20 176 H300' },
@@ -241,9 +241,9 @@ export function LaneSection({ index, onPick }: { index: number; onPick: (i: numb
 type TrackRow = { q: string; status: string; tone: 'good' | 'bad' | 'warn'; history: boolean[] };
 const TRACK_ROWS: TrackRow[][] = [
   [ // Local businesses
-    { q: 'best dentist in Austin for Invisalign', status: 'Cited', tone: 'good', history: [false, true, true, true] },
+    { q: 'best dentist in Columbus for Invisalign', status: 'Cited', tone: 'good', history: [false, true, true, true] },
     { q: 'emergency dentist near me open Sunday', status: 'Cited? confirming', tone: 'warn', history: [false, false, true, true] },
-    { q: 'dentist in Austin that takes new patients', status: 'Not cited', tone: 'bad', history: [true, true, false, false] },
+    { q: 'dentist in Columbus that takes new patients', status: 'Not cited', tone: 'bad', history: [true, true, false, false] },
   ],
   [ // Online sellers
     { q: 'best waterproof travel wallet under $80', status: 'Cited', tone: 'good', history: [false, true, true, true] },

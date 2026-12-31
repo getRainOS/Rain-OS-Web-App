@@ -1,6 +1,6 @@
 import ShopDemo from '../components/marketing/ShopDemo';
 import { LaneProgressSection } from '../components/marketing/LaneSections';
-import { ShareCard, SHARE_LANES } from '../components/marketing/ToolVisuals';
+import FactSheetDemo from '../components/marketing/FactSheetDemo';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -20,6 +20,8 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Tag,
     name: 'Clear pricing',
+    weak: '"Great value"',
+    strong: '$64, free shipping',
     desc: 'An exact price with currency, plus any sale price or shipping cost. AI can only quote a price it can find.',
   },
   {
@@ -28,6 +30,8 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Package,
     name: 'Every variant listed',
+    weak: '"Several colours"',
+    strong: 'Navy, sand, teal',
     desc: 'Each size, colour and option named, with its own price and stock. AI cannot guess what is not written.',
   },
   {
@@ -36,6 +40,8 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Globe,
     name: 'Stock and delivery',
+    weak: '"Ships soon"',
+    strong: 'In stock, ships in 2 days',
     desc: 'Whether it is in stock, how fast it ships and where it delivers, stated plainly.',
   },
   {
@@ -44,6 +50,8 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Shield,
     name: 'Who is selling',
+    weak: 'No contact page',
+    strong: 'Store name, returns, email',
     desc: 'Your store name, contact details, shipping and returns, so AI knows who stands behind the product.',
   },
   {
@@ -52,6 +60,8 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: BarChart3,
     name: 'How it compares',
+    weak: '"The best mat"',
+    strong: '1 kg lighter than X',
     desc: 'How your product differs from one or two alternatives, and who it suits best.',
   },
 ];
@@ -81,16 +91,16 @@ const steps = [
 ];
 
 const comparisons = [
-  { signal: 'Price stated clearly in the copy', standard: false, rain: true },
-  { signal: 'Every variant described in the copy', standard: false, rain: true },
-  { signal: 'Stock and delivery stated in the copy', standard: false, rain: true },
-  { signal: 'Merchant identity clarity', standard: false, rain: true },
-  { signal: 'Comparison with alternatives', standard: false, rain: true },
+  { signal: 'Price stated clearly in the page text', standard: false, rain: true },
+  { signal: 'Every variant described in the page text', standard: false, rain: true },
+  { signal: 'Stock and delivery stated in the page text', standard: false, rain: true },
+  { signal: 'Who is selling: store name, contact, returns', standard: false, rain: true },
+  { signal: 'How it compares with alternatives', standard: false, rain: true },
   { signal: 'Product structured data (price, availability, SKU)', standard: true, rain: true },
-  { signal: 'AI Readability scoring', standard: false, rain: true },
-  { signal: 'Author, date and source signals', standard: true, rain: true },
-  { signal: 'Conversion Readiness scoring', standard: false, rain: true },
-  { signal: 'Easy to Quote scoring', standard: false, rain: true },
+  { signal: 'Structure: can AI read the page clearly', standard: false, rain: true },
+  { signal: 'Visible last-updated date and linked sources', standard: false, rain: true },
+  { signal: 'Conversion Readiness: can a shopper act quickly', standard: false, rain: true },
+  { signal: 'Easy to Quote: facts AI can lift as an answer', standard: false, rain: true },
   { signal: 'Title, meta description and canonical checks', standard: true, rain: true },
 ];
 
@@ -249,36 +259,37 @@ export default function ProductSellers() {
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
                 5 signals AI shopping assistants look for.
               </h2>
-              <ul className="max-w-3xl space-y-3 text-lg md:text-xl text-neutral-400 leading-relaxed">
-                {[
-                  'Paste your product copy and we score it on the five signals below.',
-                  'Together they form Product Discoverability, one of five equal pillars in a seller\'s Rain Score.',
-                  'Scan a product page link and we also check its product data: price, availability, brand, SKU and image.',
-                ].map(item => (
-                  <li key={item} className="flex gap-3">
-                    <span className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-white" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <p className="max-w-3xl text-lg md:text-xl text-neutral-400 leading-relaxed">
+                Paste your product copy and Rain OS scores it on these five signals. Together they make up Product Discoverability,
+                one of five equal pillars in a seller's score. Scan a product page link and we also check its product data.
+              </p>
             </motion.div>
 
-            <ol className="border-t border-white/10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               {pdSignals.map((p, i) => (
-                <motion.li
+                <motion.div
                   key={p.name}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: i * 0.06 }}
-                  className="grid grid-cols-[2.5rem_1fr] md:grid-cols-[3.5rem_16rem_1fr] items-baseline gap-x-6 gap-y-2 border-b border-white/10 py-7"
+                  transition={{ duration: 0.5, delay: i * 0.08 }}
+                  whileHover={{ y: -4 }}
+                  className="group relative flex flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-5 overflow-hidden"
                 >
-                  <span className="font-mono text-sm text-neutral-500">{String(i + 1).padStart(2, '0')}</span>
-                  <h3 className="text-xl font-semibold text-white">{p.name}</h3>
-                  <p className="col-start-2 md:col-start-auto text-base md:text-lg text-neutral-400 leading-relaxed">{p.desc}</p>
-                </motion.li>
+                  <div aria-hidden="true" className="pointer-events-none absolute -top-16 -right-16 h-32 w-32 rounded-full bg-teal-400/10 blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="mb-5 flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06]"><p.Icon className="h-5 w-5 text-white" strokeWidth={1.6} /></span>
+                    <span className="font-mono text-xs text-neutral-600">{String(i + 1).padStart(2, '0')}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-white mb-2">{p.name}</h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed mb-5">{p.desc}</p>
+                  <div className="mt-auto space-y-1.5 text-[12px]">
+                    <div className="flex items-start gap-2 text-neutral-500"><span className="text-rose-400/80">✕</span>{p.weak}</div>
+                    <div className="flex items-start gap-2 text-neutral-200"><span className="text-teal-300">✓</span>{p.strong}</div>
+                  </div>
+                </motion.div>
               ))}
-            </ol>
+            </div>
           </div>
         </section>
 
@@ -289,45 +300,12 @@ export default function ProductSellers() {
               <span className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4 block">Product facts sheet</span>
               <h2 className="text-3xl md:text-4xl font-semibold text-white mb-4">Then fix the gaps in one sheet.</h2>
               <p className="text-lg md:text-xl text-neutral-400 leading-relaxed">
-                The five signals are what Rain OS scores. The product facts sheet, in the app, is where you fix them: one form with the exact facts AI can quote.
+                The five signals are what Rain OS scores. The product facts sheet, in the app, is where you fix them: one form with the exact facts AI can quote. Rain OS also turns it into your product's structured data.
               </p>
               <p className="mt-6 text-base md:text-lg text-neutral-300">Identity · Price · Specs · Fit and comparison · Buying · Reviews</p>
             </div>
 
-            <div className="relative h-[380px]">
-              <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl" style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.10), rgba(255,255,255,0) 70%)' }} />
-              {[
-                { title: 'Identity', rows: [['Product', 'EcoFlow Yoga Mat'], ['SKU', 'EF-MAT-01']], pos: 'top-0 left-0' },
-                { title: 'Price', rows: [['Price', '89.00 USD'], ['Sale price', '79.00 USD']], pos: 'top-[118px] left-[9%]' },
-                { title: 'Buying', rows: [['Shipping', 'Free over $50'], ['Returns', '30 days']], pos: 'top-[236px] left-[18%]' },
-              ].map((panel, i) => (
-                <motion.div
-                  key={panel.title}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.9, delay: i * 0.25, ease: [0.22, 1, 0.36, 1] }}
-                  className={`absolute ${panel.pos} w-[82%] rounded-2xl border border-white/20 p-6`}
-                  style={{
-                    background: 'linear-gradient(135deg, #222 0%, #111 100%)',
-                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.25), 0 30px 60px -20px rgba(0,0,0,0.85)',
-                  }}
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="text-lg font-semibold text-white">{panel.title}</span>
-                    {i === 0 && <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-neutral-400">Example</span>}
-                  </div>
-                  <dl className="space-y-2">
-                    {panel.rows.map(([k, v]) => (
-                      <div key={k} className="flex justify-between gap-4 text-base">
-                        <dt className="text-neutral-400">{k}</dt>
-                        <dd className="text-white">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </motion.div>
-              ))}
-            </div>
+            <FactSheetDemo />
           </div>
         </section>
 
@@ -375,11 +353,12 @@ export default function ProductSellers() {
                 <h2 className="text-3xl md:text-4xl font-semibold text-white mb-3">
                   What Rain OS checks
                 </h2>
+                <p className="text-neutral-400 max-w-2xl mx-auto">Typical SEO tools check your tags and markup. Rain OS also reads the page text the way an AI shopping answer does.</p>
               </div>
               <div className="bg-surface/40 border border-white/10 rounded-3xl overflow-hidden backdrop-blur-sm">
                 <div className="grid grid-cols-3 border-b border-white/10 bg-white/5">
                   <div className="p-5 font-bold text-white text-sm">Signal</div>
-                  <div className="p-5 font-bold text-neutral-400 text-center text-sm">Standard SEO</div>
+                  <div className="p-5 font-bold text-neutral-400 text-center text-sm">Typical SEO tool</div>
                   <div className="p-5 font-bold text-center text-sm border-x border-white/5" style={{ color: '#e5e5e5', background: 'rgba(255,255,255,0.05)' }}>
                     Rain OS
                   </div>
@@ -412,7 +391,7 @@ export default function ProductSellers() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-y border-white/10">
               {[
-                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Paid plans' },
+                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Pro and Business plans' },
                 { Icon: TrendingUp, title: 'Who AI recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
                 { Icon: Search, title: 'How AI describes you', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
               ].map(({ Icon, title, desc, plan }) => (
@@ -423,9 +402,6 @@ export default function ProductSellers() {
                   <span className="mt-auto text-[12px] uppercase tracking-[0.12em] text-neutral-500">{plan}</span>
                 </div>
               ))}
-            </div>
-            <div className="mt-14 max-w-3xl mx-auto">
-              <ShareCard data={SHARE_LANES.find(d => d.laneName === 'Online sellers')!} />
             </div>
           </div>
         </section>
