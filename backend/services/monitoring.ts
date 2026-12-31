@@ -19,7 +19,6 @@ if (dsn) {
       return event;
     },
   });
-  process.on('unhandledRejection', err => Sentry.captureException(err));
   // After an uncaught exception the process is in an unknown state. Report it,
   // then exit so the host restarts a clean process.
   process.on('uncaughtException', err => {
@@ -28,6 +27,12 @@ if (dsn) {
     Sentry.flush(2000).finally(() => process.exit(1));
   });
 }
+
+// A forgotten error in the background is logged, not a reason to stop the server.
+process.on('unhandledRejection', err => {
+  console.error('unhandled rejection:', err);
+  if (dsn) Sentry.captureException(err);
+});
 
 export function captureError(err: unknown, context?: Record<string, string>): void {
   if (!dsn) return;

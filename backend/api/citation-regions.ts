@@ -14,6 +14,18 @@ function getApiKey(req: express.Request): string | null {
   return (Array.isArray(h) ? h[0] : h)?.split(' ')[1] || null;
 }
 
+// New lookups are paid searches and don't use up analyses, so each account gets
+// this many map loads with new lookups a day. After that, known sites still show.
+const DAILY_LIMIT = 30;
+const uses = new Map<string, number[]>();
+function lookupsAllowed(userId: string, now = Date.now()): boolean {
+  const recent = (uses.get(userId) || []).filter(t => now - t < 24 * 60 * 60 * 1000);
+  const ok = recent.length < DAILY_LIMIT;
+  if (ok) recent.push(now);
+  uses.set(userId, recent);
+  return ok;
+}
+
 export async function regionsHandler(req: express.Request, res: express.Response) {
   const apiKey = getApiKey(req);
   if (!apiKey) {
@@ -30,7 +42,7 @@ export async function regionsHandler(req: express.Request, res: express.Response
   }
 
   try {
-    const resolved = await resolveDomainCountries(domains as string[]);
+    const resolved = await resolveDomainCountries(domains as string[], lookupsAllowed(user.id) ? undefined : 0);
     const out: Record<string, { name: string; iso: string; flag: string } | null> = {};
     for (const [domain, country] of resolved) out[domain] = country;
     return res.status(200).json({ success: true, domains: out });

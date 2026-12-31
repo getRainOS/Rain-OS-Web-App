@@ -1,6 +1,8 @@
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { costlyLimiter } from '../services/costlyLimiter';
+import { creditGate } from '../services/creditGate';
+import { catchAsyncErrors, requestFault } from '../services/asyncErrors';
 import aiCheckHandler, { aiCheckLimiter } from './ai-check';
 import { visitHandler, visitLimiter, trafficHandler } from './traffic';
 import { joinHandler as planInterestJoinHandler, mineHandler as planInterestMineHandler } from './plan-interest';
@@ -25,10 +27,6 @@ import { listHandler as historyListHandler, deleteHandler as historyDeleteHandle
 import brandVisibilityHandler, { brandVisHistoryHandler, brandVisDeleteHandler } from './brand-visibility';
 import { sovHandler, sovHistoryHandler, sovDeleteHandler } from './share-of-voice';
 // Auth
-import loginHandler from './auth/login';
-import passwordResetRequestHandler from './auth/password-reset/request';
-import passwordResetSubmitHandler from './auth/password-reset/submit';
-import signupHandler from './auth/signup';
 import confirmHandler from './auth/confirm';
 import syncHandler from './auth/sync';
 // Users
@@ -85,6 +83,7 @@ exposedHeaders: ['X-Usage-Info'],
 const startServer = async () => {
 await setupDatabase();
 const app = express();
+catchAsyncErrors(app);
 const port = process.env.PORT || 3001;
 app.set('trust proxy', 1);
 app.use(helmet());
@@ -92,7 +91,10 @@ app.use(helmet());
 app.post('/api/stripe/webhook', express.raw({ type: 'application/json' }),
 stripeWebhookHandler);
 app.use(cors(corsOptions));
-app.use(express.json({ limit: '10mb' }));
+// Postgres can't store a null character, so none gets in.
+app.use(express.json({ limit: '10mb', reviver: (_k, v) => (typeof v === 'string' ? v.replace(/\u0000/g, '') : v) }));
+// Requests with no body read as an empty one.
+app.use((req, _res, next) => { if (req.body === undefined || req.body === null) req.body = {}; next(); });
 
 const apiLimiter = rateLimit({
   windowMs: 60 * 1000,
@@ -103,8 +105,18 @@ const apiLimiter = rateLimit({
 });
 app.use('/api', apiLimiter);
 app.use('/v1/api', apiLimiter);
+app.use(['/analyze', '/v1/analyze'], apiLimiter, costlyLimiter); // older addresses for the same tool
 // Paid AI and data-provider calls: a tighter limit per user (see services/costlyLimiter.ts).
-app.use(['/api/quick-tool', '/api/analyze', '/v1/api/analyze', '/api/rewrite', '/v1/api/rewrite', '/api/url-scan', '/v1/api/url-scan', '/api/brand-visibility', '/v1/api/brand-visibility', '/api/sov', '/v1/api/sov', '/api/citation-check', '/v1/api/citation-check', '/api/prompt-suggestions', '/v1/api/prompt-suggestions', '/api/local-listing', '/v1/api/local-listing', '/api/maps-grid', '/v1/api/maps-grid', '/api/products/import-store', '/v1/api/products/import-store', '/api/products/import-page', '/v1/api/products/import-page'], costlyLimiter);
+app.use(['/api/citation-checks/regions', '/api/citation-check/engine', '/api/github', '/api/question-gap', '/api/content-ideas', '/api/interview', '/api/topic', '/api/quick-tool', '/api/analyze', '/v1/api/analyze', '/api/rewrite', '/v1/api/rewrite', '/api/url-scan', '/v1/api/url-scan', '/api/brand-visibility', '/v1/api/brand-visibility', '/api/sov', '/v1/api/sov', '/api/citation-check', '/v1/api/citation-check', '/api/prompt-suggestions', '/v1/api/prompt-suggestions', '/api/local-listing', '/v1/api/local-listing', '/api/maps-grid', '/v1/api/maps-grid', '/api/products/import-store', '/v1/api/products/import-store', '/api/products/import-page', '/v1/api/products/import-page'], costlyLimiter);
+// Tools that use up analyses: never more at once than the account has left.
+const oneAnalysis = ['/analyze', '/api/rewrite', '/api/url-scan', '/api/brand-visibility', '/api/citation-check', '/api/interview/draft', '/api/github/analyze'];
+app.post([...oneAnalysis, '/v1/analyze', '/api/analyze', ...oneAnalysis.slice(1).map(p => `/v1${p}`), '/v1/api/analyze'], creditGate());
+app.post(['/api/sov', '/v1/api/sov'], creditGate(3));
+// Saved items have ordinary numbers. A longer one can't exist and would upset the database.
+app.param('id', (_req, res, next, id: string) => {
+  if (/^\d{16,}$/.test(id)) return res.status(404).json({ error: 'not_found', message: 'Not found.' });
+  next();
+});
 // ─── Health ────────────────────────────────────────────────────────────────
 app.get('/api/health', (_req, res) => res.status(200).json({ status: 'ok',
 timestamp: new Date().toISOString() }));
@@ -186,10 +198,8 @@ app.delete('/api/history/:id', historyDeleteHandler);
 app.post('/api/history/:id/brand', historySetBrandHandler);
 app.delete('/v1/api/history/:id', historyDeleteHandler);
 // ─── Auth ──────────────────────────────────────────────────────────────────
-app.post('/api/auth/login', loginHandler);
-app.post('/api/auth/password-reset/request', passwordResetRequestHandler);
-app.post('/api/auth/password-reset/submit', passwordResetSubmitHandler);
-app.post('/api/auth/signup', signupHandler);
+// Sign-up, login and password resets are Supabase's job. The old routes here gave
+// a password reset code to anyone who asked, so they are gone.
 app.post('/api/auth/confirm', confirmHandler);
 app.post('/api/auth/sync', syncHandler);
 // ─── Users ─────────────────────────────────────────────────────────────────
@@ -233,6 +243,11 @@ app.post('/api/github/push-fixes', githubPushFixesHandler);
 // in the original index.ts and had no legitimate callers.
 // Last-resort handler: report the error, and never leak its details to the client.
 app.use((err: any, req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  const fault = requestFault(err);
+  if (fault) {
+    if (!res.headersSent) res.status(fault.status).json({ error: 'bad_request', message: fault.message });
+    return;
+  }
   captureError(err, { route: req.path, method: req.method });
   console.error('Unhandled request error:', err?.message || err);
   if (res.headersSent) return;

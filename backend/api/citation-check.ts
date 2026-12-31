@@ -40,7 +40,7 @@ export async function bulkDeleteHandler(req: express.Request, res: express.Respo
     return res.status(200).json({ success: true, deleted: count });
   } catch (error) {
     console.error('Citation bulk delete error:', error);
-    const msg = error instanceof Error ? error.message : 'Internal error';
+    const msg = 'Something went wrong. Please try again.';
     return res.status(500).json({ error: 'internal_server_error', message: msg } as ApiError);
   }
 }
@@ -69,7 +69,7 @@ export async function deleteHandler(req: express.Request, res: express.Response)
     return res.status(200).json({ success: true });
   } catch (error) {
     console.error('Citation delete error:', error);
-    const msg = error instanceof Error ? error.message : 'Internal error';
+    const msg = 'Something went wrong. Please try again.';
     return res.status(500).json({ error: 'internal_server_error', message: msg } as ApiError);
   }
 }
@@ -99,7 +99,7 @@ export async function listHandler(req: express.Request, res: express.Response) {
     return res.status(200).json({ success: true, data: items, items });
   } catch (error) {
     console.error('Citation history error:', error);
-    const msg = error instanceof Error ? error.message : 'Internal error';
+    const msg = 'Something went wrong. Please try again.';
     return res.status(500).json({ error: 'internal_server_error', message: msg } as ApiError);
   }
 }

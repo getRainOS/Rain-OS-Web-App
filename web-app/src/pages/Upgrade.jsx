@@ -88,8 +88,8 @@ export default function Upgrade() {
     setLoadingPlan(plan);
     try {
       const { data } = await api.joinPlanInterest(plan);
-      setJoined(data.plans);
-      setFounder(data.founder);
+      setJoined(data?.plans || []);
+      setFounder(data?.founder || null);
       if (data.founder?.active) refreshUser();
     } catch (err) {
       setError(err.message || 'Could not add you to the list. Please try again.');
@@ -103,7 +103,7 @@ export default function Upgrade() {
     clearPendingScan();
     // They already asked on the pricing page, so finish that request here.
     if (asked === 'pro' || asked === 'business') { joinEarlyAccess(asked); return; }
-    api.planInterest().then(({ data }) => { setJoined(data.plans); setFounder(data.founder); }).catch(() => {});
+    api.planInterest().then(({ data }) => { setJoined(data?.plans || []); setFounder(data?.founder || null); }).catch(() => {});
   }, [canJoin, asked]);
 
   const currentPriceId = user?.stripePriceId ?? null;

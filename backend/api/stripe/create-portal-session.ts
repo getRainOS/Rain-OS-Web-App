@@ -35,7 +35,7 @@ export default async function handler(req: express.Request, res: express.Respons
     return res.status(200).json({ url: session.url });
   } catch (error) {
     console.error('Stripe Portal Error:', error);
-    const msg = error instanceof Error ? error.message : 'Internal server error.';
+    const msg = 'Something went wrong. Please try again.';
     return res.status(500).json({ error: 'internal_server_error', message: msg } as ApiError);
   }
 }

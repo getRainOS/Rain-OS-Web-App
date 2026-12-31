@@ -182,7 +182,7 @@ describe('DELETE /api/citation-checks/:id — server error handling', () => {
 
     expect(res.status).toBe(500);
     expect(res.body.error).toBe('internal_server_error');
-    expect(res.body.message).toBe('DB connection lost');
+    expect(res.body.message).toBe('Something went wrong. Please try again.');
 
     consoleSpy.mockRestore();
   });

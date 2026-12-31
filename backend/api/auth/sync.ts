@@ -35,6 +35,11 @@ export default async function handler(req: express.Request, res: express.Respons
       return res.status(401).json({ error: 'unauthorized', message: 'Invalid authentication token.' } as ApiError);
     }
 
+    // The email decides whose account opens, so it has to be proven first.
+    if (!supabaseUser.email_confirmed_at) {
+      return res.status(403).json({ error: 'email_not_confirmed', message: 'Please confirm your email before logging in. Check your inbox for the confirmation link.' } as ApiError);
+    }
+
     const email = supabaseUser.email;
     const googleId = supabaseUser.app_metadata?.provider === 'google' ? supabaseUser.id : undefined; // Supabase User ID isn't exactly Google ID, but it's the stable ID for Supabase.
     // Google's OAuth profile, as Supabase mirrors it — used so the dashboard
@@ -91,7 +96,7 @@ export default async function handler(req: express.Request, res: express.Respons
     return res.status(200).json(clientSafeUser);
 
   } catch (error) {
-    const errorMessage = error instanceof Error ? error.message : 'Internal server error during auth sync.';
-    return res.status(500).json({ error: 'internal_server_error', message: errorMessage } as ApiError);
+    console.error('Account sync failed:', error);
+    return res.status(500).json({ error: 'internal_server_error', message: 'We could not sign you in just now. Please try again.' } as ApiError);
   }
 }

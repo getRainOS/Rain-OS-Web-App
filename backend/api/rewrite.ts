@@ -34,7 +34,7 @@ export default async function rewriteHandler(req: express.Request, res: express.
 
   const { content, module: mod } = req.body as { content?: string; module?: string };
 
-  if (!content || content.trim().length < 20) {
+  if (typeof content !== 'string' || content.trim().length < 20) {
     return res.status(400).json({ error: 'bad_request', message: 'content is required (minimum 20 characters)' } as ApiError);
   }
 

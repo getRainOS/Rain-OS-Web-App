@@ -376,6 +376,12 @@ parsed.phase2_sub_scores.semanticRedundancyScore = 100 - raw_redundancy;
 // Step 6: Compute overall score from pillar weights
 // Recompute and correct if Gemini's value is more than 10 points off
 const p = parsed.pillarScores || {};
+// An answer with no scores in it is a failed check, not a score of 0. Failing here
+// means nothing is saved and no analysis is used.
+if (![p.aiReadability, p.digitalAuthority, p.conversionReadiness, p.ragReadiness].some(v => typeof v === 'number')) {
+console.error('Gemini scoring response had no scores:', raw.slice(0, 500));
+throw new Error('Gemini scoring response had no pillar scores');
+}
 // Module-specific pillar weights
 const moduleWeights = module === 'product_sellers'
   ? { ar: 0.20, da: 0.20, cr: 0.20, pd: 0.20, lp: 0.00, rr: 0.20 }

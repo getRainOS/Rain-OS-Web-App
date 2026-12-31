@@ -153,12 +153,12 @@ function isoToFlag(iso: string): string {
  * Returns null for a domain Gemini couldn't confidently place — callers
  * should treat that the same as "no geographic signal", not an error.
  */
-export async function resolveDomainCountries(domains: string[]): Promise<Map<string, DomainCountry | null>> {
-  const unique = Array.from(new Set(domains.map(d => d.toLowerCase().trim()).filter(Boolean)));
+export async function resolveDomainCountries(domains: string[], maxLookups = MAX_DOMAINS_PER_CALL): Promise<Map<string, DomainCountry | null>> {
+  const unique = Array.from(new Set(domains.map(d => d.toLowerCase().trim()).filter(d => /^[a-z0-9.-]+\.[a-z0-9-]{2,}$/.test(d) && d.length <= 253))).slice(0, 500);
   if (unique.length === 0) return new Map();
 
   const cached = await getCachedCountries(unique);
-  const uncached = unique.filter(d => !cached.has(d)).slice(0, MAX_DOMAINS_PER_CALL);
+  const uncached = unique.filter(d => !cached.has(d)).slice(0, Math.min(maxLookups, MAX_DOMAINS_PER_CALL));
 
   if (uncached.length === 0) return cached;
   if (!API_KEY) return cached; // degrade silently rather than error the page

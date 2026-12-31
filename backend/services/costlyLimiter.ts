@@ -9,8 +9,9 @@ export const costlyLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: req => {
-    const auth = req.headers.authorization;
-    return auth ? `key:${auth}` : `ip:${ipKeyGenerator(req.ip ?? '')}`;
+    // The key alone, not the whole header: "Bearer KEY" and "x KEY" are one person.
+    const key = req.headers.authorization?.split(' ')[1];
+    return key ? `key:${key}` : `ip:${ipKeyGenerator(req.ip ?? '')}`;
   },
   message: { error: 'Too many checks in a short time. Please wait a minute and try again.' },
 });

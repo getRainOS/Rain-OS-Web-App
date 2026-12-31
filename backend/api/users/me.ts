@@ -53,7 +53,7 @@ export default async function handler(req: express.Request, res: express.Respons
 
   } catch (error) {
     console.error('Error fetching user:', error);
-    const errorMessage = error instanceof Error ? error.message : 'An internal server error occurred.';
+    const errorMessage = 'Something went wrong. Please try again.';
     return res.status(500).json({ error: 'internal_server_error', message: errorMessage } as ApiError);
   }
 }

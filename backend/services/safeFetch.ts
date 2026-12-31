@@ -18,15 +18,18 @@ function isPrivateIPv4(ip: string): boolean {
     (a === 192 && b === 168) ||
     (a === 100 && b >= 64 && b <= 127) || // carrier-grade NAT
     (a === 192 && b === 0) ||           // IETF protocol assignments
+    (a === 198 && (b === 18 || b === 19)) || // network testing
     a >= 224                            // multicast and reserved
   );
 }
 
 function isPrivateIPv6(ip: string): boolean {
-  const lower = ip.toLowerCase();
-  if (lower === '::' || lower === '::1') return true;
-  if (lower.startsWith('::ffff:')) return isPrivateIPv4(lower.slice(7));
-  return /^f[cd]/.test(lower) || /^fe[89ab]/.test(lower); // unique-local, link-local
+  // Only ordinary public addresses (2000::/3) are allowed. That leaves out loopback,
+  // private and link-local ones, and the forms that hide an IPv4 address, such as
+  // ::ffff:7f00:1 for 127.0.0.1.
+  const first = parseInt(ip.split(':')[0] || '0', 16);
+  if (first < 0x2000 || first > 0x3fff) return true;
+  return first === 0x2002 || /^2001:0{0,4}:/i.test(ip); // 6to4 and Teredo also wrap IPv4
 }
 
 export function isPrivateAddress(ip: string): boolean {
