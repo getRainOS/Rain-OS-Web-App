@@ -20,8 +20,8 @@ const SCENES: Scene[] = [
   {
     // Local service business
     engine: 'ChatGPT', dot: '#10a37f',
-    prompt: "Who's the best emergency plumber near Austin that's open right now?",
-    intro: 'Here are well-reviewed plumbers in Austin with 24/7 service:',
+    prompt: "Who's the best emergency plumber near Phoenix that's open right now?",
+    intro: 'Here are well-reviewed plumbers in Phoenix with 24/7 service:',
     items: [
       { name: 'Lone Star Plumbing', why: '24/7 dispatch, 4.9★ from 800+ reviews', source: 'austinlocalguide.com' },
       { name: 'Brightside Plumbing', why: 'Fast response and upfront pricing, licensed in Texas', source: 'brightsideplumbing.com', you: true },

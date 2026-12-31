@@ -61,7 +61,7 @@ type Pillar = { key: keyof typeof PILLAR_CHART_COLORS; label: string; value: num
 
 export const BEFORE: PillarData = {
   business: 'Bright Smile Dental',
-  page: 'Invisalign in Austin',
+  page: 'Invisalign in Columbus',
   overall: 58,
   pillars: [
     { key: 'ai_readability', label: 'Structure', value: 55 },
@@ -76,7 +76,7 @@ export const BEFORE: PillarData = {
 // The same page, checked again after its fixes: a real saved analysis from the demo.
 export const AFTER: PillarData = {
   business: 'Bright Smile Dental',
-  page: 'Invisalign in Austin',
+  page: 'Invisalign in Columbus',
   overall: 74,
   pillars: [
     { key: 'ai_readability', label: 'Structure', value: 77 },
@@ -225,8 +225,8 @@ export type CitingData = { laneName: string; business: string; question: string;
 
 export const CITING_LANES: CitingData[] = [
   {
-    laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Austin for Invisalign',
-    latest: '#2', firstCited: 'austinlocalguide.com', example: false,
+    laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign',
+    latest: '#2', firstCited: 'columbuslocalguide.com', example: false,
     history: [
       { date: 'Oct 22', result: 'Not cited', cited: false },
       { date: 'Oct 29', result: 'Not cited', cited: false },
@@ -361,8 +361,8 @@ export type ShareBrand = { name: string; mentions: number; avgPosition: number; 
 export type ShareData = { laneName: string; business: string; question: string; brands: ShareBrand[]; answers: number; example: boolean };
 
 export const SHARE_LANES: ShareData[] = [
-  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Austin for Invisalign', answers: 3, example: true,
-    brands: [{ name: 'Bright Smile Dental', mentions: 2, avgPosition: 2.0, you: true }, { name: 'Austin Smile Studio', mentions: 3, avgPosition: 1.3 }] },
+  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', answers: 3, example: true,
+    brands: [{ name: 'Bright Smile Dental', mentions: 2, avgPosition: 2.0, you: true }, { name: 'Capital Smile Studio', mentions: 3, avgPosition: 1.3 }] },
   { laneName: 'Online sellers', business: 'Harbor Wallet Co.', question: 'best waterproof travel wallet under $80', answers: 3, example: true,
     brands: [{ name: 'Harbor Wallet Co.', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Carrysmith', mentions: 3, avgPosition: 1.3 }, { name: 'Pathfold', mentions: 1, avgPosition: 3.0 }] },
   { laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer', answers: 3, example: true,
@@ -430,6 +430,10 @@ export function ShareCard({ data }: { data: ShareData }) {
           </div>
         ))}
       </div>
+      <p className="mt-5 text-[12px] leading-relaxed text-neutral-500">
+        This is how a Share of Voice result looks in the app, with made-up businesses. We ask AI the question {data.answers} different ways,
+        then count how often each business is named. Avg. position 1.0 means named first.
+      </p>
     </div>
   );
 }
@@ -437,7 +441,7 @@ export function ShareCard({ data }: { data: ShareData }) {
 export type DescribeData = { laneName: string; business: string; question: string; mentioned: boolean; tone: 'Positive' | 'Neutral' | 'Negative' | 'Mixed' | null; engine: string; wording: string; example: boolean };
 
 export const DESCRIBE_LANES: DescribeData[] = [
-  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Austin for Invisalign', mentioned: true, tone: 'Positive', engine: 'Gemini',
+  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', mentioned: true, tone: 'Positive', engine: 'Gemini',
     wording: 'Described as modern and transparent on pricing.', example: false },
   { laneName: 'Online sellers', business: 'Harbor Wallet Co.', question: 'best waterproof travel wallet under $80', mentioned: true, tone: 'Negative', engine: 'ChatGPT',
     wording: 'Well made and waterproof, but reviewers say the zip sticks in cold weather.', example: true },
