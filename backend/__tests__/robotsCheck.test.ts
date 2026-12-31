@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { checkCrawlerAccess, checkAllCrawlers, scoreAiCrawlerAccess, AI_CRAWLERS } from '../services/robotsCheck';
+import { checkCrawlerAccess, checkAllCrawlers, scoreAiCrawlerAccess, blockedFromAnswers, allowRules, ANSWER_CRAWLERS, TRAINING_CRAWLERS } from '../services/robotsCheck';
 
 describe('checkCrawlerAccess', () => {
   it('returns not_mentioned when the file is empty', () => {
@@ -70,9 +70,9 @@ describe('checkCrawlerAccess', () => {
 });
 
 describe('checkAllCrawlers', () => {
-  it('checks all 4 tracked crawlers and preserves AI_CRAWLERS order', () => {
+  it('checks every tracked crawler, answer crawlers first', () => {
     const statuses = checkAllCrawlers(null);
-    expect(statuses.map(s => s.crawler)).toEqual([...AI_CRAWLERS]);
+    expect(statuses.map(s => s.crawler)).toEqual([...ANSWER_CRAWLERS, ...TRAINING_CRAWLERS].map(c => c.crawler));
     expect(statuses.every(s => s.access === 'not_mentioned')).toBe(true);
   });
 
@@ -100,36 +100,30 @@ describe('checkAllCrawlers', () => {
   });
 });
 
+describe('crawlers that feed AI answers', () => {
+  it('flags ChatGPT search being blocked, but not training', () => {
+    const search = checkAllCrawlers('User-agent: OAI-SearchBot\nDisallow: /');
+    expect(blockedFromAnswers(search).map(c => c.crawler)).toEqual(['OAI-SearchBot']);
+    const training = checkAllCrawlers('User-agent: GPTBot\nUser-agent: ClaudeBot\nDisallow: /');
+    expect(blockedFromAnswers(training)).toEqual([]);
+  });
+
+  it('sees the fix when it is added to the end of the file', () => {
+    const before = 'User-agent: PerplexityBot\nDisallow: /';
+    const blocked = blockedFromAnswers(checkAllCrawlers(before));
+    expect(blocked).toHaveLength(1);
+    expect(blockedFromAnswers(checkAllCrawlers(`${before}\n\n${allowRules(blocked)}`))).toEqual([]);
+  });
+});
+
 describe('scoreAiCrawlerAccess', () => {
-  it('scores 0 when there is no robots.txt and all crawlers are blocked (impossible in practice, but checks the floor)', () => {
-    const blockedAll = AI_CRAWLERS.map(crawler => ({ crawler, access: 'blocked' as const }));
-    expect(scoreAiCrawlerAccess(false, blockedAll)).toBe(0);
+  it('scores 17 with a file and nothing blocked, and 12 without a file', () => {
+    expect(scoreAiCrawlerAccess(true, checkAllCrawlers('User-agent: *\nAllow: /'))).toBe(17);
+    expect(scoreAiCrawlerAccess(false, checkAllCrawlers(null))).toBe(12);
   });
 
-  it('awards 3 points per crawler even with no robots.txt file, since silence defaults to allowed', () => {
-    const statuses = checkAllCrawlers(null);
-    expect(scoreAiCrawlerAccess(false, statuses)).toBe(12); // 4 crawlers * 3, no file-existence bonus
-  });
-
-  it('awards the full 17 points when the file exists and nothing is blocked', () => {
-    const statuses = AI_CRAWLERS.map(crawler => ({ crawler, access: 'allowed' as const }));
-    expect(scoreAiCrawlerAccess(true, statuses)).toBe(17);
-  });
-
-  it('treats not_mentioned the same as allowed', () => {
-    const allAllowed = AI_CRAWLERS.map(crawler => ({ crawler, access: 'allowed' as const }));
-    const allNotMentioned = AI_CRAWLERS.map(crawler => ({ crawler, access: 'not_mentioned' as const }));
-    expect(scoreAiCrawlerAccess(true, allAllowed)).toBe(scoreAiCrawlerAccess(true, allNotMentioned));
-  });
-
-  it('deducts only for blocked crawlers, not for missing-file status', () => {
-    const statuses: Array<{ crawler: string; access: 'allowed' | 'blocked' | 'not_mentioned' }> = [
-      { crawler: 'GPTBot', access: 'blocked' },
-      { crawler: 'ClaudeBot', access: 'allowed' },
-      { crawler: 'Google-Extended', access: 'not_mentioned' },
-      { crawler: 'PerplexityBot', access: 'blocked' },
-    ];
-    // file exists (+5) + 2 non-blocked crawlers (+3 each) = 11
-    expect(scoreAiCrawlerAccess(true, statuses)).toBe(11);
+  it('takes 2 points for each blocked answer crawler and none for training', () => {
+    expect(scoreAiCrawlerAccess(true, checkAllCrawlers('User-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /'))).toBe(15);
+    expect(scoreAiCrawlerAccess(true, checkAllCrawlers('User-agent: *\nDisallow: /'))).toBe(5);
   });
 });

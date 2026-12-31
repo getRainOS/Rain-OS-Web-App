@@ -12,10 +12,34 @@ export type CrawlerAccess = 'allowed' | 'blocked' | 'not_mentioned';
 export interface CrawlerStatus {
   crawler: string;
   access: CrawlerAccess;
+  // What an owner loses by blocking it: a place in answers, or only training.
+  use?: 'answers' | 'training';
+  // The AI tool it feeds, in plain words.
+  feeds?: string;
 }
 
-/** The AI crawlers we check for by name. Order here is the order shown in the UI. */
-export const AI_CRAWLERS = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'PerplexityBot'] as const;
+/**
+ * Crawlers that decide whether a site can appear in AI answers, per each
+ * operator's documentation. Blocking one of these costs visibility.
+ *   OpenAI: developers.openai.com/api/docs/bots
+ *   Anthropic: support.claude.com/en/articles/8896518
+ *   Google: AI Overviews and AI Mode use Googlebot; Google-Extended covers
+ *   Gemini app answers and training.
+ */
+export const ANSWER_CRAWLERS = [
+  { crawler: 'OAI-SearchBot', feeds: 'ChatGPT search' },
+  { crawler: 'Claude-SearchBot', feeds: 'Claude search' },
+  { crawler: 'PerplexityBot', feeds: 'Perplexity' },
+  { crawler: 'Googlebot', feeds: 'Google and AI Overviews' },
+  { crawler: 'Google-Extended', feeds: 'Gemini' },
+  { crawler: 'Bingbot', feeds: 'Bing and Copilot' },
+] as const;
+
+/** Crawlers that collect training data. Blocking them is a fair choice, not a fault. */
+export const TRAINING_CRAWLERS = [
+  { crawler: 'GPTBot', feeds: 'OpenAI training' },
+  { crawler: 'ClaudeBot', feeds: 'Anthropic training' },
+] as const;
 
 interface RobotsRule {
   type: 'allow' | 'disallow';
@@ -93,9 +117,11 @@ function blockDisallowsRoot(block: RobotsBlock): boolean {
  */
 export function checkCrawlerAccess(robotsTxt: string, crawler: string): CrawlerAccess {
   const blocks = parseBlocks(robotsTxt || '');
-  const specific = blocks.find(b => b.userAgent.toLowerCase() === crawler.toLowerCase());
-  if (specific) {
-    return blockDisallowsRoot(specific) ? 'blocked' : 'allowed';
+  // Several groups for one crawler count as one, so a fix added at the end of
+  // the file is seen.
+  const own = blocks.filter(b => b.userAgent.toLowerCase() === crawler.toLowerCase());
+  if (own.length > 0) {
+    return blockDisallowsRoot({ userAgent: crawler, rules: own.flatMap(b => b.rules) }) ? 'blocked' : 'allowed';
   }
   const wildcard = blocks.find(b => b.userAgent === '*');
   if (wildcard) {
@@ -104,24 +130,31 @@ export function checkCrawlerAccess(robotsTxt: string, crawler: string): CrawlerA
   return 'not_mentioned';
 }
 
-/** Check all tracked AI crawlers against a robots.txt body (or null/absent). */
+/** Check every crawler we track against a robots.txt body (or null/absent). */
 export function checkAllCrawlers(robotsTxt: string | null): CrawlerStatus[] {
   const text = robotsTxt || '';
-  return AI_CRAWLERS.map(crawler => ({ crawler, access: checkCrawlerAccess(text, crawler) }));
+  const check = (use: 'answers' | 'training') => (c: { crawler: string; feeds: string }) =>
+    ({ crawler: c.crawler, access: checkCrawlerAccess(text, c.crawler), use, feeds: c.feeds });
+  return [...ANSWER_CRAWLERS.map(check('answers')), ...TRAINING_CRAWLERS.map(check('training'))];
+}
+
+/** The blocked crawlers that cost visibility in AI answers. */
+export function blockedFromAnswers(statuses: CrawlerStatus[]): CrawlerStatus[] {
+  return statuses.filter(s => s.access === 'blocked' && s.use !== 'training');
+}
+
+/** Rules that let the given crawlers in (all answer crawlers by default). */
+export function allowRules(crawlers: readonly { crawler: string }[] = ANSWER_CRAWLERS): string {
+  return `# Let AI search tools read this site\n${crawlers.map(c => `User-agent: ${c.crawler}\nAllow: /`).join('\n\n')}`;
 }
 
 /**
- * Score a repo/site's AI-crawler access out of 17: 5 points for the file
- * existing, 3 points per crawler that isn't blocked (both "allowed" and
- * "not_mentioned" count, since robots.txt is opt-out — silence is not a
- * penalty). Crawler status is independent of file existence: a missing
- * robots.txt still means nothing is blocked, so every crawler scores as
- * not-blocked even when hasRobotsTxt is false.
+ * Score a repo's AI-crawler access out of 17: 5 points for the file existing,
+ * 2 points per answer crawler that isn't blocked. "Allowed" and "not
+ * mentioned" both count, since silence in robots.txt means allowed. Training
+ * crawlers don't affect the score.
  */
 export function scoreAiCrawlerAccess(hasRobotsTxt: boolean, statuses: CrawlerStatus[]): number {
-  let score = hasRobotsTxt ? 5 : 0;
-  for (const s of statuses) {
-    if (s.access !== 'blocked') score += 3;
-  }
-  return score;
+  const open = statuses.filter(s => s.use !== 'training' && s.access !== 'blocked').length;
+  return (hasRobotsTxt ? 5 : 0) + open * 2;
 }

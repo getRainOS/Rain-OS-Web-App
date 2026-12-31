@@ -1,6 +1,6 @@
 // services/urlScanService.ts — Cheerio HTML analysis. Zero API cost.
 import * as cheerio from 'cheerio';
-import { checkAllCrawlers, type CrawlerStatus } from './robotsCheck';
+import { allowRules, blockedFromAnswers, checkAllCrawlers, type CrawlerStatus } from './robotsCheck';
 import { safeFetch } from './safeFetch';
 
 export type DetectedPlatform = 'wordpress' | 'shopify' | 'wix' | 'squarespace' | 'custom';
@@ -156,6 +156,7 @@ export const FIX_PILLAR: Record<string, string> = {
   'Improper heading hierarchy': 'AI Readability',
   'Meta description absent': 'AI Readability',
   'JavaScript-rendered content blocking AI crawlers': 'AI Readability',
+  'robots.txt blocks AI search crawlers': 'AI Readability',
   'llms.txt is too thin to be useful': 'AI Readability',
   'llms.txt absent': 'AI Readability',
   'No visible last-updated date': 'Digital Authority',
@@ -172,6 +173,7 @@ export const FIX_PILLAR: Record<string, string> = {
 
 export const FIX_SCORE_POINTS: Record<string, number> = {
   'JavaScript-rendered content blocking AI crawlers': 8,
+  'robots.txt blocks AI search crawlers': 3,
   'Meta description absent': 5,
   'No licence details in plain text': 3,
   'No review rating or count in plain text': 3,
@@ -825,6 +827,19 @@ export async function scanUrlForTechnicalSignals(
     });
   }
 
+  const shutOut = blockedFromAnswers(signals.aiCrawlerAccess);
+  if (shutOut.length > 0) {
+    const tools = shutOut.map(c => c.feeds).join(', ');
+    recs.push({
+      issue: 'robots.txt blocks AI search crawlers',
+      recommendation: `Your robots.txt blocks ${shutOut.map(c => c.crawler).join(', ')}. They feed ${tools}, so your site can be left out of those answers.`,
+      severity: 'high',
+      artifact: { type: 'robots-txt', content: allowRules(shutOut), filename: 'robots.txt' },
+      nonTechnicalFix: 'Look in your site settings, SEO plugin or security tool for a switch such as "Block AI bots" or "Discourage search engines", and turn it off. Then run this scan again.',
+      technicalFix: 'In robots.txt, remove the "Disallow: /" rule for these crawlers, or add the rules below. If you keep private folders out with Disallow lines, repeat those lines for each crawler you add.',
+    });
+  }
+
   if (signals.isJsRendered) {
     recs.push({
       issue: 'JavaScript-rendered content blocking AI crawlers',
@@ -832,7 +847,7 @@ export async function scanUrlForTechnicalSignals(
       severity: 'high',
       artifact: {
         type: 'robots-txt',
-        content: `# Allow major AI crawlers\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /`,
+        content: allowRules(),
         filename: 'robots.txt',
       },
       // No non-technical path — this is an architecture-level issue, not an

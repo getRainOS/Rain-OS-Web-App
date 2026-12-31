@@ -358,7 +358,7 @@ describe('POST /api/url-scan — happy path', () => {
   });
 
   it('nudges pillarScores.aiReadability down when a crawler is blocked, leaving other pillars untouched', async () => {
-    robotsTxtBody = 'User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /';
+    robotsTxtBody = 'User-agent: OAI-SearchBot\nDisallow: /\n\nUser-agent: PerplexityBot\nDisallow: /\n\nUser-agent: GPTBot\nDisallow: /';
     analyzeContent.mockResolvedValueOnce({
       overallScore: 60,
       pillarScores: { aiReadability: 80, digitalAuthority: 70, conversionReadiness: 65, productDiscoverability: 0, ragReadiness: 50 },
@@ -371,8 +371,11 @@ describe('POST /api/url-scan — happy path', () => {
       .send({ url: 'https://target.test/' });
 
     expect(res.status).toBe(200);
-    // 2 blocked crawlers * -3 = -6, robots.txt exists so no -2 → 80 - 6 = 74
+    // 2 blocked answer crawlers * -3 = -6; GPTBot is training only; robots.txt exists so no -2 → 80 - 6 = 74
     expect(res.body.pillarScores.aiReadability).toBe(74);
+    const rec = res.body.technical_recommendations.find((x: any) => x.issue === 'robots.txt blocks AI search crawlers');
+    expect(rec.recommendation).toMatch(/ChatGPT search, Perplexity/);
+    expect(rec.artifact.content).not.toContain('GPTBot');
     expect(res.body.pillarScores.digitalAuthority).toBe(70);
   });
 

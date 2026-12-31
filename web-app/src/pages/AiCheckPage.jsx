@@ -70,7 +70,7 @@ function Result({ result, onFullReport }) {
         <CheckRow ok={checks.heading}>{checks.heading ? 'Has a main heading' : 'No main heading (h1) without JavaScript'}</CheckRow>
         <CheckRow ok={checks.indexable}>{checks.indexable ? 'Allows search engines to list it' : 'Set to noindex, which tells search engines to leave it out'}</CheckRow>
         <CheckRow ok={blockedCrawlers.length === 0}>
-          {blockedCrawlers.length === 0 ? "robots.txt doesn't block the AI crawlers we check" : `robots.txt blocks ${blockedCrawlers.join(', ')}`}
+          {blockedCrawlers.length === 0 ? "robots.txt lets AI search tools in" : `robots.txt blocks ${blockedCrawlers.join(', ')}`}
         </CheckRow>
       </ul>
 

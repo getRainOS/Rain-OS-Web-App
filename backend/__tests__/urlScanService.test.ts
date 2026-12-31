@@ -466,7 +466,7 @@ describe('scanUrlForTechnicalSignals — recommendations', () => {
     expect(rec).toBeDefined();
     expect(rec!.severity).toBe('high');
     expect(rec!.artifact?.type).toBe('robots-txt');
-    expect(rec!.artifact?.content).toContain('GPTBot');
+    expect(rec!.artifact?.content).toContain('OAI-SearchBot');
   });
 
   it('emits an alt-text rec only when missing-alt ratio exceeds 30%', async () => {

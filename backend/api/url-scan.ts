@@ -9,6 +9,7 @@ import { checkLocalPage } from '../services/localPageCheck';
 import { checkProductPage, fetchShopifyVariants } from '../services/productPageCheck';
 import { runPageSpeed, isGoogleApiConfigured } from '../services/googleApisService';
 import { classifyGeminiError } from '../services/geminiErrors';
+import { blockedFromAnswers } from '../services/robotsCheck';
 import type { ApiError } from '../types';
 import { safeFetch } from '../services/safeFetch';
 
@@ -96,10 +97,9 @@ function applyAiReadabilityAdjustment(base: number, signals: Record<string, any>
   let adj = 0;
   if (!signals.hasRobotsTxt) adj -= 2;
   if (signals.isJsRendered) adj -= 8;
-  const blocked = Array.isArray(signals.aiCrawlerAccess)
-    ? signals.aiCrawlerAccess.filter((c: { access: string }) => c.access === 'blocked').length
-    : 0;
-  adj -= blocked * 3;
+  // Only crawlers that feed AI answers count. Blocking training is a fair choice.
+  const blocked = Array.isArray(signals.aiCrawlerAccess) ? blockedFromAnswers(signals.aiCrawlerAccess).length : 0;
+  adj -= Math.min(blocked * 3, 12);
   return Math.max(0, Math.min(100, Math.round(base + adj)));
 }
 

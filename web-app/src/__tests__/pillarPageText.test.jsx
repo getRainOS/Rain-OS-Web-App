@@ -27,6 +27,15 @@ describe('the page text check under AI Readability', () => {
     expect(screen.queryAllByText(LABEL)).toHaveLength(1);
   });
 
+  it('names the AI tool each crawler feeds, and leaves out training', () => {
+    show({ hasRobotsTxt: true, isJsRendered: false, aiCrawlerAccess: [
+      { crawler: 'OAI-SearchBot', access: 'blocked', use: 'answers', feeds: 'ChatGPT search' },
+      { crawler: 'GPTBot', access: 'blocked', use: 'training', feeds: 'OpenAI training' },
+    ] }, 'general');
+    expect(screen.queryAllByText('ChatGPT search Can Visit (OAI-SearchBot)').length).toBeGreaterThan(0);
+    expect(screen.queryAllByText(/GPTBot/)).toHaveLength(0);
+  });
+
   it('is left out when no page was scanned', () => {
     show(undefined, 'general');
     expect(screen.queryAllByText(LABEL)).toHaveLength(0);

@@ -5,7 +5,7 @@ import express from 'express';
 import * as cheerio from 'cheerio';
 import rateLimit from 'express-rate-limit';
 import { readWithoutJs } from '../services/urlScanService';
-import { checkAllCrawlers } from '../services/robotsCheck';
+import { blockedFromAnswers, checkAllCrawlers } from '../services/robotsCheck';
 import { assertPublicHttpUrl, safeFetch } from '../services/safeFetch';
 import { fetchFailureMessage } from './url-scan';
 import { cleanSource, countSite } from '../services/siteCounts';
@@ -92,6 +92,6 @@ export default async function handler(req: express.Request, res: express.Respons
       heading: $('h1').length > 0,
       indexable: !/noindex/i.test($('meta[name="robots"]').attr('content') || ''),
     },
-    blockedCrawlers: checkAllCrawlers(robots).filter(c => c.access === 'blocked').map(c => c.crawler),
+    blockedCrawlers: blockedFromAnswers(checkAllCrawlers(robots)).map(c => `${c.crawler} (${c.feeds})`),
   });
 }

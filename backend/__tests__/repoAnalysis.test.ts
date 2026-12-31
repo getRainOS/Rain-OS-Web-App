@@ -1,3 +1,4 @@
+import { checkAllCrawlers } from '../services/robotsCheck';
 import { describe, it, expect } from 'vitest';
 import { schemaFactCount, parseManifest, looksLikeWebsite, computeRepoOverall, INSTALL_RE, __test } from '../services/repoAnalysisService';
 
@@ -151,7 +152,7 @@ describe('visible facts outweigh markup', () => {
   });
   it('every pillar still tops out at 100 for a perfect website', () => {
     const perfect = { ...site, hasLlmsTxt: true, hasSchemaMarkup: true, schemaIsRich: true, hasSpecificFacts: true, templateHasCanonical: true,
-      aiCrawlerAccess: [{ crawler: 'GPTBot', access: 'allowed' }, { crawler: 'ClaudeBot', access: 'allowed' }, { crawler: 'Google-Extended', access: 'allowed' }, { crawler: 'PerplexityBot', access: 'allowed' }],
+      aiCrawlerAccess: checkAllCrawlers(null),
       hasOpenGraph: true, readmeHasMultipleExternalLinks: true, hasOpenApiSpec: true, hasMetaDescription: true, indexHtmlHasTitle: true, hasSrcDocumentFile: true };
     expect(__test.scoreAiReadability(perfect)).toBe(100);
     expect(__test.scoreDigitalAuthority(perfect)).toBe(100);

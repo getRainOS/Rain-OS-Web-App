@@ -52,11 +52,11 @@ describe('POST /api/public/ai-check', () => {
 
   it('shows the text of a readable page, with words kept apart, and names blocked crawlers', async () => {
     pages['https://c.test'] = { body: `<html><head><title>C</title><meta name="description" content="d"></head><body><h1>Hello</h1><p>${'word '.repeat(80)}</p></body></html>` };
-    pages['https://c.test/robots.txt'] = { body: 'User-agent: GPTBot\nDisallow: /', type: 'text/plain' };
+    pages['https://c.test/robots.txt'] = { body: 'User-agent: OAI-SearchBot\nUser-agent: GPTBot\nDisallow: /', type: 'text/plain' };
     const { body } = await check({ url: 'c.test' });
     expect(body.verdict).toBe('readable');
     expect(body.sample).toMatch(/^Hello word/);
-    expect(body.blockedCrawlers).toEqual(['GPTBot']);
+    expect(body.blockedCrawlers).toEqual(['OAI-SearchBot (ChatGPT search)']);
   });
 
   it('calls a short plain page thin, not empty', async () => {

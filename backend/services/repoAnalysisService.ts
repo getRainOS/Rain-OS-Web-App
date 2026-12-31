@@ -3,7 +3,7 @@
 // the 5 AEO pillars: AI Readability, Digital Authority,
 // Conversion Readiness, Product Discoverability, and Easy to Quote.
 import { computeReadabilityMetrics } from './readability';
-import { checkAllCrawlers, scoreAiCrawlerAccess, type CrawlerStatus } from './robotsCheck';
+import { allowRules, blockedFromAnswers, checkAllCrawlers, scoreAiCrawlerAccess, type CrawlerStatus } from './robotsCheck';
 
 // Below this many trimmed characters, a committed llms.txt is treated as
 // effectively empty rather than a real pass — see urlScanService.ts for the
@@ -507,18 +507,20 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
     });
   }
 
-  const blockedCrawlers = signals.aiCrawlerAccess.filter(c => c.access === 'blocked').map(c => c.crawler);
+  const blockedCrawlers = blockedFromAnswers(signals.aiCrawlerAccess);
   if (signals.isWebsite && (!signals.hasRobotsTxt || blockedCrawlers.length > 0)) {
     recs.push({
       issue: !signals.hasRobotsTxt
         ? 'robots.txt absent'
-        : `robots.txt blocks ${blockedCrawlers.join(', ')}`,
-      recommendation: 'Add explicit Allow rules for major AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended).',
+        : `robots.txt blocks ${blockedCrawlers.map(c => c.crawler).join(', ')}`,
+      recommendation: blockedCrawlers.length > 0
+        ? `These crawlers feed ${blockedCrawlers.map(c => c.feeds || c.crawler).join(', ')}. While they are blocked, your site can be left out of those answers. Let them in.`
+        : 'Add a robots.txt that lets AI search crawlers in. Without one they are allowed by default, so this only makes it explicit.',
       severity: 'high',
       artifact: {
         type: 'robots-txt',
         filename: 'robots.txt',
-        content: `# Allow major AI crawlers\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: *\nAllow: /`,
+        content: signals.hasRobotsTxt ? allowRules(blockedCrawlers) : `${allowRules()}\n\nUser-agent: *\nAllow: /`,
       },
     });
   }

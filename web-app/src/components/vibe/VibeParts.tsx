@@ -30,7 +30,7 @@ export const repoPillars = [
     maxScore: 91,
     subSignals: [
       { name: 'README quality', before: true, after: true, description: 'A clear README that explains what your project does, how to install it, and where key files live.' },
-      { name: 'robots.txt', before: false, after: true, description: 'Tells AI crawlers (GPTBot, ChatGPT-User) which pages they are allowed to visit.' },
+      { name: 'robots.txt', before: false, after: true, description: 'Tells AI crawlers (OAI-SearchBot, PerplexityBot) which pages they are allowed to visit.' },
       { name: 'Canonical URL', before: true, after: true, description: 'Prevents duplicate content issues so AI knows which version of a page is the official one.' },
       { name: 'OG tags', before: false, after: true, description: 'Open Graph tags that control how your links look when shared on social platforms and AI chat interfaces.' },
     ],
@@ -139,7 +139,7 @@ export const platforms = [
   'Base44', 'lovable.dev', 'Framer', 'Webflow',
 ];
 
-export const FIX_PROMPT = `Add llms.txt to the root of the repo with a concise description of what this app does, how to install it, and where key files live. Then add JSON-LD schema markup to index.html (Organization type with name, url, description). Add meta description and Open Graph tags (og:title, og:description, og:image). Ensure H1/H2 hierarchy is clear and add an FAQ section with 3-5 questions in a <details> block. Update robots.txt to allow GPTBot and ChatGPT-User.`;
+export const FIX_PROMPT = `Add llms.txt to the root of the repo with a concise description of what this app does, how to install it, and where key files live. Then add JSON-LD schema markup to index.html (Organization type with name, url, description). Add meta description and Open Graph tags (og:title, og:description, og:image). Ensure H1/H2 hierarchy is clear and add an FAQ section with 3-5 questions in a <details> block. Update robots.txt to allow OAI-SearchBot, Claude-SearchBot and PerplexityBot.`;
 
 export const URL_FIX_PROMPT = `Add llms.txt to the root with a description of what this site does. Add JSON-LD schema markup (Organization type with name, url, description). Add meta description and Open Graph tags (og:title, og:description, og:image). Ensure H1/H2 hierarchy is clear, add an FAQ section with 3-5 questions, and include bullet-point answers for AI extraction. Add a clear lead paragraph in the first sentence of each section.`;
 

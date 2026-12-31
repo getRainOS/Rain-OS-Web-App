@@ -197,8 +197,8 @@ function camelToLabel(key) {
 }
 
 /**
- * robots.txt Present + one item per AI crawler (GPTBot, ClaudeBot,
- * Google-Extended, PerplexityBot) — a binary network check, so its "real
+ * robots.txt Present + one item per crawler that feeds AI answers
+ * (OAI-SearchBot, PerplexityBot and others) — a binary network check, so its "real
  * fixed-point value" is 0 or 100, not a graded score. Only meaningful under
  * AI Readability, and only when the tool actually has a domain to check —
  * Content Analyzer has no URL at all, so both args are undefined there and
@@ -219,7 +219,8 @@ function buildCrawlerItems(hasRobotsTxt, aiCrawlerAccess, numeric = false, isJsR
   }
   if (Array.isArray(aiCrawlerAccess)) {
     for (const c of aiCrawlerAccess) {
-      items.push(item(`${c.crawler} Access`, c.access !== 'blocked'));
+      if (c.use === 'training') continue; // blocking training doesn't cost visibility
+      items.push(item(c.feeds ? `${c.feeds} Can Visit (${c.crawler})` : `${c.crawler} Access`, c.access !== 'blocked'));
     }
   }
   return items;
