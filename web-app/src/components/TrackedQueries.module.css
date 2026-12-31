@@ -4,6 +4,7 @@
   background: var(--surface);
   padding: 18px 20px;
   margin-bottom: 24px;
+  container-type: inline-size;
 }
 
 .head {
@@ -225,7 +226,8 @@
   color: var(--red);
 }
 
-@media (max-width: 1100px) {
+/* By the panel's own width: it also sits in a narrow side column on wide screens. */
+@container (max-width: 860px) {
   .row {
     grid-template-columns: auto auto 1fr auto;
     grid-template-areas:
