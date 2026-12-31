@@ -149,10 +149,7 @@ export default function VibeCoders() {
                 </button>
               </form>
               <p className="text-sm text-neutral-400">
-                No signup. Takes a few seconds.{' '}
-                <button onClick={() => navigate('/login')} className="font-semibold text-neutral-200 underline underline-offset-4 transition-colors hover:text-white">
-                  Or scan my repo
-                </button>
+                No signup. Takes a few seconds.
               </p>
             </motion.div>
           </div>
@@ -220,6 +217,16 @@ export default function VibeCoders() {
           viewport={{ once: true, margin: '-100px' }}
         >
           <RepoDemo isVisible={repoDemoVisible} />
+          <div className="-mt-6 flex flex-col items-center gap-3 px-6 pb-20 text-center">
+            <p className="text-base text-neutral-400">Code on GitHub? Scan the whole repo with a free account.</p>
+            <button
+              onClick={() => navigate('/login')}
+              className="group flex items-center gap-2 rounded-xl border border-white/20 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/5"
+            >
+              Scan my repo
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
+          </div>
         </motion.div>
 
         {/* What We Analyze */}
