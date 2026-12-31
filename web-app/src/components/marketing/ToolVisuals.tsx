@@ -188,10 +188,10 @@ export const LANE_EXAMPLES: { lane: LaneId; index: number; before: PillarData; a
   { lane: 'local', index: 0, before: BEFORE, after: AFTER },
   {
     lane: 'sellers', index: 1,
-    before: { business: 'Harbor Wallet Co.', page: 'Example product page', overall: 51, pillars: [
+    before: { business: 'Harbor Goods Co.', page: 'Example product page', overall: 51, pillars: [
       pill('ai_readability', 'Structure', 50), pill('digital_authority', 'Digital Authority', 48), pill('conversion_readiness', 'Conversion Readiness', 55),
       pill('product_discoverability', 'Product Discoverability', 44), pill('rag_readiness', 'Easy to Quote', 58)] },
-    after: { business: 'Harbor Wallet Co.', page: 'Example product page', overall: 71, pillars: [
+    after: { business: 'Harbor Goods Co.', page: 'Example product page', overall: 71, pillars: [
       pill('ai_readability', 'Structure', 74), pill('digital_authority', 'Digital Authority', 66), pill('conversion_readiness', 'Conversion Readiness', 70),
       pill('product_discoverability', 'Product Discoverability', 76), pill('rag_readiness', 'Easy to Quote', 69)] },
   },
@@ -235,7 +235,7 @@ export const CITING_LANES: CitingData[] = [
     ],
   },
   {
-    laneName: 'Online sellers', business: 'Harbor Wallet Co.', question: 'best waterproof travel wallet under $80',
+    laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40',
     latest: '#3', firstCited: 'gearjudge.com', example: true,
     history: [
       { date: 'Oct 22', result: 'Not cited', cited: false },
@@ -363,8 +363,8 @@ export type ShareData = { laneName: string; business: string; question: string; 
 export const SHARE_LANES: ShareData[] = [
   { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', answers: 3, example: true,
     brands: [{ name: 'Bright Smile Dental', mentions: 2, avgPosition: 2.0, you: true }, { name: 'Capital Smile Studio', mentions: 3, avgPosition: 1.3 }] },
-  { laneName: 'Online sellers', business: 'Harbor Wallet Co.', question: 'best waterproof travel wallet under $80', answers: 3, example: true,
-    brands: [{ name: 'Harbor Wallet Co.', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Carrysmith', mentions: 3, avgPosition: 1.3 }, { name: 'Pathfold', mentions: 1, avgPosition: 3.0 }] },
+  { laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40', answers: 3, example: true,
+    brands: [{ name: 'Harbor Goods Co.', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Kestrel Goods', mentions: 3, avgPosition: 1.3 }, { name: 'Fernway', mentions: 1, avgPosition: 3.0 }] },
   { laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer', answers: 3, example: true,
     brands: [{ name: 'Quillpost', mentions: 3, avgPosition: 1.7, you: true }, { name: 'Newsletterhub', mentions: 2, avgPosition: 2.5 }] },
   { laneName: 'Developers', business: 'Tinyroute', question: 'best framework for a small API on Cloudflare Workers', answers: 3, example: true,
@@ -443,8 +443,8 @@ export type DescribeData = { laneName: string; business: string; question: strin
 export const DESCRIBE_LANES: DescribeData[] = [
   { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', mentioned: true, tone: 'Positive', engine: 'Gemini',
     wording: 'Described as modern and transparent on pricing.', example: false },
-  { laneName: 'Online sellers', business: 'Harbor Wallet Co.', question: 'best waterproof travel wallet under $80', mentioned: true, tone: 'Negative', engine: 'ChatGPT',
-    wording: 'Well made and waterproof, but reviewers say the zip sticks in cold weather.', example: true },
+  { laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40', mentioned: true, tone: 'Negative', engine: 'ChatGPT',
+    wording: 'Keeps drinks cold all day, but reviewers say the lid can leak when tipped over.', example: true },
   { laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer', mentioned: true, tone: 'Neutral', engine: 'Perplexity',
     wording: 'A simple newsletter tool with flat pricing, lighter on automation.', example: true },
   { laneName: 'Developers', business: 'Tinyroute', question: 'best framework for a small API on Cloudflare Workers', mentioned: true, tone: 'Mixed', engine: 'Claude',
