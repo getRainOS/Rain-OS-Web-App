@@ -31,6 +31,37 @@ const LLMS_TXT_MIN_CONTENT_LENGTH = 40;
 // Where common frameworks draw the page once JavaScript runs.
 const APP_CONTAINERS = '#root,#app,#__next,#__nuxt,#___gatsby,#svelte,app-root';
 
+/**
+ * Builders that say they send verified crawlers a ready-made copy of the page,
+ * while everyone else (this scanner included) gets the empty version.
+ * Lovable: docs.lovable.dev/features/seo-aeo. Bolt: "SEO boosting", paid plans.
+ * Code exported from them and hosted elsewhere has no such copy, but it can
+ * carry the same marks, so a match means "can't tell", never "fine".
+ */
+function detectBuilderCopy(html: string, pageUrl: string): 'Lovable' | 'Bolt' | null {
+  let host = '';
+  try { host = new URL(pageUrl).hostname.toLowerCase(); } catch { /* no host to check */ }
+  if (/\.lovable(project)?\.(app|com)$/.test(host) || /cdn\.gpteng\.co|lovable-uploads|lovable\.dev|content=["']Lovable/i.test(html)) return 'Lovable';
+  if (/\.bolt\.host$/.test(host) || /bolt\.new/i.test(html)) return 'Bolt';
+  return null;
+}
+
+/** What a reader that doesn't run JavaScript gets from this page. */
+export function readWithoutJs(html: string, pageUrl: string): { text: string; isEmpty: boolean; builderCopy: 'Lovable' | 'Bolt' | null } {
+  // Code and "please enable JavaScript" notices are not page text. Builder
+  // sites often load just one script into an empty container, so a container
+  // like that counts as a sign on its own.
+  const $ = cheerio.load(html);
+  const codeScripts = $('script').filter((_, el) => !/json/i.test($(el).attr('type') || '')).length;
+  $('script,style,noscript,template').remove();
+  // A space after each element, so neighbouring blocks don't run together.
+  $('body *').after(' ');
+  const text = $('body').text().replace(/\s+/g, ' ').trim();
+  const emptyAppContainer = $(APP_CONTAINERS).toArray().some(el => $(el).text().trim().length < 50);
+  const isEmpty = text.length < 200 && (codeScripts > 5 || (codeScripts > 0 && emptyAppContainer));
+  return { text, isEmpty, builderCopy: detectBuilderCopy(html, pageUrl) };
+}
+
 export interface TechnicalSignals {
   // Schema
   hasSchemaMarkup: boolean;
@@ -76,6 +107,8 @@ export interface TechnicalSignals {
   // JS rendering
   isJsRendered: boolean;
   jsRenderingWarning: string | null;
+  // The builder that may send crawlers its own copy of this empty page, if any.
+  builderCopy: 'Lovable' | 'Bolt' | null;
   // llms.txt
   hasLlmsTxt: boolean;
   // true when llms.txt exists but is too thin to be useful (e.g. a
@@ -562,17 +595,11 @@ export async function scanUrlForTechnicalSignals(
       .length > 0;
 
   // ─── JS rendering detection ─────────────────────────────────────────────────
-  // What a reader that doesn't run JavaScript gets. Code and "please enable
-  // JavaScript" notices are not page text. Sites from builders such as Lovable
-  // and Bolt often load just one script into an empty container, so a container
-  // like that counts as a sign on its own.
-  const $visible = cheerio.load(html);
-  $visible('script,style,noscript,template').remove();
-  const visibleLength = $visible('body').text().replace(/\s+/g, ' ').trim().length;
-  const codeScripts = $('script').filter((_, el) => !/json/i.test($(el).attr('type') || '')).length;
-  const emptyAppContainer = $visible(APP_CONTAINERS).toArray()
-    .some(el => $visible(el).text().trim().length < 50);
-  const jsRendered = visibleLength < 200 && (codeScripts > 5 || (codeScripts > 0 && emptyAppContainer));
+  const page = readWithoutJs(html, pageUrl);
+  // On a builder that sends crawlers a ready-made copy, an empty page here
+  // proves nothing, so it isn't marked down.
+  const jsRendered = page.isEmpty && !page.builderCopy;
+  signals.builderCopy = page.isEmpty ? page.builderCopy : null;
   signals.isJsRendered = jsRendered;
   signals.jsRenderingWarning = jsRendered
     ? 'Page requires JavaScript. AI crawlers see an empty page.'

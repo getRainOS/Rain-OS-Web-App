@@ -933,6 +933,9 @@ export default function Home() {
                 <button onClick={start} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Check my site free <ArrowRight className="w-4 h-4" />
                 </button>
+                <Link to="/ai-check" className="h-11 px-6 rounded-md border border-white/15 text-[15px] font-medium text-white hover:bg-white/5 transition-colors inline-flex items-center">
+                  Can AI read your site?
+                </Link>
               </div>
             </motion.div>
 

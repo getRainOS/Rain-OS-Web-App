@@ -20,6 +20,7 @@ import BlogIndex from './pages/BlogIndex.tsx';
 import BlogPost from './pages/BlogPost.tsx';
 import AIReadabilityPage from './pages/AIReadabilityPage.tsx';
 import HowWeScorePage from './pages/HowWeScorePage.tsx';
+import AiCheckPage from './pages/AiCheckPage.jsx';
 import { PUBLIC_PATHS, TOOL_PATHS, getPageMeta } from './lib/pageMeta.js';
 
 export { PUBLIC_PATHS, getPageMeta };
@@ -41,6 +42,7 @@ const PAGES = {
   '/blog/:slug': <BlogPost />,
   '/ai-readability': <AIReadabilityPage />,
   '/how-we-score': <HowWeScorePage />,
+  '/ai-check': <AiCheckPage />,
   ...Object.fromEntries(TOOL_PATHS.map(path => [path, <ToolPage slug={path.slice(1)} />])),
 };
 
@@ -50,7 +52,7 @@ export function render(path) {
       <StaticRouter location={path}>
         <Routes>
           {Object.entries(PAGES).map(([p, page]) => (
-            <Route key={p} path={p} element={<LandingWrapper light={p === '/' || p === '/vibe-coders'}>{page}</LandingWrapper>} />
+            <Route key={p} path={p} element={<LandingWrapper light={['/', '/vibe-coders', '/ai-check'].includes(p)}>{page}</LandingWrapper>} />
           ))}
         </Routes>
       </StaticRouter>

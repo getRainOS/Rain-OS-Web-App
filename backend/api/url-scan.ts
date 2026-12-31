@@ -170,6 +170,12 @@ export default async function handler(req: express.Request, res: express.Respons
     const brand = givenBrand || pageBrandName(rawHtml, url);
 
     if (!scan.extractedText || scan.extractedText.trim().length < 50) {
+      if (scan.signals.builderCopy) {
+        return res.status(422).json({
+          error: 'builder_copy',
+          message: `We couldn't read this page. ${scan.signals.builderCopy} can send AI crawlers a ready-made copy that our scanner doesn't get, so your page may be fine. To check your wording, paste the text into Content Optimizer. This scan didn't use one of your analyses.`,
+        } as ApiError);
+      }
       if (scan.signals.isJsRendered) {
         return res.status(422).json({
           error: 'empty_page',

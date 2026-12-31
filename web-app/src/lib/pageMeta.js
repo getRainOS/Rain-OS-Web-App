@@ -12,6 +12,7 @@ export const DEFAULT_META = {
 
 const PAGES = {
   '/': DEFAULT_META,
+  '/ai-check': { title: 'Can AI read your site? Free check | rain OS', description: 'Paste your web address and see the text AI crawlers get without running JavaScript. Free, no signup.' },
   '/pricing': { title: 'Pricing | rain OS', description: 'Compare the Free, Pro and Business plans. Start with 5 free analyses, no credit card needed.' },
   '/local-business': { title: 'AI search for local businesses | rain OS', description: 'Check what AI tools say about your local business and what to change on your website, in plain English.' },
   '/product-sellers': { title: 'AI shopping visibility for product sellers | rain OS', description: 'Score your product page on the facts AI shopping assistants look for, and see the fix for each gap.' },

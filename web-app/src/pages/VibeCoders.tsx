@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Check } from 'lucide-react';
 import TrackDemo from '../components/marketing/TrackDemo';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import MarketingNav from '@/components/marketing/MarketingNav';
 import VibeWorkflowDiagram from '@/components/VibeWorkflowDiagram';
 import SiteFooter from '@/components/marketing/SiteFooter';
@@ -89,7 +89,7 @@ export default function VibeCoders() {
               </h2>
 
               <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-                Sites built with Bolt, Lovable, Cursor or v0 often hide their content from AI.
+                Sites built with AI tools can hide their content from AI crawlers.
                 Rain OS shows what's missing and how to fix it.
               </p>
             </motion.div>
@@ -121,15 +121,16 @@ export default function VibeCoders() {
               transition={{ duration: 0.6, delay: 0.35 }}
               className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2"
             >
-              <button
-                onClick={() => navigate('/login')}
-                className="flex items-center gap-2 text-black rounded-xl px-8 py-3.5 text-sm font-bold transition-all hover:scale-105 active:scale-95 group"
-                style={{ background: 'var(--cyan)' }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = '#d4d4d4')}
-                onMouseLeave={(e) => (e.currentTarget.style.background = 'var(--cyan)')}
+              <Link
+                to="/ai-check"
+                style={{ color: '#000000' }}
+                className="flex items-center gap-2 bg-white text-black rounded-xl px-8 py-3.5 text-sm font-bold transition-all hover:scale-105 hover:bg-neutral-300 active:scale-95 group"
               >
-                Scan my repo or URL free
+                Can AI read my site? Check free
                 <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <button onClick={() => navigate('/login')} className="px-4 py-3.5 text-sm font-semibold text-neutral-300 hover:text-white transition-colors">
+                Or scan my repo
               </button>
             </motion.div>
           </div>

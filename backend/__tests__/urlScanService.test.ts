@@ -210,6 +210,15 @@ describe('scanUrlForTechnicalSignals — JS rendering detection', () => {
     expect(r.signals.isJsRendered).toBe(true);
   });
 
+  it('does not mark down an empty page whose builder may send crawlers a copy', async () => {
+    const shell = '<div id="root"></div><script type="module" src="/assets/index.js"></script>';
+    const hosted = await scanUrlForTechnicalSignals(wrap(shell), 'https://my-app.lovable.app/');
+    expect(hosted.signals.isJsRendered).toBe(false);
+    expect(hosted.signals.builderCopy).toBe('Lovable');
+    const marked = await scanUrlForTechnicalSignals(wrap(shell, '<meta name="author" content="Lovable" />'), 'https://x.test/');
+    expect(marked.signals.builderCopy).toBe('Lovable');
+  });
+
   it('does not count inline code as page text', async () => {
     const html = wrap(`<div id="__next"></div><script>${'var a = 1; '.repeat(60)}</script>`);
     const r = await scanUrlForTechnicalSignals(html, 'https://x.test/');

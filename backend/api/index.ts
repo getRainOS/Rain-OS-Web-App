@@ -1,6 +1,7 @@
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { costlyLimiter } from '../services/costlyLimiter';
+import aiCheckHandler, { aiCheckLimiter } from './ai-check';
 import { isAllowedOrigin } from '../services/corsOrigins';
 // api/index.ts
 import express from 'express';
@@ -197,6 +198,7 @@ app.post('/api/users/me/delete-account', deleteAccountHandler);
 app.post('/api/users/me/location', locationHandler);
 app.get('/api/engines', enginesHandler);
 app.get('/api/public/engines', publicEnginesHandler);
+app.post('/api/public/ai-check', aiCheckLimiter, aiCheckHandler);
 app.post('/api/local-listing', localListingHandler);
 app.post('/api/maps-grid', mapsGridHandler);
 app.get('/api/lane-stats', laneStatsHandler);

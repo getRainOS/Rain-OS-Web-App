@@ -11,6 +11,8 @@ import CheckProgress from '../components/CheckProgress.jsx';
 import Select from '../components/Select.jsx';
 import { api } from '../api/client.js';
 import { useApp } from '../context/AppContext.jsx';
+import { clearPendingScan } from '../lib/pendingScan.js';
+import { EMPTY_PAGE_FIX } from '../lib/emptyPageFix.js';
 import PillarScores from '../components/PillarScores.jsx';
 import ArtifactBlock from '../components/ArtifactBlock.jsx';
 import CitationCrossPromo from '../components/CitationCrossPromo.jsx';
@@ -111,13 +113,6 @@ const PLATFORMS = [
   { value: 'webflow', label: 'Webflow' },
   { value: 'generic', label: 'Other / Generic' },
 ];
-
-// The one fix that matters when a page arrives empty (the 'empty_page' answer).
-const EMPTY_PAGE_FIX = [{
-  issue: 'The page arrives empty and its text only appears after JavaScript runs',
-  severity: 'high',
-  recommendation: 'Put the real text of every public page in the HTML the server sends, using pre-rendering at build time or server-side rendering. Give each page its own title and meta description. Keep the design and behavior the same, and leave signed-in pages as they are. Then tell me how to confirm it with View Page Source (not Inspect).',
-}];
 
 function buildFixPrompt(platform, recommendations, url, overallScore) {
   const platformName = PLATFORMS.find(p => p.value === platform)?.label || platform;
@@ -223,6 +218,7 @@ export default function UrlScanner() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [url, setUrl] = useState(() => normalizeUrlInput(searchParams.get('url') || ''));
+  useEffect(clearPendingScan, []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [errorCode, setErrorCode] = useState('');
@@ -408,6 +404,9 @@ export default function UrlScanner() {
         {error && (
           <p className={styles.error}>
             {error}
+            {errorCode === 'builder_copy' && (
+              <> <Link to="/analyze" className={styles.inlineLink}>Go to Content Optimizer →</Link></>
+            )}
             {errorCode === 'insufficient_content' && (
               <> <Link to="/repo-analysis" className={styles.inlineLink}>Go to Repo Analysis →</Link></>
             )}

@@ -27,6 +27,7 @@ import Upgrade from './pages/Upgrade.jsx';
 import Settings from './pages/Settings.jsx';
 import ConfirmEmail from './pages/ConfirmEmail.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
+import { nextPathAfterAuth } from './lib/pendingScan.js';
 import RouteMeta from './components/RouteMeta.jsx';
 import LandingWrapper from './components/LandingWrapper.jsx';
 
@@ -46,6 +47,7 @@ const ToolPage = lazyWithRetry(() => import('./pages/ToolPage.tsx'));
 const BlogIndex = lazyWithRetry(() => import('./pages/BlogIndex.tsx'));
 const BlogPost = lazyWithRetry(() => import('./pages/BlogPost.tsx'));
 const AIReadabilityPage = lazyWithRetry(() => import('./pages/AIReadabilityPage.tsx'));
+const AiCheckPage = lazyWithRetry(() => import('./pages/AiCheckPage.jsx'));
 const HowWeScorePage = lazyWithRetry(() => import('./pages/HowWeScorePage.tsx'));
 
 const BASE_API = 'https://api.getrainos.com';
@@ -197,7 +199,7 @@ function AuthCallbackRoute({ onAuth }) {
           const userData = await syncWithBackend(session.access_token);
           setApiKey(userData.apiKey);
           onAuth(userData.apiKey, userData);
-          navigate('/dashboard', { replace: true });
+          navigate(nextPathAfterAuth(), { replace: true });
         } catch {
           navigate('/login', { replace: true });
         }
@@ -234,7 +236,7 @@ function AuthModalRoute({ onAuth }) {
           if (pending.pendingContent) {
             navigate('/analyze', { replace: true, state: { pendingContent: pending.pendingContent } });
           } else {
-            navigate('/dashboard', { replace: true });
+            navigate(nextPathAfterAuth(), { replace: true });
           }
         }}
         onBack={() => navigate('/')}
@@ -261,6 +263,7 @@ function AppRoutes({ apiKey, onAuth }) {
             }
           />
           <Route path="/demo" element={<DemoStart />} />
+          <Route path="/ai-check" element={<LandingWrapper light><AiCheckPage /></LandingWrapper>} />
           <Route path="/local-business" element={<LandingWrapper><LocalBusinessPage onBack={() => navigate('/')} /></LandingWrapper>} />
           <Route path="/login" element={<AuthModalRoute onAuth={onAuth} />} />
             <Route path="/confirm" element={<ConfirmEmail />} />
@@ -296,8 +299,8 @@ function AppRoutes({ apiKey, onAuth }) {
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/demo" element={<DemoStart />} />
-        <Route path="/login" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/auth/callback" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/login" element={<Navigate to={nextPathAfterAuth()} replace />} />
+        <Route path="/auth/callback" element={<Navigate to={nextPathAfterAuth()} replace />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/analyze" element={<ContentAnalyzer />} />
           <Route path="/analyze/:id" element={<ContentAnalyzer />} />
@@ -318,6 +321,7 @@ function AppRoutes({ apiKey, onAuth }) {
         <Route path="/upgrade" element={<Upgrade />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/local-business" element={<Navigate to="/dashboard" replace />} />
+        <Route path="/ai-check" element={<LandingWrapper light><Suspense fallback={null}><AiCheckPage /></Suspense></LandingWrapper>} />
         <Route path="/content-writers" element={<LandingWrapper><ContentWriters /></LandingWrapper>} />
         <Route path="/pricing" element={<LandingWrapper><PricingPage /></LandingWrapper>} />
         <Route path="/product-sellers" element={<LandingWrapper><ProductSellers /></LandingWrapper>} />
