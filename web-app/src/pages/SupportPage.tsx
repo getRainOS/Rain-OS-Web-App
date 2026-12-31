@@ -104,7 +104,7 @@ const faqGroups = [
       },
       {
         q: 'Is the GitHub integration secure?',
-        a: 'Yes. We request read-only access to your repos, encrypt your GitHub token at rest using AES-256-CBC, and never store your source code after analysis completes. You can disconnect GitHub at any time from Settings, which permanently deletes your stored token.',
+        a: 'Yes. GitHub asks you to approve read and write access, because Rain OS can open a pull request with fixes if you ask it to. We only read the files a scan needs, and never write unless you choose to push fixes. We encrypt your GitHub token at rest using AES-256-CBC, and don't keep your source code after analysis completes. You can disconnect GitHub at any time from Settings, which permanently deletes your stored token.',
       },
     ],
   },

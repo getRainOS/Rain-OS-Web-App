@@ -31,7 +31,7 @@ const sections = [
   {
     title: 'GitHub Integration',
     body: [
-      'If you connect your GitHub account, we request read-only access to your repositories. We use this access only to fetch the specific source files required for Repo Analysis (README, package.json, index.html, robots.txt, llms.txt, and similar).',
+      'If you connect your GitHub account, GitHub asks you to approve access to your repositories, including private ones. That GitHub permission covers both reading and writing. We use it to list your repositories and file names, and to read the specific files Repo Analysis needs (README, package.json, index.html, robots.txt, llms.txt, and similar). We only write to a repository when you choose to push fixes, and those go to a new branch as a pull request for you to review.',
       'We do not store your GitHub access token in plaintext. It is encrypted using AES-256-CBC before being written to our database.',
       'We never read, store, or process any repository files beyond what is required to generate your analysis. Your source code is not retained after analysis is complete.',
       'You can disconnect your GitHub account at any time from the Settings page, which permanently deletes your stored token.',

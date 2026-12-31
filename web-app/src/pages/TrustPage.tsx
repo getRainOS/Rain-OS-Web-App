@@ -23,7 +23,7 @@ const PROVIDERS = [
   ['Supabase', 'Handles sign-in sessions.', 'Your email and sign-in details'],
   ['Stripe', 'Processes payments. We never see your full card number.', 'Billing details'],
   ['Resend', 'Sends account and alert emails.', 'Your email address and the email content'],
-  ['GitHub', 'Only if you connect it: reads the files Repo Analysis needs.', 'Read-only repository access'],
+  ['GitHub', 'Only if you connect it: reads the files Repo Analysis needs, and opens a pull request with fixes when you ask for one.', 'Read and write access to your repositories'],
 ];
 
 const STORED = [
