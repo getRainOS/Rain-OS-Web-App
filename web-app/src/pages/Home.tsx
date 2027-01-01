@@ -930,7 +930,7 @@ export default function Home() {
               </div>
               </div>
               <div className="mt-10 flex flex-col items-center gap-4">
-                <Link to="/ai-check" className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                <Link to="/ai-check" style={{ color: '#000000' }} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Check my site free <ArrowRight className="w-4 h-4" />
                 </Link>
                 <p className="text-sm text-neutral-400">No signup. Takes a few seconds.</p>
