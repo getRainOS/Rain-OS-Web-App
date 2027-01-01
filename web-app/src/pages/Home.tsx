@@ -926,16 +926,14 @@ export default function Home() {
               </h1>
               <EngineCycle names={engines} />
               <div className="mt-7 w-0 min-w-full space-y-4 text-lg md:text-xl text-neutral-400 leading-relaxed text-center">
-                <p>People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.</p>
+                <p><span className="text-white">Can AI read your site?</span> People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.</p>
               </div>
               </div>
-              <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button onClick={start} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <div className="mt-10 flex flex-col items-center gap-4">
+                <Link to="/ai-check" className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Check my site free <ArrowRight className="w-4 h-4" />
-                </button>
-                <Link to="/ai-check" className="h-11 px-6 rounded-md border border-white/15 text-[15px] font-medium text-white hover:bg-white/5 transition-colors inline-flex items-center">
-                  Can AI read your site?
                 </Link>
+                <p className="text-sm text-neutral-400">No signup. Takes a few seconds.</p>
               </div>
             </motion.div>
 
