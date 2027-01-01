@@ -679,7 +679,7 @@ function buildRecommendations(signals: RepoSignals, owner: string, repo: string)
 
 function buildVibeCodePrompt(recs: RepoRecommendation[], owner: string, repo: string): string {
   if (recs.length === 0) {
-    return `Nice — ${owner}/${repo} already passes rain OS's AI-readability checks. No fixes needed right now.`;
+    return `Nice — ${owner}/${repo} already passes Rain OS's AI-readability checks. No fixes needed right now.`;
   }
 
   const lines: string[] = [

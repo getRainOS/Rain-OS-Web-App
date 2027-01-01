@@ -74,7 +74,7 @@ export function digestEmail(s: WeekSummary, fix: { text: string; href: string } 
       ${s.topSource ? `<h2 style="font-size: 15px; margin: 0 0 6px;">Where AI looked</h2>
       <p style="margin: 0 0 20px;">Most answers used ${escapeHtml(s.topSource)}. ${escapeHtml(sourceTip(s.topSource))}</p>` : ''}
       <p style="margin: 0 0 20px;">${button(`${app}/dashboard`, 'Open your dashboard')}</p>
-      <p style="color: #666; font-size: 12px;">You get this because you track questions in rain OS. <a href="${unsubscribe || `${app}/settings`}" style="color:#666;">Unsubscribe</a>.</p>
+      <p style="color: #666; font-size: 12px;">You get this because you track questions in Rain OS. <a href="${unsubscribe || `${app}/settings`}" style="color:#666;">Unsubscribe</a>.</p>
     </div>`;
   const subject = s.recommended ? `AI recommended you ${s.recommended} of ${s.answers} times this week` : 'Your week in AI answers';
   return { subject, html };
