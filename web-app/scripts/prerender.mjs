@@ -31,7 +31,7 @@ const description = shell.match(/<meta name="description"[^>]*>/)[0];
 function shareTags(route, meta) {
   const checker = route === '/ai-check' || route === '/vibe-coders';
   const tags = [
-    ['property', 'og:site_name', 'rain OS'],
+    ['property', 'og:site_name', 'Rain OS'],
     ['property', 'og:type', route.startsWith('/blog/') ? 'article' : 'website'],
     ['property', 'og:title', meta.title],
     ['property', 'og:description', meta.description],
@@ -39,7 +39,7 @@ function shareTags(route, meta) {
     ['property', 'og:image', `${SITE}/images/${checker ? 'share-ai-check.png' : 'share.png'}`],
     ['property', 'og:image:width', '1200'],
     ['property', 'og:image:height', '630'],
-    ['property', 'og:image:alt', checker ? 'Can AI read your site? Free check from rain OS' : 'Are you invisible to AI? rain OS'],
+    ['property', 'og:image:alt', checker ? 'Can AI read your site? Free check from Rain OS' : 'Are you invisible to AI? Rain OS'],
     ['name', 'twitter:card', 'summary_large_image'],
   ];
   return tags.map(([key, name, value]) => `\n    <meta ${key}="${name}" content="${esc(value)}" />`).join('');
