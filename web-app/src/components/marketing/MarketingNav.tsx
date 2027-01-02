@@ -7,6 +7,12 @@ import { getApiKey } from '@/api/client.js';
 
 const SOLUTIONS = [
   {
+    label: 'Vibe Coders',
+    href: '/vibe-coders',
+    icon: Sparkles,
+    plain: 'Get the apps you build with Lovable, Bolt or Cursor found by AI.',
+  },
+  {
     label: 'Writers & marketers',
     href: '/content-writers',
     icon: PenLine,
@@ -23,12 +29,6 @@ const SOLUTIONS = [
     href: '/developers',
     icon: Code2,
     plain: 'Make your project docs clear enough that AI explains them correctly.',
-  },
-  {
-    label: 'Vibe Coders',
-    href: '/vibe-coders',
-    icon: Sparkles,
-    plain: 'Get the apps you build with Lovable, Bolt or Cursor found by AI.',
   },
   {
     label: 'Local Businesses',
