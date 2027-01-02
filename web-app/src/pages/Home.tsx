@@ -731,7 +731,7 @@ function WhoSection({ onStart }: { onStart: () => void }) {
 
 // A quiet row under the headline: the AI tools people ask. It names them, and
 // makes no claim about which ones we check.
-const AI_TOOLS = ['ChatGPT', 'Google AI Overviews', 'Gemini', 'Perplexity', 'Claude'];
+const AI_TOOLS = ['ChatGPT', 'Google AI Overviews', 'Google AI Mode', 'Gemini', 'Perplexity', 'Claude'];
 
 function EngineMark({ name }: { name: string }) {
   const key = name.toLowerCase().split(" ")[0];
@@ -755,7 +755,7 @@ function EngineMark({ name }: { name: string }) {
 
 function AiToolRow() {
   return (
-    <ul aria-label="AI tools people ask" className="mx-auto mt-7 flex max-w-[340px] flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-neutral-500 sm:max-w-none sm:gap-x-9 sm:text-[15px]">
+    <ul aria-label="AI tools people ask" className="mx-auto mt-7 flex max-w-[320px] flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-neutral-500 sm:max-w-[500px] sm:gap-x-9 lg:max-w-none lg:gap-x-7 sm:text-[15px]">
       {AI_TOOLS.map(n => (
         <li key={n} className="inline-flex items-center gap-2 whitespace-nowrap"><EngineMark name={n} />{n}</li>
       ))}
@@ -803,7 +803,7 @@ export default function Home() {
             style={{ background: 'linear-gradient(to bottom, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.012) 35%, transparent 65%)' }}
           />
           <div className="relative z-10 max-w-[1288px] mx-auto px-6 pt-28 md:pt-24 pb-16 flex flex-col items-center gap-16">
-            <motion.div className="text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+            <motion.div className="w-full text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
               <h1 className="mt-7 text-[clamp(34px,10.6vw,84px)] leading-[1] font-semibold tracking-[-0.05em] text-balance">
                 Be readable by AI.
               </h1>
