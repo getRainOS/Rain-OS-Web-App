@@ -50,12 +50,14 @@ export function locationName(country = 'US', state: string | null = null): strin
 
 export function buildTask(engine: DfsEngine, prompt: string, country = 'US', state: string | null = null): Record<string, unknown> {
   if (engine === 'ai_overviews' || engine === 'ai_mode') {
+    // Google wraps result links in google.com/goto redirects. resolve_goto_urls
+    // asks for the real address (AI Mode does this by itself), at no extra cost.
     return {
       keyword: prompt,
       location_name: locationName(country, state),
       language_code: 'en',
       device: 'desktop',
-      ...(engine === 'ai_overviews' ? { load_async_ai_overview: true } : {}),
+      ...(engine === 'ai_overviews' ? { load_async_ai_overview: true, resolve_goto_urls: true } : {}),
     };
   }
   // LLM responses take no location; the question carries any place name.
@@ -64,6 +66,9 @@ export function buildTask(engine: DfsEngine, prompt: string, country = 'US', sta
   // is told to search. Perplexity always does.
   return { user_prompt: prompt.slice(0, 500), model_name: LLM_MODELS[engine], web_search: true, ...(engine === 'claude' ? { force_web_search: true } : {}), max_output_tokens: 1200 };
 }
+
+// A link still wrapped in Google's redirect hides which site was cited.
+const isGoto = (url: string) => /^https?:\/\/(www\.)?google\.[a-z.]+\/goto\?/i.test(url);
 
 // Walk a result and collect every cited URL in order, plus the answer text.
 // Deliberately tolerant of shape: references, annotations and sources are all
@@ -84,7 +89,7 @@ function harvest(node: any, out: { urls: Array<{ url: string; title: string }>; 
   }
 }
 
-export interface DfsAnswer { text: string; sources: CitationSource[]; present: boolean; cost: number | null }
+export interface DfsAnswer { text: string; sources: CitationSource[]; present: boolean; cost: number | null; hidden: number }
 
 export function parseDataforseo(engine: DfsEngine, json: any): DfsAnswer {
   const task = json?.tasks?.[0];
@@ -106,14 +111,16 @@ export function parseDataforseo(engine: DfsEngine, json: any): DfsAnswer {
 
   const seen = new Set<string>();
   const sources: CitationSource[] = [];
+  let hidden = 0;
   for (const { url, title } of out.urls) {
+    if (isGoto(url)) { hidden++; continue; }
     const clean = url.replace(/#.*$/, '');
     if (seen.has(clean)) continue;
     seen.add(clean);
     const domain = extractDomain(clean);
     sources.push({ title: title || domain, url: clean, domain, snippet: '' });
   }
-  return { text: out.text.join('\n').trim(), sources, present, cost };
+  return { text: out.text.join('\n').trim(), sources, present, cost, hidden };
 }
 
 // Temporary errors on DataForSEO's side: search engine error, internal error.
@@ -128,7 +135,7 @@ export async function dataforseoAnswer(
   const password = process.env.DATAFORSEO_PASSWORD;
   if (!login || !password) throw new EngineError(`${DFS_ENGINE_NAMES[engine]} checks are not set up yet.`, 503, 'engine_unavailable');
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 120000);
+  const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? (engine === 'ai_overviews' ? 270000 : 120000));
   try {
     // DataForSEO's own search errors (40101 and the like) are often temporary, so
     // those get one more try. Each try can cost a fraction of a cent.
@@ -147,7 +154,12 @@ export async function dataforseoAnswer(
       const taskStatus = json?.tasks?.[0]?.status_code;
       if (res.ok && json?.status_code === 20000 && (!taskStatus || taskStatus === 20000)) {
         const answer = parseDataforseo(engine, json);
-        console.log(`[dataforseo] ${engine} ok: answer shown ${answer.present}, ${answer.sources.length} sources, ${answer.text.length} characters`);
+        // Never report "not cited" when every source was hidden from us.
+        if (answer.hidden && !answer.sources.length) {
+          console.error(`[dataforseo] ${engine}: all ${answer.hidden} source links were unresolved Google redirects`);
+          throw new EngineError(`${DFS_ENGINE_NAMES[engine]} is temporarily unavailable. Try again later.`, 503, 'engine_unavailable');
+        }
+        console.log(`[dataforseo] ${engine} ok: answer shown ${answer.present}, ${answer.sources.length} sources, ${answer.hidden} hidden, ${answer.text.length} characters`);
         return answer;
       }
       const msg = json?.tasks?.[0]?.status_message || json?.status_message || `Request failed (${res.status})`;

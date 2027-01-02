@@ -33,9 +33,19 @@ describe('DataForSEO adapter (sample responses — unverified against the live A
   it('builds the request: location for Google, prompt only for LLMs', () => {
     expect(locationName('US', 'TX')).toBe('Texas,United States');
     expect(locationName('GB')).toBe('United Kingdom');
-    expect(buildTask('ai_overviews', 'q', 'US', 'FL')).toMatchObject({ keyword: 'q', location_name: 'Florida,United States', load_async_ai_overview: true });
+    expect(buildTask('ai_overviews', 'q', 'US', 'FL')).toMatchObject({ keyword: 'q', location_name: 'Florida,United States', load_async_ai_overview: true, resolve_goto_urls: true });
     expect(buildTask('perplexity', 'q')).toMatchObject({ user_prompt: 'q', model_name: 'sonar', web_search: true });
     expect(buildTask('claude', 'q'.repeat(600))).toMatchObject({ user_prompt: 'q'.repeat(500), model_name: 'claude-haiku-4-5', force_web_search: true });
+  });
+
+  it('never counts a wrapped Google redirect as a source, and fails rather than say "not cited" when all are wrapped', async () => {
+    vi.stubEnv('DATAFORSEO_LOGIN', 'l'); vi.stubEnv('DATAFORSEO_PASSWORD', 'p');
+    const wrap = (...urls: string[]) => ({ status_code: 20000, tasks: [{ status_code: 20000, result: [{ items: [{ type: 'ai_overview', references: urls.map(url => ({ url, title: 't' })) }] }] }] });
+    const mixed = parseDataforseo('ai_overviews', wrap('https://google.com/goto?url=CAES', 'https://sweetco.com/a'));
+    expect(mixed.sources.map(s => s.domain)).toEqual(['sweetco.com']);
+    expect(mixed.hidden).toBe(1);
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => wrap('https://google.com/goto?url=CAES') }));
+    await expect(runDataforseoCitationCheck('ai_overviews', 'best wedding cake bakery', 'https://sweetco.com')).rejects.toThrow('temporarily unavailable');
   });
 
   it('tries once more after a temporary search error, and not after an account error', async () => {
