@@ -5,9 +5,14 @@ import { ChevronDown, Menu, X, ArrowRight, PenLine, ShoppingBag, Code2, Sparkles
 import { useNavigate, useLocation } from 'react-router-dom';
 import { getApiKey } from '@/api/client.js';
 
-const SOLUTIONS = [
+function Tag({ children }: { children: string }) {
+  return <span className="ml-2 rounded border border-white/20 px-1.5 py-px text-[10px] font-medium text-neutral-300">{children}</span>;
+}
+
+const SOLUTIONS: { label: string; tag?: string; href: string; icon: typeof Sparkles; plain: string; color?: string }[] = [
   {
     label: 'Vibe Coders',
+    tag: 'New',
     href: '/vibe-coders',
     icon: Sparkles,
     plain: 'Get the apps you build with Lovable, Bolt or Cursor found by AI.',
@@ -158,7 +163,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                               <Icon className="w-4 h-4" />
                             </span>
                             <span className="flex flex-col">
-                              <span className="text-sm font-medium text-white">{s.label}</span>
+                              <span className="text-sm font-medium text-white">{s.label}{s.tag && <Tag>{s.tag}</Tag>}</span>
                               <span className="mt-0.5 text-xs leading-relaxed text-neutral-400">{s.plain}</span>
                             </span>
                           </a>
@@ -274,7 +279,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                       style={{ background: s.color }}
                     />
                     <div>
-                      <div className={"text-sm font-medium text-white"}>{s.label}</div>
+                      <div className={"text-sm font-medium text-white"}>{s.label}{s.tag && <Tag>{s.tag}</Tag>}</div>
                       <div className={"text-xs text-neutral-500"}>{s.plain}</div>
                     </div>
                   </a>
