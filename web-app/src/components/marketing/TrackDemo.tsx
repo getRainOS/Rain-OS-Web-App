@@ -11,8 +11,9 @@ const MOVE_S = 1.2; // lines and gauges move over the same time
 const CORE = [0, 1, 2, 4]; // the four core pillars get gauges and lines
 const LANE_ONLY = [3, 5]; // online sellers and local business: shown faint, not drawn
 const PER_CYCLE = CORE.length + 1; // one slot per core pillar, then a hold
-// Start and end score for each core pillar's climb.
-const RANGE: Record<number, [number, number]> = { 0: [36, 91], 1: [44, 84], 2: [34, 79], 4: [30, 73] };
+// Start and end score for each core pillar's climb: the same example page as
+// LANE_EXAMPLES[0] in ToolVisuals (49 before, 71 after), so the samples agree.
+const RANGE: Record<number, [number, number]> = { 0: [45, 70], 1: [50, 68], 2: [52, 74], 4: [48, 71] };
 const W = 560;
 const H = 200;
 const PAD = 12;
@@ -62,10 +63,12 @@ export function Gauge({ label, value, color = '#ffffff', dim = false }: { label:
   );
 }
 
-export default function TrackDemo({ showLaneOnly = true }: { showLaneOnly?: boolean } = {}) {
+export default function TrackDemo({ showLaneOnly = true, still = false }: { showLaneOnly?: boolean; still?: boolean } = {}) {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { amount: 0.35 });
-  const reduce = useReducedMotion();
+  // "still" opens on the finished chart instead of drawing it in.
+  const reduced = useReducedMotion();
+  const reduce = reduced || still;
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (reduce || !inView) return;
@@ -82,11 +85,6 @@ export default function TrackDemo({ showLaneOnly = true }: { showLaneOnly?: bool
     <div
       ref={ref}
       className="rounded-md border border-white/[0.07] bg-black p-5"
-      style={{
-        backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px)',
-        backgroundSize: '16px 16px',
-        backgroundPosition: '-4px -4px',
-      }}
     >
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_200px] lg:gap-0 items-stretch">
         <div className="min-w-0 lg:pr-8">

@@ -262,20 +262,19 @@ const TRACK_ROWS: TrackRow[][] = [
     { q: 'typed API framework for Node', status: 'Not cited', tone: 'bad', history: [true, true, false, false] },
   ],
   [ // Vibe coders
-    { q: 'easiest way to add a booking page to an AI-built app', status: 'Not cited', tone: 'bad', history: [true, false, false, false] },
-    { q: 'booking widget for a no-code app', status: 'Cited? confirming', tone: 'warn', history: [false, false, true, true] },
-    { q: 'scheduling app to embed in an AI-built site', status: 'Cited', tone: 'good', history: [false, true, true, true] },
+    { q: 'easiest way to add a booking page to an AI-built app', status: 'Cited', tone: 'good', history: [false, false, true, true] },
+    { q: 'booking widget for a no-code app', status: 'Cited? confirming', tone: 'warn', history: [false, false, false, true] },
+    { q: 'scheduling app to embed in an AI-built site', status: 'Not cited', tone: 'bad', history: [false, false, false, false] },
   ],
 ];
 const TONE_TEXT = { good: 'text-white', bad: 'text-[#F87171]', warn: 'text-[#FBBF24]' } as const;
 
 export function TrackExample({ index, inline = false, engine = 'All AI engines' }: { index: number; inline?: boolean; engine?: string }) {
   const rows = TRACK_ROWS[index];
-  const inner = inline ? '' : 'max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10';
+  const inner = inline ? '' : 'max-w-[1104px] mx-auto px-6';
   return (
     <div className={inline ? 'mt-16 md:mt-20 mb-16 md:mb-20' : 'relative z-10 py-28 border-t border-white/[0.06]'}>
       <div className={inner}>
-        <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Tracked weekly</div>
         <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.035em] leading-[1.02] text-white">Track the questions that matter, every week</h2>
         <p className="mt-4 text-neutral-400 max-w-2xl">Re-check the questions your customers ask AI, and get an email when AI starts or stops citing you. Included with Pro and Business.</p>
         <ExampleFrame tool="Is AI Citing Me?" flush className="mt-8">

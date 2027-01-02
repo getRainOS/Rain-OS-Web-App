@@ -322,29 +322,6 @@ export function CitationPanel({ data }: { data: CitingData }) {
 }
 
 // Cycles through the lanes, one question at a time, so each lane's result is shown.
-export function CitationRotation() {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setTimeout(() => setI(n => (n + 1) % CITING_LANES.length), 6500);
-    return () => clearTimeout(t);
-  }, [i, reduce]);
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={i}
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.45 }}
-      >
-        <CitationPanel data={CITING_LANES[i]} />
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
 // Who AI Recommends: how often the business is named across a few prompts, against
 // competitors. Local is the app's saved check; other lanes are illustrative.
 // Share of voice, as the app shows it: each brand's share of all brand mentions across the
@@ -476,26 +453,3 @@ export function DescribeCard({ data }: { data: DescribeData }) {
   );
 }
 
-// Cycles a list of cards, one lane at a time, so each lane's result is shown.
-export function LaneCycle<T>({ items, render }: { items: T[]; render: (item: T) => React.ReactNode }) {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setTimeout(() => setI(n => (n + 1) % items.length), 6500);
-    return () => clearTimeout(t);
-  }, [i, reduce, items.length]);
-  return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={i}
-        initial={reduce ? false : { opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -12 }}
-        transition={{ duration: 0.45 }}
-      >
-        {render(items[i])}
-      </motion.div>
-    </AnimatePresence>
-  );
-}
