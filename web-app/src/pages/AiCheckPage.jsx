@@ -28,7 +28,7 @@ const VERDICTS = {
 };
 
 const FAQ = [
-  { q: 'What does this check?', a: 'We load your page once without running JavaScript, the way many AI crawlers do, and show you the text we got. We also look at your title, description, main heading and robots.txt.' },
+  { q: 'What does this check?', a: 'We load your page once without running JavaScript, the way many AI crawlers do, and show you the text we got. We also look at your title, description, main heading and robots.txt. Then we preview how your page asks to look on Google.' },
   { q: 'My site looks fine in my browser. Why would it be empty?', a: 'Your browser runs JavaScript and draws the page. Many sites made with AI tools send an empty page first and fill it in afterwards. People see the finished page. A crawler that stops at the first step sees nothing.' },
   { q: 'Does this affect sites built with Lovable or Bolt?', a: "It depends on the host. Lovable says apps created since May 13, 2026 send full pages, and older ones it hosts send AI crawlers a ready-made copy. Bolt offers something similar on paid plans. If you exported your code and host it somewhere else, check it here." },
   { q: 'Will passing get me mentioned by ChatGPT?', a: "No one can promise that. Being readable is the first step: AI can't quote a page it can't read." },
@@ -41,6 +41,29 @@ function CheckRow({ ok, children }) {
       {ok ? <Check className="mt-0.5 h-4 w-4 shrink-0 text-white" aria-label="Pass" /> : <X className="mt-0.5 h-4 w-4 shrink-0 text-red-400" aria-label="Needs fixing" />}
       <span>{children}</span>
     </li>
+  );
+}
+
+// What the page asks Google to show. Google can change any of it.
+function SearchPreview({ search, url }) {
+  let host = url;
+  try { host = new URL(url).hostname.replace(/^www\./, ''); } catch { /* shown as typed */ }
+  return (
+    <div className="mt-8 border-t border-white/10 pt-6">
+      <h3 className="font-semibold text-white">How you ask to look on Google</h3>
+      <div className="mt-3 rounded-lg border border-white/10 bg-black p-4">
+        <p className="text-sm text-neutral-300">{search.siteName || host}</p>
+        <p className="break-all text-xs text-neutral-500">{host}</p>
+        <p className="mt-2 line-clamp-2 break-words text-lg leading-snug text-[#99c3ff]">{search.title || 'No title'}</p>
+        <p className="mt-1 line-clamp-3 break-words text-sm leading-relaxed text-neutral-400">{search.description || 'No description'}</p>
+      </div>
+      {search.tips.length > 0 ? (
+        <ul className="mt-4 space-y-3">{search.tips.map(t => <CheckRow key={t} ok={false}>{t}</CheckRow>)}</ul>
+      ) : (
+        <ul className="mt-4"><CheckRow ok>Your title, description and name look good</CheckRow></ul>
+      )}
+      <p className="mt-4 text-sm leading-relaxed text-neutral-500">Google may show something different. After a change, it can take days or weeks to update.</p>
+    </div>
   );
 }
 
@@ -69,10 +92,15 @@ function Result({ result, onFullReport }) {
         <CheckRow ok={checks.description}>{checks.description ? 'Has a meta description' : 'No meta description'}</CheckRow>
         <CheckRow ok={checks.heading}>{checks.heading ? 'Has a main heading' : 'No main heading (h1) without JavaScript'}</CheckRow>
         <CheckRow ok={checks.indexable}>{checks.indexable ? 'Allows search engines to list it' : 'Set to noindex, which tells search engines to leave it out'}</CheckRow>
+        {checks.quotable !== undefined && (
+          <CheckRow ok={checks.quotable}>{checks.quotable ? 'Allows Google to quote it' : 'Tells Google not to quote it, which also keeps it out of Google\'s AI answers'}</CheckRow>
+        )}
         <CheckRow ok={blockedCrawlers.length === 0}>
           {blockedCrawlers.length === 0 ? "robots.txt lets AI search tools in" : `robots.txt blocks ${blockedCrawlers.join(', ')}`}
         </CheckRow>
       </ul>
+
+      {result.search && <SearchPreview search={result.search} url={result.url} />}
 
       {result.verdict === 'empty' && (
         <div className="mt-8 border-t border-white/10 pt-6">

@@ -8,6 +8,7 @@ import { readWithoutJs } from '../services/urlScanService';
 import { blockedFromAnswers, checkAllCrawlers } from '../services/robotsCheck';
 import { assertPublicHttpUrl, safeFetch } from '../services/safeFetch';
 import { fetchFailureMessage } from './url-scan';
+import { searchPreview, snippetBlocked } from '../services/searchPreview';
 import { cleanSource, countSite } from '../services/siteCounts';
 
 export const aiCheckLimiter = rateLimit({
@@ -87,11 +88,13 @@ export default async function handler(req: express.Request, res: express.Respons
     words,
     sample: text.slice(0, SAMPLE_LENGTH),
     checks: {
-      title: !!$('title').first().text().trim(),
+      title: !!$('head title').first().text().trim(),
       description: !!($('meta[name="description"]').attr('content') || '').trim(),
       heading: $('h1').length > 0,
       indexable: !/noindex/i.test($('meta[name="robots"]').attr('content') || ''),
+      quotable: !snippetBlocked($),
     },
+    search: searchPreview($, new URL(finalUrl).pathname === '/'),
     blockedCrawlers: blockedFromAnswers(checkAllCrawlers(robots)).map(c => `${c.crawler} (${c.feeds})`),
   });
 }
