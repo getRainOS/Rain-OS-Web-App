@@ -5,7 +5,7 @@
   "description": "See what AI can read on your site, and fix the rest.",
   "start_url": "/",
   "scope": "/",
-  "display": "minimal-ui",
+  "display": "standalone",
   "background_color": "#000000",
   "theme_color": "#000000",
   "icons": [

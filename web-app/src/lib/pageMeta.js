@@ -7,7 +7,7 @@ export const SITE = 'https://www.getrainos.com';
 
 export const DEFAULT_META = {
   title: 'Rain OS: Be readable by AI',
-  description: 'Rain OS shows whether ChatGPT, Google AI, Perplexity and Claude cite your business or content, and walks you through fixing it in plain English.',
+  description: 'Rain OS checks whether AI can read and quote your website, then shows you what to fix in plain English. Start with a free check, no signup.',
 };
 
 const PAGES = {
