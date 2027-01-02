@@ -55,7 +55,7 @@ export default function PastAnalyses({ kind, title = 'Library', refreshKey, draf
       <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
         {showing === 'analyses' && (items || []).map(i => (
           <li key={i.id} style={{ borderTop: '1px solid var(--border)' }}>
-            <Link to={openHref(i)} style={rowStyle}>
+            <Link to={openHref(i)} style={{ ...rowStyle, flexWrap: 'wrap', rowGap: 2 }}>
               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{i.title || i.url || i.repo || 'Untitled analysis'}</span>
               <span style={dim}>
                 {typeof i.overall_score === 'number' ? `${i.overall_score}/100 · ` : ''}{i.count > 1 ? `${i.count} analyses · ` : ''}{day(i.analyzed_at || i.created_at)}

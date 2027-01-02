@@ -175,7 +175,7 @@ export default function Layout({ children }) {
     <div className={`${styles.root} ${isDemo() ? styles.rootDemo : ''}`}>
       {isDemo() && (
         <div className={styles.demoBar} role="status">
-          <span>You're exploring a demo with sample data.</span>
+          <span>Demo with sample data</span>
           <a href="/login" onClick={() => exitDemo()} className={styles.demoBarCta}>Sign up free</a>
           <button type="button" onClick={() => { exitDemo(); window.location.replace('/'); }} className={styles.demoBarExit}>Exit demo</button>
         </div>

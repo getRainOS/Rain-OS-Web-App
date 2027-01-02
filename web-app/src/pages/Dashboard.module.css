@@ -488,9 +488,11 @@
     align-items: flex-start;
   }
   .quickWinText {
+    flex: 0 0 calc(100% - 28px);
     min-width: 0;
   }
   .quickWinTag {
+    order: 1;
     margin-left: 28px;
   }
 }

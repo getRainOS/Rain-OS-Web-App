@@ -345,7 +345,7 @@ export default function UrlScanner() {
             <li><strong>Framer / Webflow:</strong> click "Preview" or "Share" near the top-right of your project. It'll give you a link you can copy directly.</li>
           </ul>
           <div style={{ marginTop: '10px' }}>
-            Once you've got the link, paste it into the box below and click <strong>Scan URL</strong>.
+            Once you've got the link, paste it into the box below and click <strong>Scan page</strong>.
           </div>
         </details>
       ) : null}
@@ -369,7 +369,7 @@ export default function UrlScanner() {
             className="btn btn-primary"
             disabled={loading || !hasUrlBody(url)}
           >
-            {loading ? 'Scanning…' : '◎ Scan URL'}
+            {loading ? 'Scanning…' : 'Scan page'}
           </button>
         </div>
         <RecentPicker mode="page" onPick={v => setUrl(normalizeUrlInput(v))} />

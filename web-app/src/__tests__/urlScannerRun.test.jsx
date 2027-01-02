@@ -49,7 +49,7 @@ function renderScanner() {
 }
 
 function scanButton() {
-  return screen.getByRole('button', { name: /Scan URL|Scanning/ });
+  return screen.getByRole('button', { name: /Scan page|Scanning/ });
 }
 
 describe('running a URL check', () => {

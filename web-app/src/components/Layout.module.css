@@ -664,7 +664,9 @@ button.userRow:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1
 .demoBarCta { padding: 5px 12px; border-radius: 999px; background: #ffffff; color: #0a0a0a; text-decoration: none; font-weight: 500; white-space: nowrap; }
 .demoBarExit { background: none; border: 0; color: var(--text-dim); font-size: 13px; cursor: pointer; white-space: nowrap; }
 .demoBarExit:hover { color: var(--text); }
-@media (max-width: 560px) { .demoBar > span { display: none; } }
+@media (max-width: 560px) { .demoBar { gap: 10px; padding: 0 12px; font-size: 12.5px; white-space: nowrap; } }
+/* On phones the menu button sits under the demo bar, not on top of it. */
+@media (max-width: 768px) { .rootDemo .mobileMenuBtn { top: 50px; } }
 
 /* "More tools": the tools a lane doesn't show, one click away. */
 .moreToggle {
