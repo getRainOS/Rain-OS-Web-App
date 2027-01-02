@@ -6,10 +6,9 @@ import {
   MapPin, ShoppingBag, PenLine, Sparkles, Code2, HelpCircle,
 } from 'lucide-react';
 import MarketingNav from '@/components/marketing/MarketingNav';
-import { ENGINE_ICONS } from '@/components/marketing/engineIcons';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { FAQ } from '@/components/marketing/MarketingComponents';
-import { useLiveEngines, ENGINES } from '@/lib/liveEngines';
+import { ENGINES } from '@/lib/liveEngines';
 import HeroPrompt from '@/components/marketing/HeroPrompt';
 import SourceNetwork from '@/components/marketing/SourceNetwork';
 import RainBackground from '@/components/marketing/RainBackground';
@@ -817,65 +816,6 @@ function HowItWorks() {
 
 /* ── Page ───────────────────────────────────────────────────────────────── */
 
-// Each engine's mark. ChatGPT's blossom is drawn here; the rest are brand marks from engineIcons.
-const ENGINE_MARK: Record<string, string> = {
-  ChatGPT: 'chatgpt',
-  'Google AI Overviews': 'google',
-  'Google AI Mode': 'google',
-  Gemini: 'gemini',
-  Perplexity: 'perplexity',
-  Claude: 'claude',
-};
-
-function EngineMark({ name }: { name: string }) {
-  const key = ENGINE_MARK[name];
-  if (key === 'chatgpt') {
-    return (
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[0.8em] w-[0.8em] shrink-0" fill="none" stroke="#ffffff" strokeWidth={1.6}>
-        {[0, 1, 2, 3, 4, 5].map(k => (
-          <ellipse key={k} cx={12} cy={12} rx={4.2} ry={9} transform={`rotate(${k * 30} 12 12)`} />
-        ))}
-      </svg>
-    );
-  }
-  const icon = key ? ENGINE_ICONS[key] : undefined;
-  if (!icon) return null;
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[0.8em] w-[0.8em] shrink-0">
-      <path d={icon.path} fill="#ffffff" />
-    </svg>
-  );
-}
-
-// Under the headline: each AI tool's name and mark in turn, blurring in and out,
-// at the headline's size.
-function EngineCycle({ names }: { names: string[] }) {
-  const reduce = useReducedMotion();
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    if (reduce) return;
-    const t = setInterval(() => setI(n => (n + 1) % names.length), 3000);
-    return () => clearInterval(t);
-  }, [reduce, names.length]);
-  return (
-    <div className="mt-4 flex justify-center" style={{ fontSize: 'clamp(15px, 2.6vw, 36px)' }}>
-      <AnimatePresence mode="wait">
-        <motion.span
-          key={names[i]}
-          initial={reduce ? false : { opacity: 0, y: 10, filter: 'blur(4px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, y: -10, filter: 'blur(4px)' }}
-          transition={{ duration: 0.45 }}
-          className="inline-flex items-center gap-[0.25em] whitespace-nowrap font-semibold leading-[1.1] tracking-[-0.03em] text-white"
-        >
-          <EngineMark name={names[i]} />
-          {names[i]}
-        </motion.span>
-      </AnimatePresence>
-    </div>
-  );
-}
-
 // A faint grid that appears at once, opening out from the top-left corner and fading in.
 function DrawnGrid() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -903,7 +843,6 @@ function DrawnGrid() {
 
 export default function Home() {
   const [lane, setLane] = useState(0);
-  const engines = useLiveEngines();
   const navigate = useNavigate();
   const start = () => navigate('/login');
   return (
@@ -919,16 +858,12 @@ export default function Home() {
           />
           <div className="relative z-10 max-w-[1288px] mx-auto px-6 pt-28 md:pt-24 pb-16 flex flex-col items-center gap-16">
             <motion.div className="text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              {/* The subtitle takes the headline's width: w-0 + min-w-full stops it widening the block. */}
-              <div className="mx-auto flex w-fit max-w-full flex-col items-center px-2 text-center">
-              <h1 className="mt-7 max-w-full text-[clamp(26px,3.5vw,42px)] leading-[1.02] font-semibold tracking-[-0.045em] md:whitespace-nowrap">
-                Are You Invisible to AI? Be readable by
+              <h1 className="mt-7 text-[clamp(34px,10.6vw,84px)] leading-[1] font-semibold tracking-[-0.05em] text-balance">
+                Be readable by AI.
               </h1>
-              <EngineCycle names={engines} />
-              <div className="mt-7 w-0 min-w-full space-y-4 text-lg md:text-xl text-neutral-400 leading-relaxed text-center">
-                <p><span className="text-white">Can AI read your site?</span> People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.</p>
-              </div>
-              </div>
+              <p className="mx-auto mt-7 max-w-2xl px-2 text-lg md:text-xl text-neutral-400 leading-relaxed text-balance">
+                <span className="text-white">Can AI read your site?</span> People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.
+              </p>
               <div className="mt-10 flex flex-col items-center gap-4">
                 <Link to="/ai-check" style={{ color: '#000000' }} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
                   Check my site free <ArrowRight className="w-4 h-4" />

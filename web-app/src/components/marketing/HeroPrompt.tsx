@@ -23,9 +23,9 @@ const SCENES: Scene[] = [
     prompt: "Who's the best emergency plumber near Phoenix that's open right now?",
     intro: 'Here are well-reviewed plumbers in Phoenix with 24/7 service:',
     items: [
-      { name: 'Lone Star Plumbing', why: '24/7 dispatch, 4.9★ from 800+ reviews', source: 'austinlocalguide.com' },
-      { name: 'Brightside Plumbing', why: 'Fast response and upfront pricing, licensed in Texas', source: 'brightsideplumbing.com', you: true },
-      { name: 'Radiant Plumbing', why: 'Same-day repairs across Travis County', source: 'homeservicepro.com' },
+      { name: 'Saguaro Lane Plumbing', why: '24/7 dispatch, 4.9★ from 800+ reviews', source: 'phoenixlocalguide.com' },
+      { name: 'Brightside Plumbing', why: 'Fast response and upfront pricing, licensed in Arizona', source: 'brightsideplumbing.com', you: true },
+      { name: 'Copper Basin Plumbing', why: 'Same-day repairs across Maricopa County', source: 'homeservicepro.com' },
     ],
     found: true,
   },
@@ -88,9 +88,10 @@ export default function HeroPrompt() {
   // Runs only while the whole card is on screen; it pauses when it leaves and resumes when it returns.
   const started = useInView(ref, { amount: 1 });
   const [i, setI] = useState(0);
-  const [phase, setPhase] = useState<Phase>(reduce ? 'reveal' : 'typing');
-  const [typed, setTyped] = useState(reduce ? SCENES[0].prompt.length : 0);
-  const [shown, setShown] = useState(reduce ? 3 : 0);
+  // Opens on a finished answer, so the first thing a visitor sees is never an empty box.
+  const [phase, setPhase] = useState<Phase>('reveal');
+  const [typed, setTyped] = useState(SCENES[0].prompt.length);
+  const [shown, setShown] = useState(3);
   const s = SCENES[i];
 
   useEffect(() => {
