@@ -8,6 +8,7 @@ import {
 import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { FAQ } from '@/components/marketing/MarketingComponents';
+import { ENGINE_ICONS } from '@/components/marketing/engineIcons';
 import { ENGINES } from '@/lib/liveEngines';
 import HeroPrompt from '@/components/marketing/HeroPrompt';
 import SourceNetwork from '@/components/marketing/SourceNetwork';
@@ -816,6 +817,40 @@ function HowItWorks() {
 
 /* ── Page ───────────────────────────────────────────────────────────────── */
 
+// A quiet row under the headline: the AI tools people ask. It names them, and
+// makes no claim about which ones we check.
+const AI_TOOLS = ['ChatGPT', 'Google AI', 'Gemini', 'Perplexity', 'Claude'];
+
+function EngineMark({ name }: { name: string }) {
+  const key = name.toLowerCase().split(" ")[0];
+  if (key === 'chatgpt') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[1em] w-[1em] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6}>
+        {[0, 1, 2, 3, 4, 5].map(k => (
+          <ellipse key={k} cx={12} cy={12} rx={4.2} ry={9} transform={`rotate(${k * 30} 12 12)`} />
+        ))}
+      </svg>
+    );
+  }
+  const icon = key ? ENGINE_ICONS[key] : undefined;
+  if (!icon) return null;
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[1em] w-[1em] shrink-0">
+      <path d={icon.path} fill="currentColor" />
+    </svg>
+  );
+}
+
+function AiToolRow() {
+  return (
+    <ul aria-label="AI tools people ask" className="mx-auto mt-7 flex max-w-[340px] flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-neutral-500 sm:max-w-none sm:gap-x-9 sm:text-[15px]">
+      {AI_TOOLS.map(n => (
+        <li key={n} className="inline-flex items-center gap-2 whitespace-nowrap"><EngineMark name={n} />{n}</li>
+      ))}
+    </ul>
+  );
+}
+
 // A faint grid that appears at once, opening out from the top-left corner and fading in.
 function DrawnGrid() {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -861,6 +896,7 @@ export default function Home() {
               <h1 className="mt-7 text-[clamp(34px,10.6vw,84px)] leading-[1] font-semibold tracking-[-0.05em] text-balance">
                 Be readable by AI.
               </h1>
+              <AiToolRow />
               <p className="mx-auto mt-7 max-w-2xl px-2 text-lg md:text-xl text-neutral-400 leading-relaxed text-balance">
                 <span className="text-white">Can AI read your site?</span> People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.
               </p>
