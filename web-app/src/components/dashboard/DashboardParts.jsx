@@ -393,7 +393,7 @@ export function LaneSelector({ onSelect, current }) {
 
 /* ══════════════════════════════════════════ */
 
-export function LocalVerdict({ subject, checks, topic, brandRate, styles }) {
+export function LocalVerdict({ local, subject, checks, topic, brandRate, styles }) {
   if (!subject) return null;
   const href = `/citation-monitor?subject=${encodeURIComponent(subject.key)}`;
   const total = checks.length;
@@ -409,7 +409,7 @@ export function LocalVerdict({ subject, checks, topic, brandRate, styles }) {
           <p className={styles.chartSub}>
             {total
               ? <>Named or cited in {yes} of your last {total} check{total === 1 ? '' : 's'} of “{topic}”{brandRate != null ? ` · mentioned in ${brandRate}% of sentiment checks` : ''}.</>
-              : 'Check a question your customers ask, like “best dentist near me”, to see if AI recommends you.'}
+              : `Check a question your customers ask, like “${local ? 'best dentist near me' : 'best app to track habits'}”, to see if AI recommends you.`}
           </p>
           {total > 0 && (
             <div className={styles.verdictDots} aria-label="Recent checks, oldest first">

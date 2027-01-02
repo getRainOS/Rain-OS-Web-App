@@ -1,5 +1,5 @@
 .root {
-  max-width: 900px;
+  max-width: 1160px;
 }
 
 .header {
@@ -269,9 +269,13 @@
 }
 
 .chevron {
-  font-size: 10px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
   color: var(--text-dim);
+  transition: transform 0.15s;
 }
+.chevron[data-open='true'] { transform: rotate(180deg); }
 
 .itemBody {
   padding: 0 18px 18px;

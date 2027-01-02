@@ -345,7 +345,7 @@ export default function Settings() {
         <div className="card">
           <h2 className={styles.sectionTitle}>GitHub Integration</h2>
           <p className={styles.wpDesc}>
-            Connect your GitHub account to analyze source code repositories for AI readability and AEO performance.
+            Connect your GitHub account to see how easily AI can read your projects.
           </p>
 
           {githubStatus === 'just_connected' && (

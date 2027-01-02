@@ -182,4 +182,5 @@
 /* Phones: three tabs fit side by side. */
 @media (max-width: 480px) {
   .viewTab { padding: 10px 8px; gap: 6px; font-size: 13px; white-space: nowrap; }
+  .subTab { padding: 0 7px; font-size: 12px; white-space: nowrap; }
 }

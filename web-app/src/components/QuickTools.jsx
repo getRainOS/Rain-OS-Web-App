@@ -74,7 +74,7 @@ export default function QuickTools({ content, title }) {
             <span className={styles.resultLabel}>
               {TOOLS.find(t => t.action === activeTool)?.label} Result
             </span>
-            <button onClick={reset} className={styles.clearBtn}>✕ Clear</button>
+            <button onClick={reset} className={styles.clearBtn}>Clear</button>
           </div>
           {Array.isArray(result) ? (
             <ol className={styles.resultList}>

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import WhyNotCited from '../components/WhyNotCited.jsx';
+import { confirmDialog } from '../lib/confirmDialog.js';
 import SubjectPicker from '../components/SubjectPicker.jsx';
 import { api } from '../api/client.js';
 import { useApp } from '../context/AppContext.jsx';
@@ -257,7 +258,7 @@ export default function CitationMonitor() {
   }, [competitorMap.domains]);
 
   async function handleClearHistory() {
-    if (!window.confirm('Clear all saved citation checks? This permanently deletes your citation history from your account.')) return;
+    if (!await confirmDialog({ title: 'Clear all citation checks?', body: 'This permanently deletes your citation history. It cannot be undone.', action: 'Clear all' })) return;
     try {
       await api.deleteCitationHistory();
       setMapHistory([]);
@@ -279,8 +280,8 @@ export default function CitationMonitor() {
   return (
     <div className={`${styles.page} fade-in`}>
       <PageHeader
-        title="Do AI tools link to your site?"
-        subtitle="Is AI Citing Me? checks whether AI links to your website when your customers ask the questions you care about."
+        title="Is AI Citing Me?"
+        subtitle="See whether AI links to your website when your customers ask the questions you care about."
         about={[
           { heading: 'What the result means', body: 'Each answer gives two results. Mentioned: AI named your business. Linked: AI included a link to your website as a source. Each one is what AI did at that moment, so check again over time instead of treating one check as a permanent ranking.' },
           { heading: 'How the check works', body: 'We ask each AI engine your exact question live (Gemini with Google Search, ChatGPT and the others through their real answers) and look for your domain among the sources each one cites. One phrasing per check, so run a few variations before drawing conclusions.' },
@@ -317,6 +318,7 @@ export default function CitationMonitor() {
               />
             </div>
 
+            {subject && (<>
             <div className={styles.field}>
               <label className={styles.label} htmlFor="cm-topic">Question</label>
               <textarea
@@ -403,6 +405,7 @@ export default function CitationMonitor() {
                 </button>
               ))}
             </div>
+            </>)}
           </form>
 
           {error && (

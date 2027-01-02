@@ -4,6 +4,11 @@
 
 import { PRICE_IDS } from './plans.js';
 
+// The sample account follows the lane being viewed, so no lane opens on an empty screen.
+function demoLane() {
+  try { return localStorage.getItem('rain_os_user_lane') || 'local_business'; } catch { return 'local_business'; }
+}
+
 const SITE = 'https://brightsmiledental.com';
 const DOMAIN = 'brightsmiledental.com';
 const BRAND = 'Bright Smile Dental';
@@ -22,7 +27,7 @@ function analysis({ id, title, url = null, overall, ar, da, cr, lp, rr, at, summ
   return {
     id, title, url, repo: null, overall_score: overall, rain_score: overall, overallScore: overall,
     ai_readability: ar, digital_authority: da, conversion_readiness: cr, product_discoverability: null,
-    rag_readiness: rr, local_presence: lp, summary, analyzed_at: at, lane: 'local_business', series_id: 1, brand: url ? BRAND : null,
+    rag_readiness: rr, local_presence: lp, summary, analyzed_at: at, lane: demoLane(), series_id: 1, brand: url ? BRAND : null,
     pillarScores: { aiReadability: ar, digitalAuthority: da, conversionReadiness: cr, productDiscoverability: 0, localPresence: lp, ragReadiness: rr },
     subScores: [
       { category: 'answerFirstFormatting', label: 'Answer-First Formatting', score: ar - 9 },

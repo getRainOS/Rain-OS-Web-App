@@ -59,7 +59,7 @@ describe('Citation Monitor panel', () => {
 
   it('keeps the check button off until there is a question and a subject', () => {
     renderPanel();
-    expect(runButton().disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: /Check citations/ })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'Pick Acme' }));
     expect(runButton().disabled).toBe(true);

@@ -27,8 +27,8 @@ export default function SubjectPicker({ onChange, initialKey, label = 'What are 
   if (subjects.length === 0) {
     return (
       <div className={styles.empty}>
-        <p className={styles.emptyTitle}>Analyze something first</p>
-        <p className={styles.emptyText}>Monitoring checks the brand, website or content you've analyzed, so the scores and the AI results always line up. Start with your website or a piece of content.</p>
+        <p className={styles.emptyTitle}>Start with your website</p>
+        <p className={styles.emptyText}>Check a page once, and we'll know what to look for in AI answers. It takes about a minute.</p>
         <div className={styles.emptyActions}>
           <Link to="/url-scanner" className="btn btn-primary">Analyze your website</Link>
           <Link to="/analyze" className="btn btn-ghost">Analyze content</Link>

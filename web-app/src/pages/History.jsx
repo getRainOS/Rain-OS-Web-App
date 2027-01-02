@@ -11,11 +11,13 @@ const PILLAR_LABELS = {
   ai_readability: 'Structure', digital_authority: 'Digital Authority',
   conversion_readiness: 'Conversion Readiness', product_discoverability: 'Product Discoverability',
 };
-import { CheckCircle2, AlertCircle, ExternalLink, Trash2, Search, X } from 'lucide-react';
+import { ChevronDown, CheckCircle2, AlertCircle, ExternalLink, Trash2, Search, X } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
 import styles from './History.module.css';
 
 const UNDO_DELAY_MS = 5000;
+
+const shortDate = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 function normaliseTopicKey(topic) {
   return topic.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -542,7 +544,7 @@ export default function History() {
                           {item.url && <span className={styles.itemUrl}>{item.url}</span>}
                           {item.analyzed_at && (
                             <span className={styles.itemDate}>
-                              {new Date(item.analyzed_at).toLocaleDateString()}
+                              {shortDate(item.analyzed_at)}
                             </span>
                           )}
                         </div>
@@ -589,7 +591,7 @@ export default function History() {
                             <Trash2 style={{ width: 14, height: 14 }} />
                           </button>
                         )}
-                        <span className={styles.chevron}>{isOpen ? '▲' : '▼'}</span>
+                        <ChevronDown className={styles.chevron} data-open={isOpen} aria-hidden="true" />
                       </div>
                     </div>
 
@@ -736,7 +738,7 @@ export default function History() {
                             )}
                             {c.checkedAt && (
                               <span className={styles.itemDate}>
-                                {new Date(c.checkedAt).toLocaleDateString()}
+                                {shortDate(c.checkedAt)}
                               </span>
                             )}
                             <span
@@ -926,7 +928,7 @@ export default function History() {
                           )}
                           {c.checked_at && (
                             <span className={styles.itemDate}>
-                              {new Date(c.checked_at).toLocaleDateString()}
+                              {shortDate(c.checked_at)}
                             </span>
                           )}
                           <span
@@ -1047,7 +1049,7 @@ export default function History() {
                           <div className={styles.itemMeta}>
                             {c.checkedAt && (
                               <span className={styles.itemDate}>
-                                {new Date(c.checkedAt).toLocaleDateString()}
+                                {shortDate(c.checkedAt)}
                               </span>
                             )}
                             <span

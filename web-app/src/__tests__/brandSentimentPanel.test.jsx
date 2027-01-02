@@ -44,11 +44,11 @@ function renderPanel() {
 }
 
 function fillForm(analysisName, topic) {
-  fireEvent.change(screen.getByPlaceholderText('e.g. Acme Roofing brand check'), { target: { value: analysisName } });
+  fireEvent.change(screen.getByPlaceholderText('Defaults to the question'), { target: { value: analysisName } });
   fireEvent.change(screen.getByPlaceholderText('e.g. AI content optimization tools'), { target: { value: topic } });
 }
 
-const runButton = () => screen.getByRole('button', { name: /Check brand sentiment|Checking AI answers/ });
+const runButton = () => screen.getByRole('button', { name: /Check now|Checking AI answers/ });
 
 describe('Brand Sentiment panel', () => {
   beforeEach(() => {
@@ -58,13 +58,18 @@ describe('Brand Sentiment panel', () => {
     cleanup();
   });
 
-  it('does not run a check until a subject is chosen', () => {
+  it('offers no check until a subject is chosen', () => {
     renderPanel();
-    fillForm('Acme check', 'AI roofing tips');
+    expect(screen.queryByRole('button', { name: /Check now/ })).toBeNull();
+  });
 
+  it('uses the question as the name when none is given', async () => {
+    api.brandVisibility.mockResolvedValue({ data: { mentioned: true, sources: [], recommendations: [] } });
+    renderPanel();
+    fireEvent.click(screen.getByRole('button', { name: 'Pick Acme' }));
+    fillForm('', 'AI roofing tips');
     fireEvent.click(runButton());
-
-    expect(api.brandVisibility).not.toHaveBeenCalled();
+    await waitFor(() => expect(api.brandVisibility).toHaveBeenCalledWith(expect.objectContaining({ name: 'AI roofing tips' })));
   });
 
   it('sends the chosen brand, question and subject, then shows the result', async () => {

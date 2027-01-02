@@ -273,3 +273,36 @@ input, textarea, select {
   .printArea, .printArea * { visibility: visible; }
   .printArea { position: absolute; left: 0; top: 0; width: 100%; padding: 0 !important; border-radius: 0 !important; }
 }
+
+/* Fold-out sections: one clean chevron instead of the browser's triangle. */
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+:where(summary)::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 4px 3px 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.6;
+  transition: transform 0.15s;
+}
+:where(details[open] > summary)::after { transform: rotate(225deg) translate(-2px, -2px); }
+
+/* The app's own confirmation box (lib/confirmDialog.js). */
+.confirmDialog {
+  width: min(400px, calc(100vw - 32px));
+  margin: auto;
+  padding: 24px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  border-radius: 14px;
+  background: #141414;
+  color: var(--text);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+}
+.confirmDialog::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(3px); }
+.confirmTitle { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.confirmBody { margin: 8px 0 22px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+.confirmActions { display: flex; justify-content: flex-end; gap: 8px; }

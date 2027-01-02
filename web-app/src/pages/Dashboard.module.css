@@ -1633,3 +1633,5 @@ button.emptyLink {
   .chartHeader > a,
   .chartHeader > button { align-self: flex-start; }
 }
+
+.titleRow { display: flex; align-items: center; gap: 6px; }

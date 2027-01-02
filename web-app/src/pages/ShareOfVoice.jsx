@@ -7,6 +7,7 @@ import RecentPicker from '../components/RecentPicker.jsx';
 import { improveLink } from '../lib/improveLink.js';
 import { getMySite, setMySite } from '../lib/mySite.js';
 import { Link, useSearchParams } from 'react-router-dom';
+import { confirmDialog } from '../lib/confirmDialog.js';
 import SubjectPicker from '../components/SubjectPicker.jsx';
 import {
   BarChart2, Search, CheckCircle2, AlertCircle,
@@ -172,14 +173,14 @@ export default function ShareOfVoice() {
 
   async function handleCheck(e) {
     e.preventDefault();
-    if (!name.trim() || !subject || !brand.trim() || !topic.trim()) return;
+    if (!subject || !brand.trim() || !topic.trim()) return;
     setLoading(true);
     setError('');
     setResult(null);
     setPlanGated(false);
     try {
       const { data } = await api.shareOfVoice({
-        name: name.trim(), brand: brand.trim(), topic: topic.trim(), url: url.trim() || undefined, subject: subject.key,
+        name: (name.trim() || topic.trim()).slice(0, 120), brand: brand.trim(), topic: topic.trim(), url: url.trim() || undefined, subject: subject.key,
         competitors: rivals.split(',').map(c => c.trim()).filter(Boolean).slice(0, 5),
         ...engineBody(eng),
       });
@@ -200,7 +201,7 @@ export default function ShareOfVoice() {
   }
 
   async function handleClear() {
-    if (!window.confirm('Delete this history? This cannot be undone.')) return;
+    if (!await confirmDialog({ title: 'Clear this history?', body: 'This permanently deletes your past checks here. It cannot be undone.', action: 'Clear all' })) return;
     try {
       await api.clearSovHistory();
       setHistory([]);
@@ -297,11 +298,11 @@ export default function ShareOfVoice() {
                   note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Check My Writing so we know whose name to look for.') : undefined}
                 />
               </div>
+              {subject && (<>
               <div className={styles.field}>
-                <label className={styles.label}>Analysis name</label>
+                <label className={styles.label}>Name <span className={styles.optionalHint}>(optional)</span></label>
                 <input className={styles.input} type="text" value={name} onChange={e => setName(e.target.value)}
-                  placeholder="e.g. Acme Roofing SOV check" maxLength={120} required />
-                <div className={styles.hint}>Required — so you can find this check again later.</div>
+                  placeholder="Defaults to the question" maxLength={120} />
               </div>
               <div className={styles.field}>
                 <label className={styles.label}>Question to check</label>
@@ -310,7 +311,7 @@ export default function ShareOfVoice() {
                 <RecentPicker mode="question" onPick={setTopic} />
               </div>
               <div className={styles.field}>
-                <label className={styles.label}>Competitors <span className={styles.optionalHint}>(optional — up to 5, separated by commas)</span></label>
+                <label className={styles.label}>Competitors <span className={styles.optionalHint}>(optional, up to 5, separated by commas)</span></label>
                 <input className={styles.input} type="text" value={rivals} onChange={e => setRivals(e.target.value)}
                   placeholder="e.g. Profound, Peec AI, Semrush" maxLength={400} />
                 <div className={styles.hint}>Leave blank and we'll use the brands the AI answers actually recommend.</div>
@@ -325,6 +326,7 @@ export default function ShareOfVoice() {
                 </button>
                 <span className={styles.hint} style={{ margin: 0 }}>Uses 3 analyses, one per question asked.</span>
               </div>
+              </>)}
               {loading && (
                 <div style={{ marginTop: 20 }}>
                   <CheckProgress

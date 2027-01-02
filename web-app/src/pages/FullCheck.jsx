@@ -152,7 +152,7 @@ export default function FullCheck() {
   return (
     <div className={`${styles.page} fade-in`}>
       <PageHeader
-        title="Full check"
+        title="Full Check"
         subtitle="Choose a website you have analyzed and we run the page scan and the AI mention checks together, then show one report."
         about={[
           { heading: 'What runs', body: 'A scan of your page, then whether AI cites you on the questions your customers ask, plus how AI describes you, and on Full also who AI recommends. Each result is saved, so it shows up in the dashboard under your site.' },
@@ -169,6 +169,7 @@ export default function FullCheck() {
             note={subject && !subject.website ? 'A full check scans your website, so choose a website (or analyze one first).' : undefined}
           />
 
+          {(subject || url) && (<>
           <div className={styles.label}>How thorough</div>
           <SubTabs label="Version" value={plan} onChange={changePlan}
             items={Object.entries(PLANS).map(([id, p]) => ({ id, label: p.label }))} />
@@ -178,6 +179,7 @@ export default function FullCheck() {
           <button type="submit" className={styles.primary} disabled={loading}>
             {loading ? 'Finding your questions…' : <>Continue <ArrowRight size={14} aria-hidden="true" /></>}
           </button>
+          </>)}
         </form>
       )}
 

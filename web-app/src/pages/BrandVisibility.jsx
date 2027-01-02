@@ -7,6 +7,7 @@ import RecentPicker from '../components/RecentPicker.jsx';
 import { improveLink } from '../lib/improveLink.js';
 import { getMySite, setMySite } from '../lib/mySite.js';
 import { Link, useSearchParams } from 'react-router-dom';
+import { confirmDialog } from '../lib/confirmDialog.js';
 import SubjectPicker from '../components/SubjectPicker.jsx';
 import { api } from '../api/client.js';
 import { useApp } from '../context/AppContext.jsx';
@@ -124,13 +125,13 @@ export default function BrandVisibility() {
 
   async function handleCheck(e) {
     e.preventDefault();
-    if (!name.trim() || !subject || !brand.trim() || !topic.trim()) return;
+    if (!subject || !brand.trim() || !topic.trim()) return;
     setLoading(true);
     setError('');
     setPlanGated(false);
     setResult(null);
     try {
-      const { data } = await api.brandVisibility({ name: name.trim(), brand: brand.trim(), topic: topic.trim(), url: url.trim() || undefined, subject: subject.key, ...engineBody(eng) });
+      const { data } = await api.brandVisibility({ name: (name.trim() || topic.trim()).slice(0, 120), brand: brand.trim(), topic: topic.trim(), url: url.trim() || undefined, subject: subject.key, ...engineBody(eng) });
       setResult(data.data || data);
       setMySite(url);
       setResultTab('summary');
@@ -150,7 +151,7 @@ export default function BrandVisibility() {
   }
 
   async function clearHistory() {
-    if (!window.confirm('Clear this history? This cannot be undone.')) return;
+    if (!await confirmDialog({ title: 'Clear this history?', body: 'This permanently deletes your past checks here. It cannot be undone.', action: 'Clear all' })) return;
     try {
       await api.clearBrandVisHistory();
       setHistory([]);
@@ -243,17 +244,16 @@ export default function BrandVisibility() {
               note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Check My Writing so we know whose name to look for.') : undefined}
             />
           </div>
+          {subject && (<>
           <div className={styles.field}>
-            <label className={styles.label}>Analysis name</label>
+            <label className={styles.label}>Name <span className={styles.optionalHint}>(optional)</span></label>
             <input
               className={styles.input}
               value={name}
               onChange={e => setName(e.target.value)}
-              placeholder="e.g. Acme Roofing brand check"
-              required
+              placeholder="Defaults to the question"
               maxLength={120}
             />
-            <div className={styles.hint}>Required — so you can find this check again later.</div>
           </div>
           <div className={styles.field}>
             <label className={styles.label}>Question to check</label>
@@ -277,9 +277,10 @@ export default function BrandVisibility() {
               disabled={loading}
             >
               {loading && <span className={styles.spinner} />}
-              {loading ? 'Checking AI answers…' : 'Check brand sentiment'}
+              {loading ? 'Checking AI answers…' : 'Check now'}
             </button>
           </div>
+          </>)}
           {loading && (
             <div style={{ marginTop: 20 }}>
               <CheckProgress

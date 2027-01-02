@@ -136,7 +136,7 @@ const PILLARS = [
     camel: 'aiReadability',
     label: 'Structure',
     color: PILLAR_COLORS.ai_readability,
-    sub: 'Semantic clarity & AEO alignment',
+    sub: 'Semantic clarity',
     detailKey: 'ai_readability_detail',
   },
   {
@@ -453,7 +453,7 @@ export default function PillarScores({ result, lane, fixCounts }) {
     <div className={styles.root}>
       {overall !== null && (
         <div className={styles.overallRow}>
-          <span className={styles.overallLabel}>Overall AEO Score</span>
+          <span className={styles.overallLabel}>Overall score</span>
           <span className={styles.overallValue}>{Math.round(overall)}</span>
           <span className={styles.overallMax}>/100</span>
           <span className={styles.overallStatus} style={{ color: overall >= 75 ? 'var(--green)' : overall >= 50 ? 'var(--yellow)' : 'var(--orange)' }}>

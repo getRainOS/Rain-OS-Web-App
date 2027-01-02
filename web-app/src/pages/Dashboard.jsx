@@ -18,7 +18,7 @@ import { buildSubjects, subjectHint, checkBelongs, getSubjectKey, setSubjectKey 
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, LineChart, Line, CartesianGrid } from 'recharts';
 import { FileText, Globe, GitBranch, ArrowRight, Activity, Zap, Heart, Radar, BarChart2, Lock, Sparkles, HelpCircle, ChevronDown } from 'lucide-react';
 import styles from './Dashboard.module.css';
-import { joinWithAnd, PILLAR_MEANING, PILLARS, LANE_DEFAULT_ROUTES, LANE_VISUALS, LANES, SAMPLE_TREND, CONTENT_TYPE_TOGGLES, CONTENT_TYPE_ROUTES, CONTENT_TYPE_TOOL_NAMES, timeAgo, computeTrend, scoreColor, getItemType, GaugeArc, TrendBadge, CustomTooltip, NOISE_PTS, DeltaPts, PillarLineTooltip, Sparkline, PillarBars, WhatDoesThisMean, DotRow, LaneSelector, LocalVerdict } from '../components/dashboard/DashboardParts';
+import { joinWithAnd, PILLAR_MEANING, PILLARS, LANE_DEFAULT_ROUTES, LANE_VISUALS, LANES, SAMPLE_TREND, CONTENT_TYPE_TOGGLES, CONTENT_TYPE_ROUTES, CONTENT_TYPE_TOOL_NAMES, timeAgo, computeTrend, scoreColor, getItemType, GaugeArc, TrendBadge, CustomTooltip, NOISE_PTS, DeltaPts, PillarLineTooltip, Sparkline, PillarBars, DotRow, LaneSelector, LocalVerdict } from '../components/dashboard/DashboardParts';
 // One line on what each pillar measures, for the Pillar Breakdown "?".
 
 
@@ -515,7 +515,7 @@ export default function Dashboard() {
     {
       key: 'usage',
       subject: 'This month',
-      label: 'API Usage',
+      label: 'Usage',
       // Paid plans see their usage and billing; only free plans go to the plans page.
       to: user?.subscriptionStatus === 'active' ? '/settings#account' : '/upgrade',
       hasData: !!user,
@@ -534,8 +534,8 @@ export default function Dashboard() {
       <div className={`${styles.chartCard} ${styles.dottedBg}`} style={{ marginBottom: 12 }}>
         <div className={styles.chartHeader}>
           <div>
-            <h2 className={styles.chartTitle}>Pillar Breakdown</h2>
-            <p className={styles.chartSub}>How one piece scores on each AEO pillar, analysis by analysis.</p>
+            <div className={styles.titleRow}>
+              <h2 className={styles.chartTitle}>Pillar Breakdown</h2>
             <span className={styles.focusHelp}>
               <button type="button" className={styles.focusHelpBtn} aria-label="Which pillars make up this score?" aria-expanded={pillarHelpOpen}
                 onClick={() => setPillarHelpOpen(o => !o)}>
@@ -551,20 +551,14 @@ export default function Dashboard() {
                       </li>
                     ))}
                   </ul>
+                  <p style={{ marginTop: 8 }}>The score is an AI's rating against the same checklist every time, so you can compare pages and track progress. It doesn't count words or page speed.</p>
                 </div>
               )}
             </span>
+            </div>
+            <p className={styles.chartSub}>What AI can read and use on this page, scored out of 100.</p>
           </div>
         </div>
-
-        <WhatDoesThisMean tagline="AI's structured read of your content.">
-          This score is an AI's rating, not a measurement. Gemini reads your content and scores it against the same checklist every time, so you can compare pages and track progress. It doesn't count things like words or page speed.
-        </WhatDoesThisMean>
-        {userLane === 'product_sellers' && (
-          <WhatDoesThisMean tagline="AI's read on how shoppable your page looks — specific to online sellers.">
-            This pillar grades whether an AI could confidently describe, compare, and recommend your product from your page alone — clear pricing, specs, and availability — the same AI-judgment method as your other pillars, but scored for shopping questions specifically.
-          </WhatDoesThisMean>
-        )}
 
         {loading ? (
           <div className={styles.chartEmpty}><span className="spinner" /></div>
@@ -711,9 +705,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {isLocal && <LocalVerdict subject={subject} checks={citationScoped} topic={citationLatestTopic} brandRate={brandVisTotal > 0 ? brandVisRate : null} styles={styles} />}
-
-      {!isLocal && pillarSection}
+      <LocalVerdict local={isLocal} subject={subject} checks={citationScoped} topic={citationLatestTopic} brandRate={brandVisTotal > 0 ? brandVisRate : null} styles={styles} />
 
       {/* ── Quick wins: the one place for fixes. The piece shown in Pillar
            Breakdown, its weakest pillar first, plus a count for other pieces. ── */}
@@ -761,6 +753,8 @@ export default function Dashboard() {
           </div>
         );
       })()}
+
+      {!isLocal && pillarSection}
 
       <AnswerSourcesCard subject={subject} cardClass={styles.chartCard} titleClass={styles.chartTitle} subClass={styles.chartSub} />
 
@@ -896,11 +890,13 @@ export default function Dashboard() {
         <div className={styles.chartCard}>
           <div className={styles.chartHeader}>
             <div>
-              <h2 className={styles.chartTitle}>Score Trend</h2>
-              <p className={styles.chartSub}>Last {chartRange} analyses</p>
+              <div className={styles.titleRow}>
+                <h2 className={styles.chartTitle}>Score Trend</h2>
               <span className={styles.chartHelp} title="How your overall scores have changed over time. Higher means AI is more likely to mention your business.">
                 <HelpCircle size={11} />
               </span>
+              </div>
+              <p className={styles.chartSub}>Last {chartRange} analyses</p>
             </div>
             <div className={styles.rangeToggle}>
               {[7, 14, 30].map(r => (
@@ -970,11 +966,13 @@ export default function Dashboard() {
         <div className={styles.chartCard}>
           <div className={styles.chartHeader}>
             <div>
-              <h2 className={styles.chartTitle}>Recent Analyses</h2>
-              <p className={styles.chartSub}>Your latest scores, across content, URLs and repos</p>
+              <div className={styles.titleRow}>
+                <h2 className={styles.chartTitle}>Recent Analyses</h2>
               <span className={styles.chartHelp} title="Your latest checks with overall scores and the score for each area. Click any row to see the full check.">
                 <HelpCircle size={11} />
               </span>
+              </div>
+              <p className={styles.chartSub}>Your latest scores, across content, URLs and repos</p>
             </div>
             <div className={styles.recentControls}>
               <Select

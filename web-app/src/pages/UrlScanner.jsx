@@ -299,7 +299,7 @@ export default function UrlScanner() {
     ? 'Scan your product page to see if AI shopping assistants can find your pricing, availability, and details'
     : userLane === 'local_business'
     ? 'Scan a page from your site to see if AI assistants can find your name, address, phone, and hours'
-    : 'Scan any URL to analyze its AI readability and AEO performance';
+    : 'Enter a web page address to see how easily AI can read it, and what to fix.';
 
   const heroCopy = userLane === 'product_sellers'
     ? { Icon: ShoppingBag, title: "Scan your product page and see exactly what's missing", sub: "We'll check whether AI shopping assistants like ChatGPT and Perplexity can actually read your pricing, availability, specs, and reviews — then tell you precisely what to fix." }
@@ -335,7 +335,7 @@ export default function UrlScanner() {
           padding: '10px 14px',
         }}>
           <summary style={{ cursor: 'pointer', color: 'var(--text)', fontWeight: 600 }}>
-            Don't have a URL yet? Your app is probably already running somewhere — here's where to find the link →
+            Don't have a link yet? Here's where to find it
           </summary>
           <ul style={{ marginTop: '10px', paddingLeft: '18px', lineHeight: 1.7 }}>
             <li><strong>Bolt.new:</strong> look for a small arrow icon at the top of your preview (right side of the screen). Click it to open your app in its own browser tab, then copy the address from that tab.</li>

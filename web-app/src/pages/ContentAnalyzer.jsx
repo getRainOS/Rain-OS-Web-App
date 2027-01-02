@@ -292,25 +292,15 @@ export default function ContentAnalyzer() {
     : userLane === 'vibe_coders' ? 'vibe_coders'
     : 'general';
 
-  const pageLabel = userLane === 'developers'
-    ? 'Documentation Optimizer'
-    : userLane === 'product_sellers'
-    ? 'Product Check My Writing'
-    : userLane === 'local_business'
-    ? 'Local Business Optimizer'
-    : userLane === 'vibe_coders'
-    ? 'Vibe Coder Check My Writing'
-    : 'Check My Writing';
-
   const pageSub = userLane === 'developers'
-    ? 'Paste your documentation to score and optimize it for AI discoverability'
+    ? 'Paste your documentation and see how easily AI can read and explain it.'
     : userLane === 'product_sellers'
-    ? 'Paste your product content to analyze it for AI shopping and discovery signals'
+    ? 'Paste a product description and see how easily AI can recommend it.'
     : userLane === 'local_business'
-    ? 'Paste your website content or Google Business Profile description to score it for local AI readability'
+    ? 'Paste text from your website or Google Business Profile and see how easily AI can use it.'
     : userLane === 'vibe_coders'
-    ? 'Paste your vibe-coded landing page or app copy to audit AI readability and discoverability before launch'
-    : 'Paste your content to get a full AEO analysis and rewrite it for AI readability';
+    ? 'Paste your landing page or app copy and see how easily AI can read it.'
+    : 'Paste your writing, see how easily AI can read it, and get the fixes.';
 
   // Text pasted on the homepage arrives with no title. Once signed in, run the
   // analysis straight away, using the first line as the title.
@@ -406,7 +396,7 @@ export default function ContentAnalyzer() {
 
   return (
     <div className={`${styles.root} fade-in`}>
-      <PageHeader title={pageLabel} subtitle={pageSub} />
+      <PageHeader title="Check My Writing" subtitle={pageSub} />
 
       {isAtLimit && (
         <div className={styles.upgradeGate}>
