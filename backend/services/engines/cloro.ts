@@ -32,13 +32,16 @@ const maxConcurrent = Math.max(1, Number(process.env.CLORO_MAX_CONCURRENT) || 1)
 let running = 0;
 const waiting: Array<() => void> = [];
 async function withCloroSlot<T>(task: () => Promise<T>): Promise<T> {
+  // A finished job hands its slot straight to the next one waiting, without
+  // lowering the count, so a new request can't slip in between.
   if (running >= maxConcurrent) await new Promise<void>(resolve => waiting.push(resolve));
-  running++;
+  else running++;
   try {
     return await task();
   } finally {
-    running--;
-    waiting.shift()?.();
+    const next = waiting.shift();
+    if (next) next();
+    else running--;
   }
 }
 
