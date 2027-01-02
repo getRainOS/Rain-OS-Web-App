@@ -23,10 +23,10 @@ const COLUMNS = [
   {
     title: 'Solutions',
     links: [
+      { label: 'Vibe Coders', to: '/vibe-coders' },
       { label: 'Writers & Marketers', to: '/content-writers' },
       { label: 'Online Sellers', to: '/product-sellers' },
       { label: 'Developers', to: '/developers' },
-      { label: 'Vibe Coders', to: '/vibe-coders' },
       { label: 'Local Businesses', to: '/local-business' },
     ],
   },
