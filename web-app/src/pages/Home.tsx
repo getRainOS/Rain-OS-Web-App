@@ -731,7 +731,7 @@ function WhoSection({ onStart }: { onStart: () => void }) {
 
 // A quiet row under the headline: the AI tools people ask. It names them, and
 // makes no claim about which ones we check.
-const AI_TOOLS = ['ChatGPT', 'Google AI', 'Gemini', 'Perplexity', 'Claude'];
+const AI_TOOLS = ['ChatGPT', 'Google AI Overviews', 'Gemini', 'Perplexity', 'Claude'];
 
 function EngineMark({ name }: { name: string }) {
   const key = name.toLowerCase().split(" ")[0];
