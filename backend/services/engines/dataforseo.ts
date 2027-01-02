@@ -34,6 +34,9 @@ const PATHS: Record<DfsEngine, string> = {
   claude: '/ai_optimization/claude/llm_responses/live',
 };
 
+// The fast everyday model of each, which supports web search.
+const LLM_MODELS: Record<'perplexity' | 'claude', string> = { perplexity: 'sonar', claude: 'claude-haiku-4-5' };
+
 export function dataforseoConfigured(env: NodeJS.ProcessEnv = process.env): boolean {
   return !!env.DATAFORSEO_LOGIN && !!env.DATAFORSEO_PASSWORD;
 }
@@ -58,7 +61,8 @@ export function buildTask(engine: DfsEngine, prompt: string, country = 'US', sta
     };
   }
   // LLM responses take no location; the question carries any place name.
-  return { user_prompt: prompt, web_search: true, max_output_tokens: 1200 };
+  // model_name is required by both endpoints, and prompts stop at 500 characters.
+  return { user_prompt: prompt.slice(0, 500), model_name: LLM_MODELS[engine], web_search: true, max_output_tokens: 1200 };
 }
 
 // Walk a result and collect every cited URL in order, plus the answer text.

@@ -34,7 +34,8 @@ describe('DataForSEO adapter (sample responses — unverified against the live A
     expect(locationName('US', 'TX')).toBe('Texas,United States');
     expect(locationName('GB')).toBe('United Kingdom');
     expect(buildTask('ai_overviews', 'q', 'US', 'FL')).toMatchObject({ keyword: 'q', location_name: 'Florida,United States', load_async_ai_overview: true });
-    expect(buildTask('perplexity', 'q')).toMatchObject({ user_prompt: 'q', web_search: true });
+    expect(buildTask('perplexity', 'q')).toMatchObject({ user_prompt: 'q', model_name: 'sonar', web_search: true });
+    expect(buildTask('claude', 'q'.repeat(600))).toMatchObject({ user_prompt: 'q'.repeat(500), model_name: 'claude-haiku-4-5' });
   });
 
   it('runs a full check against a sample response: cited, position and summary', async () => {
