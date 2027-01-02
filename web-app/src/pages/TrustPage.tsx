@@ -23,14 +23,14 @@ const PROVIDERS = [
   ['Supabase', 'Handles sign-in sessions.', 'Your email and sign-in details'],
   ['Stripe', 'Processes payments. We never see your full card number.', 'Billing details'],
   ['Resend', 'Sends account and alert emails.', 'Your email address and the email content'],
-  ['GitHub', 'Only if you connect it: reads the files Repo Analysis needs, and opens a pull request with fixes when you ask for one.', 'Read and write access to your repositories'],
+  ['GitHub', 'Only if you connect it: reads the files GitHub Code Check needs, and opens a pull request with fixes when you ask for one.', 'Read and write access to your repositories'],
 ];
 
 const STORED = [
   'Your account: email, name if you add one, plan and usage counts.',
   'Your results: scores, checks and their history, so you can track progress over time.',
-  'Content you paste into Content Optimizer is saved with that analysis so you can reopen it and re-analyze it. Deleting the analysis deletes the content.',
-  'Repository files fetched for Repo Analysis are used for that analysis and not kept.',
+  'Content you paste into Check My Writing is saved with that analysis so you can reopen it and re-analyze it. Deleting the analysis deletes the content.',
+  'Repository files fetched for GitHub Code Check are used for that analysis and not kept.',
   'Everything is kept until you delete it or close your account.',
 ];
 

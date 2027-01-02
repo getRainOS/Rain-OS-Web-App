@@ -87,7 +87,7 @@ describe('buildNotMentionedHint', () => {
 describe('buildRecommendations', () => {
   it('tells the user to run Content Optimizer when not mentioned', () => {
     const recs = buildRecommendations(false, false, 'not_applicable', [], false);
-    expect(recs.some(r => r.includes('Content Optimizer'))).toBe(true);
+    expect(recs.some(r => r.includes('Check My Writing'))).toBe(true);
   });
 
   it('asks for a URL when none was given', () => {
@@ -97,7 +97,7 @@ describe('buildRecommendations', () => {
 
   it('names the competitor cited instead of the user when not cited', () => {
     const recs = buildRecommendations(true, false, 'neutral', ['competitor.com'], true);
-    expect(recs.some(r => r.includes('competitor.com') && r.includes('URL Scanner'))).toBe(true);
+    expect(recs.some(r => r.includes('competitor.com') && r.includes('Check a Web Page'))).toBe(true);
   });
 
   it('gives a maintenance tip when already cited', () => {

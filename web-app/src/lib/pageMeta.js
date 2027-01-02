@@ -40,7 +40,7 @@ export function getPageMeta(pathname) {
   if (PAGES[path]) return { ...PAGES[path], url: SITE + path };
   if (TOOL_PATHS.includes(path)) {
     const tool = TOOL_PAGES[path.slice(1)];
-    return { title: `${tool.label}: ${tool.title} | Rain OS`, description: tool.intro, url: SITE + path };
+    return { title: `${tool.label.replace(/\?$/, '')}: ${tool.title} | Rain OS`, description: tool.intro, url: SITE + path };
   }
   if (path.startsWith('/blog/')) {
     const post = getPostBySlug(path.slice(6));

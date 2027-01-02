@@ -19,7 +19,7 @@ import styles from './RepoAnalysis.module.css';
 const JS_RISK_COLORS = { low: '#4ade80', medium: '#fbbf24', high: '#f87171' };
 const JS_RISK_LABELS = {
   low: 'Low JS-Rendering Risk — site is SSR/SSG; AI crawlers can read your content',
-  medium: 'Medium JS-Rendering Risk — some server-side rendering detected; spot-check with URL Scanner',
+  medium: 'Medium JS-Rendering Risk — some server-side rendering detected; spot-check with Check a Web Page',
   high: 'High JS-Rendering Risk — SPA detected with no SSR. AI crawlers may miss your content',
 };
 

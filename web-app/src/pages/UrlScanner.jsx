@@ -19,7 +19,6 @@ import CitationCrossPromo from '../components/CitationCrossPromo.jsx';
 import GithubPushPanel from '../components/GithubPushPanel.jsx';
 import { normalizeUrlInput, hasUrlBody } from '../lib/urlInput.js';
 import RecentPicker from '../components/RecentPicker.jsx';
-import { urlScannerLabel } from '../lib/laneLabels.js';
 import { ShoppingBag, MapPin, Code2, Sparkles, ScanSearch, Wand2, AlertTriangle } from 'lucide-react';
 import PageHeader from '../components/PageHeader.jsx';
 import styles from './UrlScanner.module.css';
@@ -314,7 +313,7 @@ export default function UrlScanner() {
 
   return (
     <div className={`${styles.root} fade-in`}>
-      <PageHeader title={urlScannerLabel(userLane)} subtitle={pageSub} />
+      <PageHeader title="Check a Web Page" subtitle={pageSub} />
 
       {!heroSeen && (
         <div className={styles.hero}>
@@ -405,10 +404,10 @@ export default function UrlScanner() {
           <p className={styles.error}>
             {error}
             {errorCode === 'builder_copy' && (
-              <> <Link to="/analyze" className={styles.inlineLink}>Go to Content Optimizer →</Link></>
+              <> <Link to="/analyze" className={styles.inlineLink}>Go to Check My Writing →</Link></>
             )}
             {errorCode === 'insufficient_content' && (
-              <> <Link to="/repo-analysis" className={styles.inlineLink}>Go to Repo Analysis →</Link></>
+              <> <Link to="/repo-analysis" className={styles.inlineLink}>Go to GitHub Code Check →</Link></>
             )}
           </p>
         )}
@@ -541,7 +540,7 @@ export default function UrlScanner() {
 
           <CitationCrossPromo
             title="Scan done? Now check if AI actually cites this URL."
-            sub="Citation Monitor gives you a real-time snapshot — run it after making changes to see how your pages and AI answers look today."
+            sub="Is AI Citing Me? gives you a real-time snapshot — run it after making changes to see how your pages and AI answers look today."
           />
         </div>
       )}

@@ -181,7 +181,7 @@ It does not cover ChatGPT, Perplexity, Claude, Bing or voice assistants. It also
 
 **Where to start**
 
-Run your most important page through the Content Optimizer, then use Is AI Citing Me? to see how Gemini talks about your brand today. Fix what is unclear, publish, and check again.`
+Run your most important page through Check My Writing, then use Is AI Citing Me? to see how Gemini talks about your brand today. Fix what is unclear, publish, and check again.`
   },
   {
     slug: 'ai-readability-for-everyone',

@@ -11,7 +11,6 @@ import {
   ChevronLeft, ChevronRight, ChevronsUpDown, MessageSquareText, Lightbulb, CreditCard, Target, ScanSearch,
   Activity, Package, ChevronDown } from 'lucide-react';
 import KnowledgeBase from './KnowledgeBase.jsx';
-import { urlScannerLabel } from '../lib/laneLabels.js';
 import { PRICE_TO_PLAN } from '../lib/plans.js';
 import styles from './Layout.module.css';
 
@@ -222,7 +221,7 @@ export default function Layout({ children }) {
                   <span className={styles.navLabel}>{isLocal ? (LOCAL_GROUP_LABELS[group.label] || group.label) : group.label}</span>
                 </div>
                 {group.tools.map(key => (
-                  <NavItem key={key} {...TOOLS[key]} label={key === 'urlScanner' ? urlScannerLabel(userLane) : TOOLS[key].label} />
+                  <NavItem key={key} {...TOOLS[key]} />
                 ))}
               </div>
             ))
@@ -239,7 +238,7 @@ export default function Layout({ children }) {
                 <ChevronDown style={{ width: 12, height: 12, transform: moreOpen || onHiddenTool ? 'rotate(180deg)' : 'none' }} />
               </button>
               {(moreOpen || onHiddenTool) && moreTools.map(key => (
-                <NavItem key={key} {...TOOLS[key]} label={key === 'urlScanner' ? urlScannerLabel(userLane) : TOOLS[key].label} />
+                <NavItem key={key} {...TOOLS[key]} />
               ))}
             </div>
           )}

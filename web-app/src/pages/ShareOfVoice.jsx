@@ -200,7 +200,7 @@ export default function ShareOfVoice() {
   }
 
   async function handleClear() {
-    if (!window.confirm('Delete all saved Share of Voice history? This cannot be undone.')) return;
+    if (!window.confirm('Delete this history? This cannot be undone.')) return;
     try {
       await api.clearSovHistory();
       setHistory([]);
@@ -260,7 +260,7 @@ export default function ShareOfVoice() {
       />
 
       <ViewTabs
-        label="Share of Voice views"
+        label="Who AI Recommends views"
         value={tab}
         onChange={setTab}
         items={[
@@ -277,7 +277,7 @@ export default function ShareOfVoice() {
               <div>
                 <div className={styles.planGatedTitle}>Business plan required</div>
                 <div className={styles.planGatedDesc}>
-                  Share of Voice asks each AI engine about your topic 3 ways — an informational question, a conversational request, and a research-style comparison. Available on Business plan.
+                  Who AI Recommends asks each AI engine about your topic 3 ways — an informational question, a conversational request, and a research-style comparison. Available on Business plan.
                 </div>
               </div>
               <a href="/upgrade" className={styles.planGatedCta}>
@@ -294,7 +294,7 @@ export default function ShareOfVoice() {
                   label="Checking for"
                   initialKey={searchParams.get('subject') || undefined}
                   onChange={sub => { setSubject(sub); setBrand(sub?.lookFor || ''); setUrl(sub?.website || ''); }}
-                  note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Content Optimizer so we know whose name to look for.') : undefined}
+                  note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Check My Writing so we know whose name to look for.') : undefined}
                 />
               </div>
               <div className={styles.field}>
@@ -321,7 +321,7 @@ export default function ShareOfVoice() {
 
               <div className={styles.submitRow}>
                 <button type="submit" className={styles.btn} style={{ opacity: loading ? 0.6 : 1 }} disabled={loading}>
-                  {loading ? `Asking ${engineName(eng.engine)}…` : <><BarChart2 size={14} /> Check Share of Voice</>}
+                  {loading ? `Asking ${engineName(eng.engine)}…` : <><BarChart2 size={14} /> Check now</>}
                 </button>
                 <span className={styles.hint} style={{ margin: 0 }}>Uses 3 analyses, one per question asked.</span>
               </div>
@@ -398,7 +398,7 @@ export default function ShareOfVoice() {
 
                   {result.mentionedCount === 0 && result.url && (
                     <Link to={`/url-scanner?url=${encodeURIComponent(result.url)}`} className={styles.urlScannerCta}>
-                      Check what your page needs in URL Scanner →
+                      Check what your page needs in Check a Web Page →
                     </Link>
                   )}
                 </div>
@@ -500,7 +500,7 @@ export default function ShareOfVoice() {
           ) : trendGroups.length === 0 ? (
             <div className={styles.emptyCard}>
               <BarChart2 size={32} className={styles.emptyIcon} />
-              <p className={styles.emptyDesc}>No Share of Voice checks yet. Run your first check to start tracking trends.</p>
+              <p className={styles.emptyDesc}>No checks yet. Run your first check to start tracking trends.</p>
               <button onClick={() => setTab('check')} className={styles.btn}><Search size={13} /> Run first check</button>
             </div>
           ) : (() => {

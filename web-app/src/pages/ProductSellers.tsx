@@ -108,7 +108,7 @@ const SELLER_FAQS = [
   { q: "Should I also send a product feed?", a: "Yes. Shopping assistants read product feeds as well as pages. OpenAI says ChatGPT uses structured product data such as price and availability, and Shopify stores are connected through Shopify Catalog. Other stores can apply for a ChatGPT merchant feed and use Google Merchant Center. Keep the feed and the page saying the same thing." },
   { q: "Do I need to change my store platform?", a: "No. Rain OS reads your product page the way a shopping assistant would, so it works with any store that publishes the page. Paste the copy or enter the page address." },
   { q: "What is the product facts sheet?", a: "A short form with your product's identity, price, specs, fit, buying terms and reviews. Filling it in gives AI exact facts to quote. You find it in the app under Product facts." },
-  { q: "Does Rain OS track whether AI recommends my products?", a: "Yes. Citation Monitor checks whether AI answers link to your pages. Share of Voice and How AI describes you show how often AI names your brand and how it describes it. Those two are on the Business plan." },
+  { q: "Does Rain OS track whether AI recommends my products?", a: "Yes. Is AI Citing Me? checks whether AI answers link to your pages. Who AI Recommends and How AI Describes Me show how often AI names your brand and how it describes it. Those two are on the Business plan." },
   { q: "Will a higher score guarantee that AI recommends my product?", a: "No. The score measures how clear your product page is. What AI recommends also depends on the question, the competitors and the model, and no tool can guarantee it." },
 ]
 
@@ -391,9 +391,9 @@ export default function ProductSellers() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 border-y border-white/10">
               {[
-                { Icon: Globe, title: 'Is AI citing me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Gemini on Free, all six on Pro' },
-                { Icon: TrendingUp, title: 'Who AI recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
-                { Icon: Search, title: 'How AI describes you', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
+                { Icon: Globe, title: 'Is AI Citing Me?', desc: 'See whether ChatGPT, Google AI Overviews, Perplexity and Claude link to your product pages for the questions shoppers ask.', plan: 'Gemini on Free, all six on Pro' },
+                { Icon: TrendingUp, title: 'Who AI Recommends', desc: 'See how often AI names your brand next to your competitors, and the average position it appears in.', plan: 'Business plan' },
+                { Icon: Search, title: 'How AI Describes Me', desc: 'See whether AI mentions your brand, the wording it uses, and whether the tone is positive or negative.', plan: 'Business plan' },
               ].map(({ Icon, title, desc, plan }) => (
                 <div key={title} className="flex flex-col py-8 md:px-8 md:first:pl-0 md:last:pr-0">
                   <Icon className="mb-6 h-6 w-6 text-white" strokeWidth={1.5} />

@@ -36,11 +36,11 @@ export async function sovHandler(req: express.Request, res: express.Response) {
     return res.status(500).json({ error: 'server_misconfigured', message: 'Plan check is temporarily unavailable. Please try again later.' } as ApiError);
   }
   if (user.stripePriceId !== businessPriceId) {
-    return res.status(403).json({ error: 'plan_required', message: 'Share of Voice requires a Business plan. Upgrade to track how often Gemini cites your brand.' } as ApiError);
+    return res.status(403).json({ error: 'plan_required', message: 'Who AI Recommends requires a Business plan. Upgrade to track how often Gemini cites your brand.' } as ApiError);
   }
   // Share of Voice asks the AI 3 separate questions, so it costs 3 analyses.
   if (user.usage.count + SOV_COST > user.usage.limit) {
-    return res.status(429).json({ error: 'rate_limit_exceeded', message: `Share of Voice uses ${SOV_COST} analyses and you have ${Math.max(user.usage.limit - user.usage.count, 0)} left. Upgrade to continue.` } as ApiError);
+    return res.status(429).json({ error: 'rate_limit_exceeded', message: `Who AI Recommends uses ${SOV_COST} analyses and you have ${Math.max(user.usage.limit - user.usage.count, 0)} left. Upgrade to continue.` } as ApiError);
   }
 
   const { name, brand, topic, url, competitors } = req.body as { name?: string; brand?: string; topic?: string; url?: string; competitors?: unknown };

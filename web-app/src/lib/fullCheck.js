@@ -2,7 +2,7 @@
 // analysis (Share of Voice's three Gemini calls still count as one).
 export const PLANS = {
   quick: { label: 'Quick', questions: 1, shareOfVoice: false, blurb: 'Page scan, 1 question and a brand check' },
-  full:  { label: 'Full',  questions: 3, shareOfVoice: true,  blurb: 'Page scan, 3 questions, Share of Voice and a brand check' },
+  full:  { label: 'Full',  questions: 3, shareOfVoice: true,  blurb: 'Page scan, 3 questions, who AI recommends and a brand check' },
 };
 
 // Share of Voice asks the AI 3 separate questions, so it uses 3 analyses.

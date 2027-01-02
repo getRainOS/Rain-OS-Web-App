@@ -150,7 +150,7 @@ export default function BrandVisibility() {
   }
 
   async function clearHistory() {
-    if (!window.confirm('Clear all Brand Sentiment history? This cannot be undone.')) return;
+    if (!window.confirm('Clear this history? This cannot be undone.')) return;
     try {
       await api.clearBrandVisHistory();
       setHistory([]);
@@ -205,7 +205,7 @@ export default function BrandVisibility() {
       />
 
       <ViewTabs
-        label="Brand Sentiment views"
+        label="How AI Describes Me views"
         value={tab}
         onChange={setTab}
         items={[
@@ -222,7 +222,7 @@ export default function BrandVisibility() {
           <div>
             <div className={styles.planGatedTitle}>Business plan required</div>
             <div className={styles.planGatedDesc}>
-              Brand Sentiment tracks how ChatGPT, Google's AI answers, Gemini, Perplexity and Claude describe your brand in live answers. Available on the Business plan.
+              See how ChatGPT, Google's AI answers, Gemini, Perplexity and Claude describe your brand in live answers. Available on the Business plan.
             </div>
           </div>
           <a href="/upgrade" className={styles.planGatedCta}>
@@ -240,7 +240,7 @@ export default function BrandVisibility() {
               label="Checking for"
               initialKey={searchParams.get('subject') || undefined}
               onChange={sub => { setSubject(sub); setBrand(sub?.lookFor || ''); setUrl(sub?.website || ''); }}
-              note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Content Optimizer so we know whose name to look for.') : undefined}
+              note={subject ? (subject.lookFor ? `AI answers are searched for “${subject.lookFor}”${subject.website ? ` and ${subject.website}` : ''}.` : 'This content has no brand name yet. Add one in Check My Writing so we know whose name to look for.') : undefined}
             />
           </div>
           <div className={styles.field}>
@@ -330,7 +330,7 @@ export default function BrandVisibility() {
               )}
               {result.url && result.mentionStatus === 'not_mentioned' && (
                 <Link to={`/url-scanner?url=${encodeURIComponent(result.url)}`} className={styles.urlScannerCta}>
-                  Check what your page needs in URL Scanner →
+                  Check what your page needs in Check a Web Page →
                 </Link>
               )}
             </div>
@@ -432,7 +432,7 @@ export default function BrandVisibility() {
           ) : trendGroups.length === 0 ? (
             <div className={`${styles.card} ${styles.emptyCard}`}>
               <ClockIcon size={32} />
-              <p className={styles.emptyDesc}>No Brand Sentiment checks yet. Run your first check to start tracking trends.</p>
+              <p className={styles.emptyDesc}>No checks yet. Run your first check to start tracking trends.</p>
               <button onClick={() => setTab('check')} className={styles.btn}><SearchIcon size={13} /> Run first check</button>
             </div>
           ) : (() => {

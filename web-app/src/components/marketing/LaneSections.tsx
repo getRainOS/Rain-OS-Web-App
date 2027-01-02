@@ -33,18 +33,18 @@ export function LaneProgressSection({ title = 'Watch your score move after each 
 
 const TOOLS = {
   citation: {
-    eyebrow: 'Is AI citing me?',
+    eyebrow: 'Is AI Citing Me?',
     title: 'See which AI tools cite your pages',
-    body: 'Citation Monitor checks whether AI links to your pages when people ask your questions, and which pages it uses.',
+    body: 'Is AI Citing Me? checks whether AI links to your pages when people ask your questions, and which pages it uses.',
     href: '/citation-monitor',
-    cta: 'About Citation Monitor',
+    cta: 'About Is AI Citing Me?',
   },
   share: {
-    eyebrow: 'Who AI recommends',
+    eyebrow: 'Who AI Recommends',
     title: 'See how often AI names you, against competitors',
-    body: 'Share of Voice checks how often each AI tool names your business compared with the competitors it names.',
+    body: 'Who AI Recommends checks how often each AI tool names your business compared with the competitors it names.',
     href: '/share-of-voice',
-    cta: 'About Share of Voice',
+    cta: 'About Who AI Recommends',
   },
 } as const;
 

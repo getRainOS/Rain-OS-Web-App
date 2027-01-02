@@ -431,7 +431,7 @@ export function ShareCard({ data }: { data: ShareData }) {
         ))}
       </div>
       <p className="mt-5 text-[12px] leading-relaxed text-neutral-500">
-        This is how a Share of Voice result looks in the app, with made-up businesses. We ask AI the question {data.answers} different ways,
+        This is how a result looks in the app, with made-up businesses. We ask AI the question {data.answers} different ways,
         then count how often each business is named. Avg. position 1.0 means named first.
       </p>
     </div>

@@ -100,7 +100,7 @@ export default function TopicPlanner({ lane, tracking, renderCheck }) {
 
   async function handleTrack(q) {
     if (!trackableSite(site)) {
-      setError('Weekly tracking needs your own website. Add it in Citation Monitor first, then come back.');
+      setError('Weekly tracking needs your own website. Add it in Is AI Citing Me? first, then come back.');
       return;
     }
     try {

@@ -286,7 +286,7 @@ export default function ProductFacts() {
                 {editing.id && <button type="button" className={styles.deleteBtn} onClick={() => remove(editing.id)}>Delete</button>}
                 {msg && <span className={styles.muted} role="status">{msg}</span>}
               </div>
-              <p className={styles.hint} style={{ marginTop: 10 }}>To use these facts, open Content Optimizer, choose this product under "Product facts", and run "Rewrite for AI".</p>
+              <p className={styles.hint} style={{ marginTop: 10 }}>To use these facts, open Check My Writing, choose this product under "Product facts", and run "Rewrite for AI".</p>
             </div>
           )}
         </section>

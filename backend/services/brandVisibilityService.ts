@@ -179,7 +179,7 @@ export function buildRecommendations(
 
   if (!mentioned) {
     recs.push(
-      `${engineName} did not mention your brand by name for this topic. Run this page through Content Optimizer to strengthen the AI-readable signals that get a brand named directly in an answer.`
+      `${engineName} did not mention your brand by name for this topic. Run this page through Check My Writing to strengthen the AI-readable signals that get a brand named directly in an answer.`
     );
   }
 
@@ -189,7 +189,7 @@ export function buildRecommendations(
     );
   } else if (!cited && competitors.length > 0) {
     recs.push(
-      `${competitors[0]} was cited as a source instead of you. Run URL Scanner on your page — missing schema markup or weak page structure is the most common reason Google's grounded search skips a page in favor of a competitor's.`
+      `${competitors[0]} was cited as a source instead of you. Scan your page with Check a Web Page — missing schema markup or weak page structure is the most common reason Google's grounded search skips a page in favor of a competitor's.`
     );
   } else if (cited) {
     recs.push(

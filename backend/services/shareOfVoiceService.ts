@@ -215,7 +215,7 @@ async function detectCompetitors(client: GoogleGenerativeAI, you: string, answer
     });
     return parseBrandList(res.response.text(), you);
   } catch (err) {
-    console.error('Share of Voice competitor detection failed:', err);
+    console.error('Who AI Recommends competitor detection failed:', err);
     return [];
   }
 }
@@ -268,7 +268,7 @@ export function buildRecommendations(
 
   if (mentionedCount === 0) {
     recs.push(
-      `${engineName} never named your brand in its answers. Run this page through Content Optimizer to strengthen the AI-readable signals (clear headings, direct answers, structured facts) that get a brand mentioned by name.`
+      `${engineName} never named your brand in its answers. Run this page through Check My Writing to strengthen the AI-readable signals (clear headings, direct answers, structured facts) that get a brand mentioned by name.`
     );
   }
 
@@ -278,11 +278,11 @@ export function buildRecommendations(
     );
   } else if (domainSharePercent !== null && domainCitedCount === 0 && competitors.length > 0) {
     recs.push(
-      `Your domain wasn't cited at all, while ${competitors[0]} was. Run URL Scanner on the page you want cited — missing schema markup or weak page structure is the most common reason Google's grounded search skips a page in favor of a competitor's.`
+      `Your domain wasn't cited at all, while ${competitors[0]} was. Scan the page you want cited with Check a Web Page — missing schema markup or weak page structure is the most common reason Google's grounded search skips a page in favor of a competitor's.`
     );
   } else if (domainSharePercent !== null && domainSharePercent > 0 && domainSharePercent < 50 && competitors.length > 0) {
     recs.push(
-      `${competitors[0]} is cited more often than you for this topic. Compare its page against yours in URL Scanner to see which structural signals it has that yours doesn't.`
+      `${competitors[0]} is cited more often than you for this topic. Run both pages through Check a Web Page to see which structural signals it has that yours doesn't.`
     );
   } else if (domainSharePercent !== null && domainSharePercent >= 50) {
     recs.push(

@@ -100,7 +100,7 @@ export const sendCitationStatusEmail = async (
     .map(c => `<li>${escapeHtml(c.engine)}: <strong>${c.cited ? 'now cites you' : 'stopped citing you'}</strong></li>`)
     .join('');
   const body = `<ul style="padding-left: 18px;">${rows}</ul>`
-    + `<p>${lost.length ? 'Open Citation Monitor to see who was cited instead.' : 'Keep the page that earned it up to date.'}</p>`;
+    + `<p>${lost.length ? 'Open Is AI Citing Me? to see who was cited instead.' : 'Keep the page that earned it up to date.'}</p>`;
   const html = `
     <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto;">
       <p style="color: #666; font-size: 13px; margin: 0 0 8px;">Weekly tracking · ${name}</p>

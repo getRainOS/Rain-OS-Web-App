@@ -173,7 +173,7 @@ export default async function handler(req: express.Request, res: express.Respons
       if (scan.signals.builderCopy) {
         return res.status(422).json({
           error: 'builder_copy',
-          message: `We couldn't read this page. ${scan.signals.builderCopy} can send AI crawlers a ready-made copy that our scanner doesn't get, so your page may be fine. To check your wording, paste the text into Content Optimizer. This scan didn't use one of your analyses.`,
+          message: `We couldn't read this page. ${scan.signals.builderCopy} can send AI crawlers a ready-made copy that our scanner doesn't get, so your page may be fine. To check your wording, paste the text into Check My Writing. This scan didn't use one of your analyses.`,
         } as ApiError);
       }
       if (scan.signals.isJsRendered) {
@@ -184,7 +184,7 @@ export default async function handler(req: express.Request, res: express.Respons
       }
       return res.status(422).json({
         error: 'insufficient_content',
-        message: "We couldn't find enough text on this page to analyze. This usually means the content loads in after the page opens — which AI assistants can't see either. Try Repo Analysis instead, which reads your site's actual code.",
+        message: "We couldn't find enough text on this page to analyze. This usually means the content loads in after the page opens — which AI assistants can't see either. Try GitHub Code Check instead, which reads your site's actual code.",
       } as ApiError);
     }
 

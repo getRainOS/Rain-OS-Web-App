@@ -232,9 +232,9 @@ const TOOLS = [
   },
   {
     key: 'citing',
-    eyebrow: 'Is AI citing me?',
+    eyebrow: 'Is AI Citing Me?',
     title: 'See which AI tools cite your pages',
-    lead: 'AI Citation Monitor:',
+    lead: 'Citations:',
     body: 'Whether AI links to your pages when customers ask. Which pages, and where you rank among the sources it uses.',
     ways: [],
     href: '/citation-monitor',
@@ -242,9 +242,9 @@ const TOOLS = [
   },
   {
     key: 'recommends',
-    eyebrow: 'Who AI recommends',
+    eyebrow: 'Who AI Recommends',
     title: 'See how often you are named, against competitors',
-    lead: 'Share of Voice:',
+    lead: 'Share of voice:',
     body: 'How often each AI tool names your business compared with the competitors it names.',
     ways: [],
     href: '/share-of-voice',
@@ -252,7 +252,7 @@ const TOOLS = [
   },
   {
     key: 'describes',
-    eyebrow: 'How AI describes me',
+    eyebrow: 'How AI Describes Me',
     title: 'See how AI describes your business',
     lead: 'Sentiment:',
     body: 'The wording each AI uses for your business, and whether it reads as positive, neutral or negative, so you know what to change.',
@@ -538,7 +538,7 @@ function AnalysisFlow() {
         <div className="mb-4 text-[11px] uppercase tracking-[0.14em] text-neutral-500" style={MONO}>What to change · {LANE_TABS[lane]}</div>
         {!results ? (
           <div className="flex h-[260px] items-center gap-2">
-            <span className="text-[12px] text-neutral-500" style={MONO}>Analysing</span>
+            <span className="text-[12px] text-neutral-500" style={MONO}>Analyzing</span>
             {[0, 1, 2].map(d => (
               <motion.span
                 key={d}

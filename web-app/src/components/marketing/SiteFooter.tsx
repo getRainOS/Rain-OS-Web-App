@@ -6,18 +6,18 @@ const COLUMNS = [
   {
     title: 'Analysis tools',
     links: [
-      { label: 'Content Optimizer', to: '/analyze' },
-      { label: 'URL Scanner', to: '/url-scanner' },
-      { label: 'Repo Analysis', to: '/repo-analysis' },
+      { label: 'Check My Writing', to: '/analyze' },
+      { label: 'Check a Web Page', to: '/url-scanner' },
+      { label: 'GitHub Code Check', to: '/repo-analysis' },
       { label: 'Pricing', to: '/pricing' },
     ],
   },
   {
     title: 'Monitoring tools',
     links: [
-      { label: 'Citation Monitor', to: '/citation-monitor' },
-      { label: 'Share of Voice', to: '/share-of-voice' },
-      { label: 'How AI describes you', to: '/brand-visibility' },
+      { label: 'Is AI Citing Me?', to: '/citation-monitor' },
+      { label: 'Who AI Recommends', to: '/share-of-voice' },
+      { label: 'How AI Describes Me', to: '/brand-visibility' },
     ],
   },
   {

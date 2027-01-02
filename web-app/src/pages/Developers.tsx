@@ -100,7 +100,7 @@ const steps = [
 ];
 
 const DEV_FAQS = [
-  { q: "Does Rain OS work with my repository?", a: "Yes. Connect a GitHub repository and Repo Analysis checks how easily AI can read and explain your project, including the README and package details." },
+  { q: "Does Rain OS work with my repository?", a: "Yes. Connect a GitHub repository and GitHub Code Check shows how easily AI can read and explain your project, including the README and package details." },
   { q: "Can it push fixes to GitHub?", a: "Yes. Once you have reviewed the suggested changes, you can push them to GitHub from the same screen." },
   { q: "Does it check documentation?", a: "Yes. Paste your README or docs, or connect the repository, and the documentation is scored with the same pillars as any page." },
   { q: "Will AI read a site that only builds in the browser?", a: "Often not well. Pages that only render with JavaScript can look blank to AI crawlers. The URL scan flags this so you can fix it." },

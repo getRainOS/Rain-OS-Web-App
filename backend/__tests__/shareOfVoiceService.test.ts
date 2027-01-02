@@ -185,7 +185,7 @@ describe('answerExcerpt (via the shared buildAnswerExcerpt helper)', () => {
 describe('buildRecommendations', () => {
   it('tells the user to run Content Optimizer when never mentioned', () => {
     const recs = buildRecommendations(0, null, null, [], false);
-    expect(recs.some(r => r.includes('Content Optimizer'))).toBe(true);
+    expect(recs.some(r => r.includes('Check My Writing'))).toBe(true);
   });
 
   it('asks for a URL when none was given, instead of assuming domain share', () => {
@@ -195,7 +195,7 @@ describe('buildRecommendations', () => {
 
   it('names the top competitor and points to URL Scanner when domain share is zero', () => {
     const recs = buildRecommendations(2, 0, 0, ['competitor.com', 'other.com'], true);
-    expect(recs.some(r => r.includes('competitor.com') && r.includes('URL Scanner'))).toBe(true);
+    expect(recs.some(r => r.includes('competitor.com') && r.includes('Check a Web Page'))).toBe(true);
   });
 
   it('names the top competitor when share is low but nonzero', () => {

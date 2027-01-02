@@ -165,7 +165,7 @@ export default function History() {
         if (err.status === 401) {
           setSovError('Session expired. Please sign out and re-enter your API key.');
         } else if (err.status >= 500) {
-          setSovError('Share of Voice history service temporarily unavailable.');
+          setSovError('Who AI Recommends history service temporarily unavailable.');
         }
       })
       .finally(() => {
@@ -959,8 +959,8 @@ export default function History() {
 
           {!sovLoading && sov.length === 0 && !sovError && !undoToast && (
             <div className={styles.empty}>
-              <p>No Share of Voice checks yet.</p>
-              <p className={styles.emptySub}>Run a check from Share of Voice to start tracking how visible your brand is versus competitors.</p>
+              <p>No checks yet.</p>
+              <p className={styles.emptySub}>Run a check from Who AI Recommends to start tracking how visible your brand is versus competitors.</p>
             </div>
           )}
 

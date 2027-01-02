@@ -9,7 +9,7 @@ const sections = [
     title: 'Information We Collect',
     body: [
       'Account information: When you sign up, we collect your email address. We use this to identify your account, send transactional emails (receipts, password resets), and communicate product updates.',
-      'Content you submit: When you run an analysis, you send text, URLs, questions or GitHub repository identifiers to our API to generate your scores and results. Text you paste into Content Optimizer is saved with that analysis so you can reopen and re-analyze it; deleting the analysis deletes it.',
+      'Content you submit: When you run an analysis, you send text, URLs, questions or GitHub repository identifiers to our API to generate your scores and results. Text you paste into Check My Writing is saved with that analysis so you can reopen and re-analyze it; deleting the analysis deletes it.',
       'Usage data: We record the number of analyses you run each billing cycle so we can enforce plan limits, and we store your score and check history so you can track progress over time.',
       'API key: We issue a unique API key per account, which is stored securely in our database. You are responsible for keeping your key private.',
       'Payment information: Billing is handled entirely by Stripe. We never see or store your full card number. We store your Stripe customer ID and subscription status to manage your plan.',
@@ -31,7 +31,7 @@ const sections = [
   {
     title: 'GitHub Integration',
     body: [
-      'If you connect your GitHub account, GitHub asks you to approve access to your repositories, including private ones. That GitHub permission covers both reading and writing. We use it to list your repositories and file names, and to read the specific files Repo Analysis needs (README, package.json, index.html, robots.txt, llms.txt, and similar). We only write to a repository when you choose to push fixes, and those go to a new branch as a pull request for you to review.',
+      'If you connect your GitHub account, GitHub asks you to approve access to your repositories, including private ones. That GitHub permission covers both reading and writing. We use it to list your repositories and file names, and to read the specific files GitHub Code Check needs (README, package.json, index.html, robots.txt, llms.txt, and similar). We only write to a repository when you choose to push fixes, and those go to a new branch as a pull request for you to review.',
       'We do not store your GitHub access token in plaintext. It is encrypted using AES-256-CBC before being written to our database.',
       'We never read, store, or process any repository files beyond what is required to generate your analysis. Your source code is not retained after analysis is complete.',
       'You can disconnect your GitHub account at any time from the Settings page, which permanently deletes your stored token.',
@@ -54,7 +54,7 @@ const sections = [
     body: [
       'Your account data (email, API key, subscription status) is retained for as long as your account exists.',
       'Your analysis history (scores, pillar breakdowns, timestamps) is retained for as long as your account exists so you can review progress over time.',
-      'Text pasted into Content Optimizer is kept with its analysis until you delete the analysis or your account. Repository files fetched for Repo Analysis are not kept.',
+      'Text pasted into Check My Writing is kept with its analysis until you delete the analysis or your account. Repository files fetched for GitHub Code Check are not kept.',
       'You can delete your account and all associated data at any time from Settings, or by emailing support@getrainos.com, in which case we complete deletion within 30 days.',
       'After deletion we keep one thing for up to a year: how much of the free offer was used, stored against a one-way code made from your email. It stops the free offer being claimed again and again. The code cannot be turned back into your email address.',
     ],

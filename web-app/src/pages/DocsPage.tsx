@@ -329,7 +329,7 @@ export default function DocsPage() {
                       {
                         Icon: FileText,
                         color: '#e5e5e5',
-                        name: 'Content Analyzer',
+                        name: 'Check My Writing',
                         path: '/analyze',
                         desc: 'Paste any text content — blog posts, product descriptions, landing page copy, documentation. Returns a full Rain Score with area breakdowns and recommendations.',
                         endpoint: 'POST /api/analyze',
@@ -337,7 +337,7 @@ export default function DocsPage() {
                       {
                         Icon: Globe,
                         color: '#e5e5e5',
-                        name: 'URL Scanner',
+                        name: 'Check a Web Page',
                         path: '/url-scanner',
                         desc: 'Enter any live URL. We fetch the page, parse the HTML, and surface every technical AEO signal: structured data, llms.txt, JS rendering risk, open graph, and more.',
                         endpoint: 'POST /api/url-scan',
@@ -345,7 +345,7 @@ export default function DocsPage() {
                       {
                         Icon: GitBranch,
                         color: '#e5e5e5',
-                        name: 'Repo Analysis',
+                        name: 'GitHub Code Check',
                         path: '/repo-analysis',
                         desc: 'Connect your GitHub repo and we scan the actual source files — README, package.json, llms.txt, robots.txt, index.html. Catches issues invisible in the rendered output.',
                         endpoint: 'POST /api/github/analyze',

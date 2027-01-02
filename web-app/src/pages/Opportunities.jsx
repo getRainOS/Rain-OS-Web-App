@@ -43,7 +43,7 @@ export default function Opportunities() {
         title="To-Do List"
         subtitle="What to do next to show up in AI answers, built from your checks and scans. Most important first."
         about={[
-          { heading: 'Where these come from', body: 'Questions where Gemini didn’t cite you or ranked you low, forums and review sites it keeps citing for your questions, and pages that scored under 60 in URL Scanner.' },
+          { heading: 'Where these come from', body: 'Questions where Gemini didn’t cite you or ranked you low, forums and review sites it keeps citing for your questions, and pages that scored under 60 in Check a Web Page.' },
           { heading: 'Keeping it current', body: 'The list updates as you run checks and scans. Re-check a question after you make a change to see whether it worked.' },
         ]}
       />

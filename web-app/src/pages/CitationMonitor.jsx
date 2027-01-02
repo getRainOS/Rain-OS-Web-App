@@ -289,7 +289,7 @@ export default function CitationMonitor() {
       />
 
       <ViewTabs
-        label="Citation Monitor views"
+        label="Is AI Citing Me? views"
         value={view}
         onChange={setView}
         items={[
@@ -313,7 +313,7 @@ export default function CitationMonitor() {
                 label="Checking for"
                 initialKey={searchParams.get('subject') || undefined}
                 onChange={sub => { setSubject(sub); setUrl(sub?.website || ''); if (sub?.state) { setCheckCountry('US'); setCheckState(sub.state); } setNoSite(!sub?.website); setError(''); }}
-                note={subject && !subject.website ? (subject.lookFor ? `Each answer is checked for “${subject.lookFor}”. Add the page’s link once it’s published to also see whether it’s cited.` : 'Add a brand name to this content in Content Optimizer so we can check whether AI names you.') : undefined}
+                note={subject && !subject.website ? (subject.lookFor ? `Each answer is checked for “${subject.lookFor}”. Add the page’s link once it’s published to also see whether it’s cited.` : 'Add a brand name to this content in Check My Writing so we can check whether AI names you.') : undefined}
               />
             </div>
 
@@ -528,7 +528,7 @@ export default function CitationMonitor() {
           </p>
           <div className={styles.unpublishedActions}>
             <Link to={`/analyze/${subject.latestId}?addLink=1`} className="btn btn-primary">
-              {subject.lookFor ? 'Add its link in Content Optimizer' : 'Add a brand name and link'}
+              {subject.lookFor ? 'Add its link in Check My Writing' : 'Add a brand name and link'}
             </Link>
           </div>
         </div>

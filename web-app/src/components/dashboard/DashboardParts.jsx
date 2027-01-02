@@ -63,9 +63,9 @@ export const CONTENT_TYPE_ROUTES = {
 };
 
 export const CONTENT_TYPE_TOOL_NAMES = {
-  content: 'Content Optimizer',
-  url: 'URL Scanner',
-  repo: 'Repo Analysis',
+  content: 'Check My Writing',
+  url: 'Check a Web Page',
+  repo: 'GitHub Code Check',
 };
 
 export function timeAgo(dateStr) {
@@ -350,8 +350,8 @@ export function LaneSelector({ onSelect, current }) {
             </button>
             {helpOpen && (
               <div className={styles.focusHelpPop} role="note" style={{ textAlign: 'left', fontWeight: 400 }}>
-                <p><strong>Analyses</strong> score a page, post or repo: Content Optimizer, URL Scanner and Repo Analysis.</p>
-                <p><strong>Checks</strong> ask AI engines a question: Is AI Citing Me?, Who AI Recommends and How AI Describes Me. One Citation Monitor run counts once, however many engines it asks. Automatic weekly re-checks aren't counted.</p>
+                <p><strong>Analyses</strong> score a page, post or repo: Check My Writing, Check a Web Page and GitHub Code Check.</p>
+                <p><strong>Checks</strong> ask AI engines a question: Is AI Citing Me?, Who AI Recommends and How AI Describes Me. One citation check counts once, however many engines it asks. Automatic weekly re-checks aren't counted.</p>
                 <p>Each is counted in the lane you were in when you ran it. Checks from before lanes were recorded aren't included; they're all still in History.</p>
               </div>
             )}

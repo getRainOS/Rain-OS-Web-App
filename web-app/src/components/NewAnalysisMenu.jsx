@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, ChevronDown, FileText, Globe, GitBranch } from 'lucide-react';
-import { urlScannerLabel } from '../lib/laneLabels.js';
 import styles from './NewAnalysisMenu.module.css';
 
 // The three ways to start an analysis. Each lane leads with the one that fits
@@ -16,9 +15,9 @@ const FIRST_BY_LANE = {
 
 function toolsFor(lane) {
   const all = {
-    analyze: { key: 'analyze', to: '/analyze', label: 'Content Optimizer', Icon: FileText, desc: 'Paste writing and get an AI readability score.' },
-    urlScanner: { key: 'urlScanner', to: '/url-scanner', label: urlScannerLabel(lane), Icon: Globe, desc: 'Scan a web page for what AI can and can\'t read.' },
-    repo: { key: 'repo', to: '/repo-analysis', label: 'Repo Analysis', Icon: GitBranch, desc: 'Score a GitHub repo\'s docs and code.' },
+    analyze: { key: 'analyze', to: '/analyze', label: 'Check My Writing', Icon: FileText, desc: 'Paste writing and get an AI readability score.' },
+    urlScanner: { key: 'urlScanner', to: '/url-scanner', label: 'Check a Web Page', Icon: Globe, desc: 'Scan a web page for what AI can and can\'t read.' },
+    repo: { key: 'repo', to: '/repo-analysis', label: 'GitHub Code Check', Icon: GitBranch, desc: 'Score a GitHub repo\'s docs and code.' },
   };
   const first = FIRST_BY_LANE[lane] || 'analyze';
   return [all[first], ...Object.values(all).filter(t => t.key !== first)];

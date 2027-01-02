@@ -75,7 +75,7 @@ export function TrackWeeklyButton({ tracking, result }) {
   if (!trackableSite(result.url) && !result.brand) {
     return (
       <span className={styles.trackMsg}>
-        Weekly tracking needs a brand name or your own website. Add a brand name to this content in Content Optimizer.
+        Weekly tracking needs a brand name or your own website. Add a brand name to this content in Check My Writing.
       </span>
     );
   }

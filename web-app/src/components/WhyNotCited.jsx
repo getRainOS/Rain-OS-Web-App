@@ -34,8 +34,8 @@ export default function WhyNotCited({ open = false }) {
 
         <h4>What to do next</h4>
         <ol>
-          <li>Make the page answer the question in its first lines: <Link to="/analyze">Content Optimizer</Link> or <Link to="/url-scanner">URL Scanner</Link> shows exactly what to fix.</li>
-          <li>Make sure AI can read the page: the URL Scanner checks crawler access and structured data.</li>
+          <li>Make the page answer the question in its first lines: <Link to="/analyze">Check My Writing</Link> or <Link to="/url-scanner">Check a Web Page</Link> show exactly what to fix.</li>
+          <li>Make sure AI can read the page: Check a Web Page looks at crawler access and structured data.</li>
           <li>Get listed where AI looked: the sources in your result are the sites to be on.</li>
           <li>Track the question weekly, so you see the trend instead of a single answer.</li>
         </ol>

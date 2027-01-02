@@ -46,7 +46,7 @@ export default function FullCheck() {
     e.preventDefault();
     if (!domain) { setError('Choose a website you have analyzed. A full check scans your site, so content without a website can’t be used here.'); return; }
     if (isSharedPlatform(domain)) {
-      setError(`That’s a page on ${domain}, which many businesses share, so we can’t tell whether a cited page is yours. Use your own website, or run Brand Sentiment to see whether AI names your business.`);
+      setError(`That’s a page on ${domain}, which many businesses share, so we can’t tell whether a cited page is yours. Use your own website, or run How AI Describes Me to see whether AI names your business.`);
       return;
     }
     setLoading(true);
@@ -155,8 +155,8 @@ export default function FullCheck() {
         title="Full check"
         subtitle="Choose a website you have analyzed and we run the page scan and the AI mention checks together, then show one report."
         about={[
-          { heading: 'What runs', body: 'A scan of your page, then Citation Monitor on the questions your customers ask, plus Brand Sentiment, and on Full also Share of Voice. Each result is saved, so it shows up in the dashboard under your site.' },
-          { heading: 'What it costs', body: 'Each tool run uses one analysis, the same as running it yourself, except Share of Voice, which asks the AI 3 questions and uses 3. You see the total before anything runs. Suggesting questions is free.' },
+          { heading: 'What runs', body: 'A scan of your page, then whether AI cites you on the questions your customers ask, plus how AI describes you, and on Full also who AI recommends. Each result is saved, so it shows up in the dashboard under your site.' },
+          { heading: 'What it costs', body: 'Each tool run uses one analysis, the same as running it yourself, except Who AI Recommends, which asks the AI 3 questions and uses 3. You see the total before anything runs. Suggesting questions is free.' },
         ]}
       />
 

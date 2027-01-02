@@ -49,7 +49,7 @@ const faqGroups = [
       },
       {
         q: 'Can I try Rain OS before paying?',
-        a: 'Yes. The free plan includes 5 analyses in total. Use them on Content Optimizer, URL Scanner, Repo Analysis or Is AI Citing Me? on Gemini. No credit card is required to start. You can also use the live demo on the homepage (no sign-in required) to see how the scoring works before creating an account.',
+        a: 'Yes. The free plan includes 5 analyses in total. Use them on Check My Writing, Check a Web Page, GitHub Code Check or Is AI Citing Me? on Gemini. No credit card is required to start. You can also use the live demo on the homepage (no sign-in required) to see how the scoring works before creating an account.',
       },
     ],
   },
@@ -61,12 +61,12 @@ const faqGroups = [
         a: 'The Rain Score is a weighted 0–100 measure of how well your content is optimized for AI engines. The pillars that count depend on your lane: writers, developers and vibe coders score four core pillars, and online sellers and local businesses add one lane pillar. Each pillar has sub-scores so you know exactly what to improve.',
       },
       {
-        q: 'Why is my score different between URL Scanner and Content Analyzer?',
-        a: 'URL Scanner fetches and parses the live, rendered HTML of your page and checks technical signals like schema, open graph, llms.txt, and heading structure. Content Analyzer scores the raw text you paste for semantic clarity, readability, and answer-engine alignment. They are measuring different things. Use both for a complete picture.',
+        q: 'Why is my score different between Check a Web Page and Check My Writing?',
+        a: 'Check a Web Page fetches and parses the live, rendered HTML of your page and checks technical signals like schema, open graph, llms.txt, and heading structure. Check My Writing scores the raw text you paste for semantic clarity, readability, and answer-engine alignment. They are measuring different things. Use both for a complete picture.',
       },
       {
         q: 'My score seems low even though my content looks good — why?',
-        a: 'A common reason is JavaScript-rendered content. If your site is built with React, Vue, or another SPA framework without server-side rendering, URL Scanner sees mostly empty HTML because the content is injected by JS at runtime. AI crawlers have the same problem. Try pasting your actual content into Content Analyzer for a text-level score, or connect your GitHub repo for a source-level analysis.',
+        a: 'A common reason is JavaScript-rendered content. If your site is built with React, Vue, or another SPA framework without server-side rendering, Check a Web Page sees mostly empty HTML because the content is injected by JS at runtime. AI crawlers have the same problem. Try pasting your actual content into Check My Writing for a text-level score, or connect your GitHub repo for a source-level analysis.',
       },
       {
         q: 'How often should I re-analyze after making changes?',

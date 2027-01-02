@@ -295,12 +295,12 @@ export default function ContentAnalyzer() {
   const pageLabel = userLane === 'developers'
     ? 'Documentation Optimizer'
     : userLane === 'product_sellers'
-    ? 'Product Content Optimizer'
+    ? 'Product Check My Writing'
     : userLane === 'local_business'
     ? 'Local Business Optimizer'
     : userLane === 'vibe_coders'
-    ? 'Vibe Coder Content Optimizer'
-    : 'Content Optimizer';
+    ? 'Vibe Coder Check My Writing'
+    : 'Check My Writing';
 
   const pageSub = userLane === 'developers'
     ? 'Paste your documentation to score and optimize it for AI discoverability'
@@ -457,7 +457,7 @@ export default function ContentAnalyzer() {
               />
               {addingLink && !url.trim() && (
                 <p style={{ margin: '6px 0 0', fontSize: 12.5, color: '#ffffff' }}>
-                  Paste the link where this is published, then choose Re-analyze. It then shows up in Citation Monitor as a website you can track.
+                  Paste the link where this is published, then choose Re-analyze. It then shows up in Is AI Citing Me? as a website you can track.
                 </p>
               )}
             </div>

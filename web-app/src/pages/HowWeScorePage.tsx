@@ -95,7 +95,7 @@ export default function HowWeScorePage() {
           </li>
           <li>
             <span className="text-white">Being mentioned elsewhere matters.</span> Mentions on other sites track AI visibility
-            closely. We can't score that from your page, so Citation Monitor shows which sites AI used and where to get mentioned.
+            closely. We can't score that from your page, so Is AI Citing Me? shows which sites AI used and where to get mentioned.
           </li>
         </ul>
 

@@ -4,7 +4,7 @@ import { BrainCircuit, ShieldCheck, MousePointerClick, Target, ArrowRight, GitBr
 
 const STATES = [
   {
-    mode: 'Repo Analysis',
+    mode: 'GitHub Code Check',
     modeIcon: GitBranch,
     modeColor: '#e5e5e5',
     modeBg: 'rgba(255,255,255,0.12)',
@@ -28,7 +28,7 @@ const STATES = [
     ],
   },
   {
-    mode: 'Repo Analysis',
+    mode: 'GitHub Code Check',
     modeIcon: GitBranch,
     modeColor: '#e5e5e5',
     modeBg: 'rgba(255,255,255,0.12)',
@@ -52,7 +52,7 @@ const STATES = [
     ],
   },
   {
-    mode: 'URL Scanner',
+    mode: 'Check a Web Page',
     modeIcon: Globe,
     modeColor: '#e5e5e5',
     modeBg: 'rgba(255,255,255,0.12)',

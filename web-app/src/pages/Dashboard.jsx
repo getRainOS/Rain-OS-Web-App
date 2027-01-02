@@ -244,14 +244,14 @@ export default function Dashboard() {
   const typeRoute = CONTENT_TYPE_ROUTES[typeFilter] || LANE_DEFAULT_ROUTES[userLane] || '/analyze';
 
   const dashboardHeroCopy = userLane === 'product_sellers'
-    ? { title: 'See what AI shopping assistants see on your product pages', sub: "Scan a product page and score it against the pricing, availability, and spec signals AI shopping tools look for — then fix what's holding it back.", cta: 'Open Product Page Optimization', route: '/url-scanner' }
+    ? { title: 'See what AI shopping assistants see on your product pages', sub: "Scan a product page and score it against the pricing, availability, and spec signals AI shopping tools look for — then fix what's holding it back.", cta: 'Open Check a Web Page', route: '/url-scanner' }
     : userLane === 'local_business'
-    ? { title: 'Make sure AI assistants can find your business', sub: "Scan a page from your site and score it against the name, address, phone, and hours signals local AI search relies on — then fix what's holding it back.", cta: 'Open Product Page Optimization', route: '/url-scanner' }
+    ? { title: 'Make sure AI assistants can find your business', sub: "Scan a page from your site and score it against the name, address, phone, and hours signals local AI search relies on — then fix what's holding it back.", cta: 'Open Check a Web Page', route: '/url-scanner' }
     : userLane === 'developers'
-    ? { title: 'See what AI tools can actually parse in your repo', sub: "Connect a repo and score your docs and app structure against the signals AI coding assistants and crawlers rely on — then fix what's holding it back.", cta: 'Open Repo Analysis', route: '/repo-analysis' }
+    ? { title: 'See what AI tools can actually parse in your repo', sub: "Connect a repo and score your docs and app structure against the signals AI coding assistants and crawlers rely on — then fix what's holding it back.", cta: 'Open GitHub Code Check', route: '/repo-analysis' }
     : userLane === 'vibe_coders'
-    ? { title: 'Audit your build before AI tools try to read it', sub: "Connect the repo you just shipped and score it against the signals AI assistants rely on — then fix what's holding it back before launch.", cta: 'Open Repo Analysis', route: '/repo-analysis' }
-    : { title: 'Create content that AI can read and use', sub: "Paste a draft and score it against the same signals AI engines use to decide what to cite — then fix what's holding it back.", cta: 'Open Content Optimizer', route: '/analyze' };
+    ? { title: 'Audit your build before AI tools try to read it', sub: "Connect the repo you just shipped and score it against the signals AI assistants rely on — then fix what's holding it back before launch.", cta: 'Open GitHub Code Check', route: '/repo-analysis' }
+    : { title: 'Create content that AI can read and use', sub: "Paste a draft and score it against the same signals AI engines use to decide what to cite — then fix what's holding it back.", cta: 'Open Check My Writing', route: '/analyze' };
 
   useEffect(() => {
     api.citationHistory({ limit: 50 })
