@@ -1,3 +1,4 @@
+import ExampleFrame from './ExampleFrame';
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 
@@ -277,7 +278,7 @@ export function TrackExample({ index, inline = false, engine = 'All AI engines' 
         <div className="text-[11px] uppercase tracking-[0.14em] text-neutral-500 mb-4" style={MONO}>Tracked weekly</div>
         <h2 className="text-2xl md:text-3xl font-bold tracking-[-0.035em] leading-[1.02] text-white">Track the questions that matter, every week</h2>
         <p className="mt-4 text-neutral-400 max-w-2xl">Re-check the questions your customers ask AI, and get an email when AI starts or stops citing you. Included with Pro and Business.</p>
-        <div className="mt-8 rounded-xl border border-white/10 bg-[#0a0a0a]">
+        <ExampleFrame tool="Is AI Citing Me?" flush className="mt-8">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3 text-[12px] text-neutral-500" style={MONO}>
           <span>ENGINE</span><span className="text-neutral-300">{engine}</span>
         </div>
@@ -294,12 +295,12 @@ export function TrackExample({ index, inline = false, engine = 'All AI engines' 
               </div>
               <div className="shrink-0 text-left md:text-right">
                 <div className={`text-[13px] font-medium ${TONE_TEXT[r.tone]}`}>{r.status}</div>
-                <div className="mt-1 text-[12px] text-neutral-500" style={MONO}>Next check Dec 3</div>
+                <div className="mt-1 text-[12px] text-neutral-500" style={MONO}>Next check Monday</div>
               </div>
             </div>
           ))}
         </div>
-        </div>
+        </ExampleFrame>
       </div>
     </div>
   );

@@ -22,7 +22,7 @@ export default function PricingPage() {
           </div>
         </section>
         <Pricing />
-        <FAQ />
+        <div id="questions" className="scroll-mt-16"><FAQ /></div>
         <SiteFooter />
       </main>
     </div>

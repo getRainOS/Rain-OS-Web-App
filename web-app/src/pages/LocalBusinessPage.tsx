@@ -229,7 +229,7 @@ export default function LocalBusinessPage({ onBack }: { onBack: () => void }) {
                 title: 'Digital Authority',
                 tagline: 'Does AI trust your business?',
                 body: 'Same name, address and phone everywhere, plus real reviews. That is how AI knows you are real.',
-                fixes: ['Match your details on your site and Google', 'Show reviews, licences and years in business'],
+                fixes: ['Match your details on your site and Google', 'Show reviews, licenses and years in business'],
               },
               {
                 icon: MousePointerClick,

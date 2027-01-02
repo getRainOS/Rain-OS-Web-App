@@ -30,9 +30,9 @@ const pdSignals = [
     border: 'rgba(255,255,255,0.2)',
     Icon: Package,
     name: 'Every variant listed',
-    weak: '"Several colours"',
+    weak: '"Several colors"',
     strong: 'Navy, sand, teal',
-    desc: 'Each size, colour and option named, with its own price and stock. AI cannot guess what is not written.',
+    desc: 'Each size, color and option named, with its own price and stock. AI cannot guess what is not written.',
   },
   {
     color: '#e5e5e5',
@@ -122,7 +122,7 @@ export default function ProductSellers() {
 
       <main className="flex-grow">
         <section className="pt-44 pb-28 relative z-10 px-6 overflow-hidden">
-          {/* Soft light from the top centre, filling the hero down to the section divider. */}
+          {/* Soft light from the top center, filling the hero down to the section divider. */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"

@@ -413,7 +413,7 @@ export const Pricing = () => {
       plan: "Free", price: "$0", checkCount: "5 analyses to start",
       accentColor: "#a3a3a3",
       description: "Score a page, see what to fix, and check if Gemini links to you. No credit card needed.",
-      buttonText: "Get Started",
+      buttonText: "Get started",
       features: [
         { label: "Check My Writing", included: true },
         { label: "Every pillar for your lane", included: true },
@@ -433,7 +433,7 @@ export const Pricing = () => {
       plan: "Pro", price: "$29", period: "/ mo", checkCount: "200 analyses / month", isPopular: true,
       accentColor: "#e5e5e5",
       description: "Everything in Free, plus checks of whether AI links to you on ChatGPT, Google AI Overviews, AI Mode, Gemini, Perplexity and Claude.",
-      buttonText: "Get Started",
+      buttonText: "Get started",
       features: [
         { label: "Everything in Free", included: true },
         { label: "Is AI Citing Me? on 6 AI tools", included: true },
@@ -448,7 +448,7 @@ export const Pricing = () => {
       plan: "Business", price: "$99", period: "/ mo", checkCount: "500 analyses / month",
       accentColor: "#e5e5e5",
       description: "More questions and weekly checks, for a business that wants to watch its AI presence closely.",
-      buttonText: "Get Started",
+      buttonText: "Get started",
       features: [
         { label: "Everything in Pro", included: true },
         { label: "Weekly tracking of AI links (30 questions)", included: true },
@@ -541,7 +541,10 @@ export const AccordionItem = ({ question, answer }: { question: string, answer: 
   );
 };
 
-export const FAQ = ({ items, title = 'Common questions' }: { items?: { q: string; a: string }[]; title?: string } = {}) => {
+// The homepage shows these six and links to the rest.
+const SHORT_FAQS = ['What is AI readability?', 'Which AI tools do you check?', 'Why not just ask an AI myself?', 'Can Rain OS fix my content, or just analyze it?', 'Do you guarantee that AI will cite me?', 'Is my data secure?'];
+
+export const FAQ = ({ items, title = 'Common questions', short = false }: { items?: { q: string; a: string }[]; title?: string; short?: boolean } = {}) => {
   const engines = joinNames(useLiveEngines());
   const defaultFaqs = [
     { q: "Who is Rain OS for?", a: "Anyone whose customers now ask AI before they search: writers and marketers, online sellers, developers, people shipping apps with AI builders, and local service businesses. You pick the lane that fits, and Rain OS weights its scoring for the way that kind of business gets found." },
@@ -563,7 +566,7 @@ export const FAQ = ({ items, title = 'Common questions' }: { items?: { q: string
     { q: "Do you guarantee that AI will cite me?", a: "No, and anyone who does is guessing. AI answers change with the question, the model and the day. What we guarantee is that every check is real, every score is explained, and you can see exactly what to improve." },
     { q: "Is my data secure?", a: "Your API key is encrypted at rest with AES-256, payments are handled by Stripe, and GitHub access uses OAuth, so we never see your password. Content you analyze is sent to the AI providers that run the analysis, and saved to your account so you can see your history." },
   ];
-  const faqs = items ?? defaultFaqs;
+  const faqs = items ?? (short ? defaultFaqs.filter(f => SHORT_FAQS.includes(f.q)) : defaultFaqs);
 
   return (
     <section className="py-24 relative z-10">
@@ -572,6 +575,7 @@ export const FAQ = ({ items, title = 'Common questions' }: { items?: { q: string
         <div className="space-y-2">
           {faqs.map((faq, i) => <AccordionItem key={i} question={faq.q} answer={faq.a} />)}
         </div>
+        {short && <p className="mt-10 text-center text-[15px]"><a href="/pricing#questions" className="text-neutral-400 underline underline-offset-4 hover:text-white">See all questions</a></p>}
       </div>
     </section>
   );
@@ -593,7 +597,7 @@ export const CTA = () => {
               Start optimizing for the future of search today. Join thousands of creators ensuring their content survives the AI shift.
             </p>
             <a href="/login" className="text-black px-8 py-4 rounded-xl font-medium transition-all hover:scale-105" style={{ background: 'var(--cyan)' }}>
-              Get Started for Free
+              Get started for Free
             </a>
           </div>
         </motion.div>
@@ -765,7 +769,7 @@ export const VibeFAQ = () => {
   const faqs = [
     { q: "My Bolt / Lovable / Cursor site looks great — why is my AI readability score low?", a: "Because AI crawlers don't see what your browser renders. They read the raw HTML. If your content is injected by JavaScript at runtime, AI engines see an empty page. Rain OS flags this and tells you exactly what's missing from the source." },
     { q: "What is the difference between scanning a URL and scanning my repo?", a: "A URL scan fetches the live rendered HTML and checks technical signals like schema, llms.txt, and open graph. A repo scan reads your actual source files — README, package.json, index.html, robots.txt — and finds issues invisible in the rendered output. Neither one reads every file: a repo scan looks at the ones that describe your project and build its pages." },
-    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a short text file that summarises your site or docs. Coding assistants read it, so it helps developer docs. For being found in AI search, large studies have found no measurable effect so far, so for most websites Rain OS treats it as optional and low priority." },
+    { q: "What is llms.txt and do I actually need it?", a: "llms.txt is a short text file that summarizes your site or docs. Coding assistants read it, so it helps developer docs. For being found in AI search, large studies have found no measurable effect so far, so for most websites Rain OS treats it as optional and low priority." },
     { q: "Why can't AI cite my site even though it loads fine in the browser?", a: "AI engines crawl your site statically — they don't execute JavaScript. If your content only exists after JS runs (which is the default for most React, Vue, and Svelte apps), AI sees nothing to quote. This is the single biggest AEO gap for vibe-coded sites, and Rain OS flags it when it scans your page or repo." },
     { q: "Will Rain OS work for Next.js, Astro, SvelteKit, or other JS frameworks?", a: "Yes. Repo analysis works at the source level regardless of framework. URL scanning works best with server-rendered output (Next.js SSR, Astro static). For client-side-only apps (Vite SPA, CRA), repo analysis is more accurate than URL scanning." },
     { q: "Do I need to know how to code to fix the issues Rain OS finds?", a: "No. Every recommendation includes a plain-English explanation of what to fix and why it matters. For most issues — missing meta tags, llms.txt, schema markup — you can paste the recommendation straight into Cursor, Bolt, or Lovable and have it fixed in minutes." },

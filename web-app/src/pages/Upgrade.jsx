@@ -19,9 +19,9 @@ const PLANS = [
     limit: '5 analyses total',
     features: [
       { label: '5 content analyses (one-time)', included: true },
-      { label: 'All 6 core scoring pillars', included: true },
+      { label: 'Every pillar for your lane', included: true },
       { label: 'Check My Writing', included: true },
-      { label: 'Basic recommendations', included: true },
+      { label: 'Actionable recommendations', included: true },
       { label: 'Check a Web Page', included: true },
       { label: 'GitHub Code Check', included: true },
       { label: 'Is AI Citing Me? on Gemini', included: true },

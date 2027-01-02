@@ -9,14 +9,14 @@ import MarketingNav from '@/components/marketing/MarketingNav';
 import SiteFooter from '@/components/marketing/SiteFooter';
 import { FAQ } from '@/components/marketing/MarketingComponents';
 import { ENGINE_ICONS } from '@/components/marketing/engineIcons';
-import { ENGINES } from '@/lib/liveEngines';
 import HeroPrompt from '@/components/marketing/HeroPrompt';
 import SourceNetwork from '@/components/marketing/SourceNetwork';
 import RainBackground from '@/components/marketing/RainBackground';
 import { PillarVisual, forLane, LANE_EXAMPLES, CitationRotation, LaneCycle, ShareCard, SHARE_LANES, DescribeCard, DESCRIBE_LANES } from '@/components/marketing/ToolVisuals';
 import ScrollWords from '@/components/marketing/ScrollWords';
 import TrackDemo from '@/components/marketing/TrackDemo';
-import { LaneSection, TrackExample } from '@/components/marketing/IllustratedExample';
+import ExampleFrame from '@/components/marketing/ExampleFrame';
+import { TrackExample } from '@/components/marketing/IllustratedExample';
 
 const MONO: React.CSSProperties = { fontFamily: "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace" };
 
@@ -215,9 +215,9 @@ function AnalyzeConsole({ compact = false, litLane, step: stepProp }: { compact?
 
 // The three ways to run an analysis, shown under Run an Analysis.
 const ANALYSIS_WAYS = [
-  { label: 'Check your writing', href: '/analyze', note: 'Articles, blogs and landing pages' },
-  { label: 'Scan a URL', href: '/url-scanner', note: 'Your website, with plain-English fixes' },
-  { label: 'Scan a repo', href: '/repo-analysis', note: 'Docs, READMEs and apps on GitHub' },
+  { label: 'Check My Writing', href: '/analyze', note: 'Articles, blogs and landing pages' },
+  { label: 'Check a Web Page', href: '/url-scanner', note: 'Your website, with plain-English fixes' },
+  { label: 'GitHub Code Check', href: '/repo-analysis', note: 'Docs, READMEs and apps on GitHub' },
 ];
 
 const TOOLS = [
@@ -366,7 +366,7 @@ function WaysList({ ways }: { ways: { label: string; href: string; note: string 
 
 function TrackRow() {
   return (
-    <div className="pt-20 md:pt-24 pb-20 md:pb-24">
+    <div className="pt-14 md:pt-20 pb-14 md:pb-20">
       <div className="max-w-3xl">
         <div className="flex items-start gap-3">
           <StepBadge n={3} />
@@ -376,7 +376,7 @@ function TrackRow() {
         <p className="mt-4 text-[15px] leading-relaxed text-neutral-400">Every analysis adds a point to each pillar, so you can see what changed after a fix.</p>
       </div>
       <div className="mt-12">
-        <TrackDemo />
+        <ExampleFrame tool="Dashboard" flush><TrackDemo /></ExampleFrame>
       </div>
     </div>
   );
@@ -433,7 +433,7 @@ function PillarCell({ name, meaning, tag, dashed }: { name: string; meaning: str
 
 function PillarBand() {
   return (
-    <section className="relative z-10 py-28 border-t border-white/[0.06]">
+    <section className="relative z-10 py-20 md:py-24 border-t border-white/[0.06]">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Eyebrow>The pillars</Eyebrow>
         <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">What we measure: four core pillars, plus two</h2>
@@ -463,12 +463,12 @@ const LANE_CHANGES = [
   [
     'Show your business name, street address and phone number exactly as they appear on your Google Business Profile.',
     'Add LocalBusiness structured data with your name, address, phone, hours and service area.',
-    'Name the city and the neighbourhoods or towns you serve in the main heading and first paragraph.',
+    'Name the city and the neighborhoods or towns you serve in the main heading and first paragraph.',
     'Quote or link real local reviews, ideally ones that mention your city or service.',
     'Link to your listings on Google, Yelp and local directories, and make sure the details match.',
   ],
   [
-    'List every size, colour or option with its own price and stock status.',
+    'List every size, color or option with its own price and stock status.',
     'Name the seller clearly, with shipping, returns and contact details on the page.',
     'State the exact price with currency, plus any sale price, shipping cost or subscription terms.',
     'Say whether it is in stock and how fast it ships.',
@@ -503,7 +503,8 @@ function AnalysisFlow() {
   const ref = useRef<HTMLDivElement | null>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const reduce = useReducedMotion();
-  const [lane, setLane] = useState(0);
+  // Vibe coders go first, then the other lanes take their turn.
+  const [lane, setLane] = useState(LANE_TABS.length - 1);
   const [step, setStep] = useState(reduce ? ANALYZE_STEPS.length : 0);
   const [results, setResults] = useState(!!reduce);
   // Each cycle opens with the three ways to run an analysis, then the analysis runs.
@@ -522,7 +523,7 @@ function AnalysisFlow() {
     return () => clearTimeout(t);
   }, [inView, reduce, step, results, lane, intro]);
   return (
-    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-start pt-20 md:pt-24 pb-20 md:pb-24">
+    <div ref={ref} className="grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-start pt-14 md:pt-20 pb-14 md:pb-20">
       <div>
         <div className="mb-6 flex items-center gap-3"><StepBadge n={1} /><ToolTitle text="Run an analysis" /></div>
         {intro ? (
@@ -570,62 +571,10 @@ function AnalysisFlow() {
   );
 }
 
-const ENGINE_OPTIONS = ['All AI engines', ...ENGINES];
-
-// One run through the AI engines: starts only when the whole block is in view, and the
-// dotted box is drawn in once the highlight has ended back on All AI engines.
-function EngineBox() {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { amount: 1, once: true });
-  const reduce = useReducedMotion();
-  const [idx, setIdx] = useState(0);
-  const [open, setOpen] = useState(false);
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (reduce) { setDone(true); return; }
-    if (!inView) return;
-    setOpen(true);
-    let step = 0;
-    const t = window.setInterval(() => {
-      step += 1;
-      setIdx(step % ENGINE_OPTIONS.length);
-      if (step >= ENGINE_OPTIONS.length) { window.clearInterval(t); setOpen(false); setDone(true); }
-    }, 600);
-    return () => window.clearInterval(t);
-  }, [inView, reduce]);
-  return (
-    <div ref={ref} className={`mt-20 md:mt-24 rounded-xl border p-6 md:p-8 transition-colors duration-300 ${done ? 'border-dashed border-white/15' : 'border-transparent'}`}>
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        <span className="inline-flex items-center rounded-full border border-dashed border-white/30 px-3 py-1 text-[12px] font-semibold text-neutral-300">AI engines</span>
-        <span className="text-[14px] text-neutral-400">Every monitoring check runs on one engine or all of them.</span>
-      </div>
-      <div className="mt-8 max-w-md">
-        <div className="mb-2 text-[11px] uppercase tracking-[0.14em] text-neutral-500" style={MONO}>AI engine</div>
-        <div className="rounded-lg border border-white/20 bg-black">
-          <div className="flex items-center justify-between px-4 py-3 text-[14px] text-white">
-            <span>{ENGINE_OPTIONS[idx]}</span>
-            <span className="text-neutral-500">{open ? '▴' : '▾'}</span>
-          </div>
-          {open && (
-            <ul className="border-t border-white/10 py-1" role="listbox" aria-label="AI engine">
-              {ENGINE_OPTIONS.map((e, i) => (
-                <li key={e} role="option" aria-selected={i === idx}
-                  className={`px-4 py-2 text-[14px] transition-colors duration-200 ${i === idx ? 'bg-white/[0.08] text-white' : 'text-neutral-500'}`}>
-                  {e}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ToolsSection({ lane }: { lane: number }) {
+function ToolsSection() {
   return (
     <>
-    <section id="product" className="relative z-10 py-28 border-t border-white/[0.06]">
+    <section id="product" className="relative z-10 py-20 md:py-24 border-t border-white/[0.06]">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
           <div className="mb-5 flex flex-wrap items-center gap-3">
@@ -636,15 +585,12 @@ function ToolsSection({ lane }: { lane: number }) {
             See what AI can read. Fix what it can’t.
           </h2></div>
         </Reveal>
-        <Reveal>
-          <p className="mt-4 max-w-2xl text-[13px] text-neutral-500">The examples below are illustrative, not real results.</p>
-        </Reveal>
         <AnalysisFlow />
         <div className="border-t border-white/10">
           {TOOLS.slice(0, 1).map((t, k) => (
             <React.Fragment key={t.key}>
             <Reveal delay={0.05 * k}>
-              <div className={k === 0 ? 'grid grid-cols-1 gap-10 items-stretch py-20 md:py-24 border-b border-white/10' : 'grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-stretch py-20 md:py-24 border-b border-white/10'}>
+              <div className={k === 0 ? 'grid grid-cols-1 gap-10 items-stretch py-14 md:py-20 border-b border-white/10' : 'grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-stretch py-14 md:py-20 border-b border-white/10'}>
                 <div>
                   <div className={k === 0 ? 'flex items-center gap-3' : undefined}>
                     {k === 0 && <StepBadge n={2} />}
@@ -674,10 +620,10 @@ function ToolsSection({ lane }: { lane: number }) {
         </div>
       </div>
     </section>
-    <section className="relative z-10 py-28 border-t border-white/[0.06]">
+    <section className="relative z-10 py-20 md:py-24 border-t border-white/[0.06]">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal>
-          <div className="mt-28 mb-5 flex flex-wrap items-center gap-3">
+          <div className="mb-5 flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center rounded-full bg-white px-3 py-1 text-[12px] font-semibold text-black">Monitoring tools</span>
             <span className="text-[14px] text-neutral-400">Follows what AI says about you, over weeks.</span>
           </div>
@@ -685,17 +631,14 @@ function ToolsSection({ lane }: { lane: number }) {
           <p className="mt-6 text-neutral-400 text-lg leading-relaxed max-w-2xl">Keep checking what AI says and where it links, over time, so you can see how things change.</p>
           <p className="mt-4 text-[15px] leading-relaxed text-neutral-500 max-w-2xl">Monitoring is most useful over time. New content often shows &ldquo;not cited&rdquo; at first, and changes take weeks to show.</p>
         </Reveal>
-        <Reveal>
-          <EngineBox />
-        </Reveal>
-        <TrackExample index={lane} inline />
+        <TrackExample index={LANE_TABS.length - 1} inline />
         <div className="mt-16 md:mt-20">
           {TOOLS.slice(1).map((t, i) => {
             const k = i + 1;
             return (
             <React.Fragment key={t.key}>
             <Reveal delay={0.05 * k}>
-              <div className={k === 0 ? 'grid grid-cols-1 gap-10 items-stretch py-20 md:py-24 border-b border-white/10' : 'grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-stretch py-20 md:py-24 border-b border-white/10'}>
+              <div className={k === 0 ? 'grid grid-cols-1 gap-10 items-stretch py-14 md:py-20 border-b border-white/10' : 'grid grid-cols-1 lg:grid-cols-[0.7fr_1.3fr] gap-10 lg:gap-16 items-stretch py-14 md:py-20 border-b border-white/10'}>
                 <div>
                   <div className={k === 0 ? 'flex items-center gap-3' : undefined}>
                     {k === 0 && <StepBadge n={2} />}
@@ -725,20 +668,20 @@ function ToolsSection({ lane }: { lane: number }) {
   );
 }
 
-/* ── Who it's for (lane picker) ─────────────────────────────────────────── */
+/* ── Who it's for ─────────────────────────────────────────── */
 
 const WHO = [
+  { Icon: Sparkles, title: 'I build apps with AI tools', body: 'Bolt, Lovable, Replit, v0 or Cursor. Make sure AI can actually find what you built.', to: '/vibe-coders' },
   { Icon: MapPin, title: 'I run a local business', body: 'Plumbers, salons, dentists, restaurants. Help AI recommend you when people ask who\'s best nearby.', to: '/local-business' },
   { Icon: ShoppingBag, title: 'I sell products online', body: 'Shopify, Etsy, Amazon or your own store. Help AI suggest your products when people ask what to buy.', to: '/product-sellers' },
   { Icon: PenLine, title: 'I write or market content', body: 'Blogs, newsletters and landing pages. Write things AI names and links to.', to: '/content-writers' },
-  { Icon: Sparkles, title: 'I build apps with AI tools', body: 'Bolt, Lovable, Replit, v0 or Cursor. Make sure AI can actually find what you built.', to: '/vibe-coders' },
   { Icon: Code2, title: 'I write code and docs', body: 'READMEs, documentation and API references. Help AI explain your project correctly.', to: '/developers' },
 ];
 
 
 function WhoSection({ onStart }: { onStart: () => void }) {
   return (
-    <section id="who" className="relative z-10 py-28 border-t border-white/[0.06] scroll-mt-16">
+    <section id="who" className="relative z-10 py-20 md:py-24 border-t border-white/[0.06] scroll-mt-16">
       <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
         <Reveal className="text-center">
           <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">
@@ -778,37 +721,6 @@ function WhoSection({ onStart }: { onStart: () => void }) {
               <p className="mt-1.5 text-[14px] text-neutral-400 leading-relaxed">Start free and choose inside the app. You can switch any time.</p>
             </button>
           </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ── How it works ───────────────────────────────────────────────────────── */
-
-function HowItWorks() {
-  const steps = [
-    { n: '1', title: 'Add your website', body: 'Paste your web address, or paste the text of a page or post. Nothing to install.' },
-    { n: '2', title: 'Get your score', body: 'A number from 0 to 100, with what\'s helping you and what\'s holding you back.' },
-    { n: '3', title: 'Follow the fixes', body: 'Each fix is written in plain English, with a technical version you can hand to whoever builds your site, for lanes that need it.' },
-  ];
-  return (
-    <section className="relative z-10 py-28 border-t border-white/[0.06]">
-      <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10">
-        <Reveal>
-          <Eyebrow>How it works</Eyebrow>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-white text-balance">Three steps. No setup.</h2>
-        </Reveal>
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-3">
-          {steps.map((st, k) => (
-            <Reveal key={st.n} delay={0.06 * k}>
-              <div className="h-full rounded-xl border border-white/10 bg-[#0a0a0a] p-6">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#ffffff]/15 text-[13px] font-medium text-[#bdbdbd]">{st.n}</span>
-                <div className="mt-5 text-[17px] font-medium text-white">{st.title}</div>
-                <p className="mt-1.5 text-[14px] text-neutral-400 leading-relaxed">{st.body}</p>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>
@@ -877,7 +789,6 @@ function DrawnGrid() {
 }
 
 export default function Home() {
-  const [lane, setLane] = useState(0);
   const navigate = useNavigate();
   const start = () => navigate('/login');
   return (
@@ -954,7 +865,7 @@ export default function Home() {
             </div>
           </div>
           </div>
-          <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10 py-36">
+          <div className="max-w-[1104px] mx-auto px-6 border-x border-dashed border-white/10 py-24">
             <Reveal>
               <Eyebrow>Where AI gets its answers</Eyebrow>
               <ScrollWords
@@ -979,14 +890,12 @@ export default function Home() {
           </div>
         </section>
 
-        <LaneSection index={lane} onPick={setLane} />
-        <PillarBand />
-        <ToolsSection lane={lane} />
-        <HowItWorks />
         <WhoSection onStart={start} />
+        <PillarBand />
+        <ToolsSection />
 
         <div className="relative z-10 border-t border-white/[0.06]">
-          <FAQ />
+          <FAQ short />
         </div>
 
         <section className="relative z-10 overflow-hidden border-t border-white/[0.06]">

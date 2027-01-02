@@ -29,7 +29,7 @@ const PILLARS = [
 
 const LANE_PILLARS = [
   { name: 'Product Discoverability', who: 'Online sellers', body: 'Whether AI can find, compare and recommend your products: price, availability, variants and product details.' },
-  { name: 'Local Presence', who: 'Local businesses', body: 'Whether AI can confidently recommend your business for a nearby search: address, hours, reviews and licence details.' },
+  { name: 'Local Presence', who: 'Local businesses', body: 'Whether AI can confidently recommend your business for a nearby search: address, hours, reviews and license details.' },
 ];
 
 const MEASURES = [

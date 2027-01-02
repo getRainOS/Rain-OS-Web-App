@@ -134,7 +134,7 @@ A mention puts your name in front of someone who is asking. A citation also send
 
 **Mentions often come first**
 
-If an AI already names your business, it has found your business useful enough to talk about. Turning that into a citation usually depends on whether your pages make the specific fact easy to use: a clear price, a stated licence, a product page with its warranty, or a docs page that explains a setup step.
+If an AI already names your business, it has found your business useful enough to talk about. Turning that into a citation usually depends on whether your pages make the specific fact easy to use: a clear price, a stated license, a product page with its warranty, or a docs page that explains a setup step.
 
 **How Rain OS tracks both**
 
@@ -897,7 +897,7 @@ The same GTIN should appear on every variant page and listing for that product. 
 
 **Include the variant**
 
-If a product comes in several colours or sizes, each variant can have its own identifier. List them with the variant name, so a search for one size finds that size.
+If a product comes in several colors or sizes, each variant can have its own identifier. List them with the variant name, so a search for one size finds that size.
 
 Check it: pick one product, search for its barcode number in a search engine, and see whether your page appears. If it does not, check that the number is written as text on the page.`,
   },

@@ -1,3 +1,4 @@
+import ExampleFrame from './ExampleFrame';
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, animate, useInView, useReducedMotion } from 'framer-motion';
 import { PILLAR_CHART_COLORS } from '@/lib/pillarColors.js';
@@ -60,8 +61,8 @@ export type PillarData = { overall: number; business: string; page: string; pill
 type Pillar = { key: keyof typeof PILLAR_CHART_COLORS; label: string; value: number };
 
 export const BEFORE: PillarData = {
-  business: 'Bright Smile Dental',
-  page: 'Invisalign in Columbus',
+  business: 'Acme',
+  page: 'Example service page',
   overall: 58,
   pillars: [
     { key: 'ai_readability', label: 'Structure', value: 55 },
@@ -75,8 +76,8 @@ export const BEFORE: PillarData = {
 
 // The same page, checked again after its fixes: a real saved analysis from the demo.
 export const AFTER: PillarData = {
-  business: 'Bright Smile Dental',
-  page: 'Invisalign in Columbus',
+  business: 'Acme',
+  page: 'Example service page',
   overall: 74,
   pillars: [
     { key: 'ai_readability', label: 'Structure', value: 77 },
@@ -115,11 +116,11 @@ function ScoreTally({ from, to }: { from: number; to: number }) {
 export function PillarVisual({ result = BEFORE, label, before }: { result?: PillarData; label?: string; before?: number }) {
   const reduce = useReducedMotion();
   return (
-    <div className={`${frame} h-full`}>
+    <ExampleFrame tool="AI readability" className="h-full">
       <div className="flex items-end justify-between gap-4">
         <div className="min-w-0">
           {label && <div className="mb-1 text-[11px] text-neutral-400" style={{ fontFamily: MONO }}>{label.toUpperCase()}</div>}
-          <div className="flex min-w-0 items-center gap-2"><span className="truncate text-[15px] font-semibold text-white">{result.business}</span>{result.laneName && <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{result.laneName}</span>}</div>
+          <div className="flex min-w-0 items-center gap-2"><span className="truncate text-[15px] font-semibold text-white">{result.business}</span></div>
           <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>{result.page.toUpperCase()}</div>
         </div>
         <div className="shrink-0 text-right">
@@ -150,7 +151,7 @@ export function PillarVisual({ result = BEFORE, label, before }: { result?: Pill
           </div>
         ))}
       </div>
-    </div>
+    </ExampleFrame>
   );
 }
 
@@ -185,36 +186,36 @@ export function forLane(lane: LaneId, data: PillarData): PillarData {
 // are illustrative and labelled as examples on the page.
 const pill = (key: Pillar['key'], label: string, value: number): Pillar => ({ key, label, value });
 export const LANE_EXAMPLES: { lane: LaneId; index: number; before: PillarData; after: PillarData }[] = [
+  {
+    lane: 'vibe_coders', index: 4,
+    before: { business: 'Acme', page: 'Example landing page', overall: 49, pillars: [
+      pill('ai_readability', 'Structure', 45), pill('digital_authority', 'Digital Authority', 50), pill('conversion_readiness', 'Conversion Readiness', 52), pill('rag_readiness', 'Easy to Quote', 48)] },
+    after: { business: 'Acme', page: 'Example landing page', overall: 71, pillars: [
+      pill('ai_readability', 'Structure', 70), pill('digital_authority', 'Digital Authority', 68), pill('conversion_readiness', 'Conversion Readiness', 74), pill('rag_readiness', 'Easy to Quote', 71)] },
+  },
   { lane: 'local', index: 0, before: BEFORE, after: AFTER },
   {
     lane: 'sellers', index: 1,
-    before: { business: 'Harbor Goods Co.', page: 'Example product page', overall: 51, pillars: [
+    before: { business: 'Acme', page: 'Example product page', overall: 51, pillars: [
       pill('ai_readability', 'Structure', 50), pill('digital_authority', 'Digital Authority', 48), pill('conversion_readiness', 'Conversion Readiness', 55),
       pill('product_discoverability', 'Product Discoverability', 44), pill('rag_readiness', 'Easy to Quote', 58)] },
-    after: { business: 'Harbor Goods Co.', page: 'Example product page', overall: 71, pillars: [
+    after: { business: 'Acme', page: 'Example product page', overall: 71, pillars: [
       pill('ai_readability', 'Structure', 74), pill('digital_authority', 'Digital Authority', 66), pill('conversion_readiness', 'Conversion Readiness', 70),
       pill('product_discoverability', 'Product Discoverability', 76), pill('rag_readiness', 'Easy to Quote', 69)] },
   },
   {
     lane: 'writers', index: 2,
-    before: { business: 'Quillpost', page: 'Example blog post', overall: 60, pillars: [
+    before: { business: 'Acme', page: 'Example blog post', overall: 60, pillars: [
       pill('ai_readability', 'Structure', 66), pill('digital_authority', 'Digital Authority', 58), pill('conversion_readiness', 'Conversion Readiness', 55), pill('rag_readiness', 'Easy to Quote', 61)] },
-    after: { business: 'Quillpost', page: 'Example blog post', overall: 77, pillars: [
+    after: { business: 'Acme', page: 'Example blog post', overall: 77, pillars: [
       pill('ai_readability', 'Structure', 82), pill('digital_authority', 'Digital Authority', 74), pill('conversion_readiness', 'Conversion Readiness', 72), pill('rag_readiness', 'Easy to Quote', 79)] },
   },
   {
     lane: 'developers', index: 3,
-    before: { business: 'Tinyroute', page: 'Example README', overall: 56, pillars: [
+    before: { business: 'Acme', page: 'Example README', overall: 56, pillars: [
       pill('ai_readability', 'Structure', 60), pill('digital_authority', 'Digital Authority', 52), pill('conversion_readiness', 'Conversion Readiness', 50), pill('rag_readiness', 'Easy to Quote', 62)] },
-    after: { business: 'Tinyroute', page: 'Example README', overall: 74, pillars: [
+    after: { business: 'Acme', page: 'Example README', overall: 74, pillars: [
       pill('ai_readability', 'Structure', 80), pill('digital_authority', 'Digital Authority', 71), pill('conversion_readiness', 'Conversion Readiness', 66), pill('rag_readiness', 'Easy to Quote', 78)] },
-  },
-  {
-    lane: 'vibe_coders', index: 4,
-    before: { business: 'Bookly', page: 'Example landing page', overall: 49, pillars: [
-      pill('ai_readability', 'Structure', 45), pill('digital_authority', 'Digital Authority', 50), pill('conversion_readiness', 'Conversion Readiness', 52), pill('rag_readiness', 'Easy to Quote', 48)] },
-    after: { business: 'Bookly', page: 'Example landing page', overall: 71, pillars: [
-      pill('ai_readability', 'Structure', 70), pill('digital_authority', 'Digital Authority', 68), pill('conversion_readiness', 'Conversion Readiness', 74), pill('rag_readiness', 'Easy to Quote', 71)] },
   },
 ];
 
@@ -225,53 +226,53 @@ export type CitingData = { laneName: string; business: string; question: string;
 
 export const CITING_LANES: CitingData[] = [
   {
-    laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign',
-    latest: '#2', firstCited: 'columbuslocalguide.com', example: false,
+    laneName: 'Vibe coders', business: 'Acme', question: 'easiest way to add a booking page to an AI-built app',
+    latest: '#3', firstCited: 'appbuilderguide.com', example: true,
     history: [
-      { date: 'Oct 22', result: 'Not cited', cited: false },
-      { date: 'Oct 29', result: 'Not cited', cited: false },
-      { date: 'Nov 5', result: 'Cited · source 3', cited: true },
-      { date: 'Nov 12', result: 'Cited · source 2', cited: true },
+      { date: 'Week 1', result: 'Not cited', cited: false },
+      { date: 'Week 2', result: 'Not cited', cited: false },
+      { date: 'Week 3', result: 'Cited · source 5', cited: true },
+      { date: 'Week 4', result: 'Cited · source 3', cited: true },
     ],
   },
   {
-    laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40',
+    laneName: 'Local businesses', business: 'Acme', question: 'best dentist in Columbus for Invisalign',
+    latest: '#2', firstCited: 'columbuslocalguide.com', example: true,
+    history: [
+      { date: 'Week 1', result: 'Not cited', cited: false },
+      { date: 'Week 2', result: 'Not cited', cited: false },
+      { date: 'Week 3', result: 'Cited · source 3', cited: true },
+      { date: 'Week 4', result: 'Cited · source 2', cited: true },
+    ],
+  },
+  {
+    laneName: 'Online sellers', business: 'Acme', question: 'best insulated water bottle under $40',
     latest: '#3', firstCited: 'gearjudge.com', example: true,
     history: [
-      { date: 'Oct 22', result: 'Not cited', cited: false },
-      { date: 'Oct 29', result: 'Cited · source 5', cited: true },
-      { date: 'Nov 5', result: 'Cited · source 4', cited: true },
-      { date: 'Nov 12', result: 'Cited · source 3', cited: true },
+      { date: 'Week 1', result: 'Not cited', cited: false },
+      { date: 'Week 2', result: 'Cited · source 5', cited: true },
+      { date: 'Week 3', result: 'Cited · source 4', cited: true },
+      { date: 'Week 4', result: 'Cited · source 3', cited: true },
     ],
   },
   {
-    laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer',
+    laneName: 'Writers & marketers', business: 'Acme', question: 'best newsletter tool for a solo writer',
     latest: '#1', firstCited: 'newsletterhub.co', example: true,
     history: [
-      { date: 'Oct 22', result: 'Not cited', cited: false },
-      { date: 'Oct 29', result: 'Cited · source 4', cited: true },
-      { date: 'Nov 5', result: 'Cited · source 2', cited: true },
-      { date: 'Nov 12', result: 'Cited · source 1', cited: true },
+      { date: 'Week 1', result: 'Not cited', cited: false },
+      { date: 'Week 2', result: 'Cited · source 4', cited: true },
+      { date: 'Week 3', result: 'Cited · source 2', cited: true },
+      { date: 'Week 4', result: 'Cited · source 1', cited: true },
     ],
   },
   {
-    laneName: 'Developers', business: 'Tinyroute', question: 'best framework for a small API on Cloudflare Workers',
+    laneName: 'Developers', business: 'Acme', question: 'best framework for a small API on Cloudflare Workers',
     latest: '#2', firstCited: 'routerlab.dev', example: true,
     history: [
-      { date: 'Oct 22', result: 'Not cited', cited: false },
-      { date: 'Oct 29', result: 'Not cited', cited: false },
-      { date: 'Nov 5', result: 'Cited · source 3', cited: true },
-      { date: 'Nov 12', result: 'Cited · source 2', cited: true },
-    ],
-  },
-  {
-    laneName: 'Vibe coders', business: 'Bookly', question: 'easiest way to add a booking page to an AI-built app',
-    latest: 'Not cited', firstCited: 'appbuilderguide.com', example: true,
-    history: [
-      { date: 'Oct 22', result: 'Not cited', cited: false },
-      { date: 'Oct 29', result: 'Cited · source 5', cited: true },
-      { date: 'Nov 5', result: 'Not cited', cited: false },
-      { date: 'Nov 12', result: 'Not cited', cited: false },
+      { date: 'Week 1', result: 'Not cited', cited: false },
+      { date: 'Week 2', result: 'Not cited', cited: false },
+      { date: 'Week 3', result: 'Cited · source 3', cited: true },
+      { date: 'Week 4', result: 'Cited · source 2', cited: true },
     ],
   },
 ];
@@ -279,15 +280,8 @@ export const CITING_LANES: CitingData[] = [
 export function CitationPanel({ data }: { data: CitingData }) {
   const reduce = useReducedMotion();
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
-        </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
-      </div>
-
-      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+    <ExampleFrame tool="Is AI Citing Me?">
+      <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
       <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-end justify-between gap-6">
@@ -323,7 +317,7 @@ export function CitationPanel({ data }: { data: CitingData }) {
         ))}
       </div>
       <div className="mt-4 text-[12px] text-neutral-500">Each card is one check on the same question, over time. Results vary between checks.</div>
-    </div>
+    </ExampleFrame>
   );
 }
 
@@ -361,16 +355,16 @@ export type ShareBrand = { name: string; mentions: number; avgPosition: number; 
 export type ShareData = { laneName: string; business: string; question: string; brands: ShareBrand[]; answers: number; example: boolean };
 
 export const SHARE_LANES: ShareData[] = [
-  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', answers: 3, example: true,
-    brands: [{ name: 'Bright Smile Dental', mentions: 2, avgPosition: 2.0, you: true }, { name: 'Capital Smile Studio', mentions: 3, avgPosition: 1.3 }] },
-  { laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40', answers: 3, example: true,
-    brands: [{ name: 'Harbor Goods Co.', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Kestrel Goods', mentions: 3, avgPosition: 1.3 }, { name: 'Fernway', mentions: 1, avgPosition: 3.0 }] },
-  { laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer', answers: 3, example: true,
-    brands: [{ name: 'Quillpost', mentions: 3, avgPosition: 1.7, you: true }, { name: 'Newsletterhub', mentions: 2, avgPosition: 2.5 }] },
-  { laneName: 'Developers', business: 'Tinyroute', question: 'best framework for a small API on Cloudflare Workers', answers: 3, example: true,
-    brands: [{ name: 'Tinyroute', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Routerlab', mentions: 3, avgPosition: 1.3 }] },
-  { laneName: 'Vibe coders', business: 'Bookly', question: 'easiest way to add a booking page to an AI-built app', answers: 3, example: true,
-    brands: [{ name: 'Bookly', mentions: 0, avgPosition: 0, you: true }, { name: 'Bookwise', mentions: 3, avgPosition: 1.0 }, { name: 'Schedulr', mentions: 2, avgPosition: 2.0 }] },
+  { laneName: 'Vibe coders', business: 'Acme', question: 'easiest way to add a booking page to an AI-built app', answers: 3, example: true,
+    brands: [{ name: 'Acme', mentions: 2, avgPosition: 1.5, you: true }, { name: 'Northwind', mentions: 3, avgPosition: 1.0 }, { name: 'Globex', mentions: 2, avgPosition: 2.0 }] },
+  { laneName: 'Local businesses', business: 'Acme', question: 'best dentist in Columbus for Invisalign', answers: 3, example: true,
+    brands: [{ name: 'Acme', mentions: 2, avgPosition: 2.0, you: true }, { name: 'Northwind', mentions: 3, avgPosition: 1.3 }] },
+  { laneName: 'Online sellers', business: 'Acme', question: 'best insulated water bottle under $40', answers: 3, example: true,
+    brands: [{ name: 'Acme', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Northwind', mentions: 3, avgPosition: 1.3 }, { name: 'Globex', mentions: 1, avgPosition: 3.0 }] },
+  { laneName: 'Writers & marketers', business: 'Acme', question: 'best newsletter tool for a solo writer', answers: 3, example: true,
+    brands: [{ name: 'Acme', mentions: 3, avgPosition: 1.7, you: true }, { name: 'Northwind', mentions: 2, avgPosition: 2.5 }] },
+  { laneName: 'Developers', business: 'Acme', question: 'best framework for a small API on Cloudflare Workers', answers: 3, example: true,
+    brands: [{ name: 'Acme', mentions: 2, avgPosition: 2.5, you: true }, { name: 'Northwind', mentions: 3, avgPosition: 1.3 }] },
 ];
 
 export function ShareCard({ data }: { data: ShareData }) {
@@ -380,15 +374,8 @@ export function ShareCard({ data }: { data: ShareData }) {
   const top = Math.max(...rows.map(r => r.share), 1);
   const you = rows.find(r => r.you)!;
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
-        </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
-      </div>
-
-      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+    <ExampleFrame tool="Who AI Recommends">
+      <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
       <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-end gap-4">
@@ -431,26 +418,26 @@ export function ShareCard({ data }: { data: ShareData }) {
         ))}
       </div>
       <p className="mt-5 text-[12px] leading-relaxed text-neutral-500">
-        This is how a result looks in the app, with made-up businesses. We ask AI the question {data.answers} different ways,
+        We ask AI the question {data.answers} different ways,
         then count how often each business is named. Avg. position 1.0 means named first.
       </p>
-    </div>
+    </ExampleFrame>
   );
 }
 
 export type DescribeData = { laneName: string; business: string; question: string; mentioned: boolean; tone: 'Positive' | 'Neutral' | 'Negative' | 'Mixed' | null; engine: string; wording: string; example: boolean };
 
 export const DESCRIBE_LANES: DescribeData[] = [
-  { laneName: 'Local businesses', business: 'Bright Smile Dental', question: 'best dentist in Columbus for Invisalign', mentioned: true, tone: 'Positive', engine: 'Gemini',
-    wording: 'Described as modern and transparent on pricing.', example: false },
-  { laneName: 'Online sellers', business: 'Harbor Goods Co.', question: 'best insulated water bottle under $40', mentioned: true, tone: 'Negative', engine: 'ChatGPT',
+  { laneName: 'Vibe coders', business: 'Acme', question: 'easiest way to add a booking page to an AI-built app', mentioned: true, tone: 'Positive', engine: 'Google AI Overviews',
+    wording: 'Quick to add to an existing app, with a free tier and clear setup steps.', example: true },
+  { laneName: 'Local businesses', business: 'Acme', question: 'best dentist in Columbus for Invisalign', mentioned: true, tone: 'Positive', engine: 'Gemini',
+    wording: 'Described as modern and transparent on pricing.', example: true },
+  { laneName: 'Online sellers', business: 'Acme', question: 'best insulated water bottle under $40', mentioned: true, tone: 'Negative', engine: 'ChatGPT',
     wording: 'Keeps drinks cold all day, but reviewers say the lid can leak when tipped over.', example: true },
-  { laneName: 'Writers & marketers', business: 'Quillpost', question: 'best newsletter tool for a solo writer', mentioned: true, tone: 'Neutral', engine: 'Perplexity',
+  { laneName: 'Writers & marketers', business: 'Acme', question: 'best newsletter tool for a solo writer', mentioned: true, tone: 'Neutral', engine: 'Perplexity',
     wording: 'A simple newsletter tool with flat pricing, lighter on automation.', example: true },
-  { laneName: 'Developers', business: 'Tinyroute', question: 'best framework for a small API on Cloudflare Workers', mentioned: true, tone: 'Mixed', engine: 'Claude',
+  { laneName: 'Developers', business: 'Acme', question: 'best framework for a small API on Cloudflare Workers', mentioned: true, tone: 'Mixed', engine: 'Claude',
     wording: 'Fast and typed, but a young project with few production examples.', example: true },
-  { laneName: 'Vibe coders', business: 'Bookly', question: 'easiest way to add a booking page to an AI-built app', mentioned: false, tone: null, engine: 'Google AI Overviews',
-    wording: 'Not named in the answers for this question yet.', example: true },
 ];
 
 const TONE_CLASS: Record<'Positive' | 'Neutral' | 'Negative' | 'Mixed', string> = {
@@ -463,15 +450,8 @@ const TONE_CLASS: Record<'Positive' | 'Neutral' | 'Negative' | 'Mixed', string> 
 export function DescribeCard({ data }: { data: DescribeData }) {
   const reduce = useReducedMotion();
   return (
-    <div className="rounded-xl border border-white/10 bg-[#0a0a0a] p-6 md:p-8 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)]">
-      <div className="flex items-center justify-between gap-3">
-        <div className="min-w-0">
-          <div className="truncate text-[15px] font-semibold text-white">{data.business}</div>
-        </div>
-        <span className="shrink-0 rounded-full border border-white/20 px-2 py-0.5 text-[11px] text-neutral-300">{data.laneName}</span>
-      </div>
-
-      <div className="mt-6 text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
+    <ExampleFrame tool="How AI Describes Me">
+      <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>QUESTION</div>
       <div className="mt-1 text-[16px] text-white">{data.question}</div>
 
       <div className="mt-6 flex items-center gap-3">
@@ -492,7 +472,7 @@ export function DescribeCard({ data }: { data: DescribeData }) {
         <div className="text-[12px] text-neutral-500" style={{ fontFamily: MONO }}>WHAT AI SAID</div>
         <p className="mt-2 text-[16px] leading-relaxed text-neutral-100">&ldquo;{data.wording}&rdquo;</p>
       </motion.div>
-    </div>
+    </ExampleFrame>
   );
 }
 

@@ -317,7 +317,7 @@ export default function MarketingNav({ onLoginClick, onGetStartedClick, light }:
                   onMouseEnter={(e) => { e.currentTarget.style.background = '#d4d4d4'; }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--cyan)'; }}
                 >
-                  Get Started
+                  Get started
                 </button>
               </div>
             </motion.div>

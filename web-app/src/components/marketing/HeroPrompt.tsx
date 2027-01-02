@@ -18,6 +18,18 @@ type Scene = { engine: string; dot: string; prompt: string; intro: string; items
 // One scene per lane, so every kind of visitor sees their own question.
 const SCENES: Scene[] = [
   {
+    // Vibe coders
+    engine: 'Claude', dot: '#d97757',
+    prompt: "What's a good app for tracking habits with friends?",
+    intro: 'A few social habit trackers people recommend:',
+    items: [
+      { name: 'Habitquest', why: 'Turns habits into a game with parties', source: 'habitquest.app' },
+      { name: 'Streakly', why: 'Simple and private, iPhone only', source: 'appreviewweekly.com' },
+      { name: 'Daily Tally', why: 'Detailed trends and journaling', source: 'forumtalk.net' },
+    ],
+    found: false,
+  },
+  {
     // Local service business
     engine: 'ChatGPT', dot: '#10a37f',
     prompt: "Who's the best emergency plumber near Phoenix that's open right now?",
@@ -52,18 +64,6 @@ const SCENES: Scene[] = [
       { name: 'Value-based pricing explained', why: 'When to stop charging by the hour', source: 'blogplatform.net' },
     ],
     found: true,
-  },
-  {
-    // Vibe coders
-    engine: 'Claude', dot: '#d97757',
-    prompt: "What's a good app for tracking habits with friends?",
-    intro: 'A few social habit trackers people recommend:',
-    items: [
-      { name: 'Habitquest', why: 'Turns habits into a game with parties', source: 'habitquest.app' },
-      { name: 'Streakly', why: 'Simple and private, iPhone only', source: 'appreviewweekly.com' },
-      { name: 'Daily Tally', why: 'Detailed trends and journaling', source: 'forumtalk.net' },
-    ],
-    found: false,
   },
   {
     // Developers

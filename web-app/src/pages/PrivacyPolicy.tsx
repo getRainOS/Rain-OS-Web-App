@@ -24,7 +24,7 @@ const sections = [
       'To provide the service: processing your content analyses, returning scores and recommendations, and displaying your history.',
       'To enforce plan limits: tracking usage counts against your subscription tier.',
       'To process billing: communicating with Stripe to manage subscriptions, upgrades, and cancellations.',
-      'To improve the service: aggregate, anonymised usage patterns help us prioritise features and improve scoring accuracy. We never use your content to train AI models.',
+      'To improve the service: aggregate, anonymised usage patterns help us prioritize features and improve scoring accuracy. We never use your content to train AI models.',
       'To communicate with you: sending receipts, billing notifications, and (if you opt in) product updates. You can unsubscribe from non-transactional emails at any time.',
     ],
   },

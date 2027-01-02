@@ -32,7 +32,7 @@ function analysis({ id, title, url = null, overall, ar, da, cr, lp, rr, at, summ
     ],
     recommendations: [
       { id: 'm:avgSentenceLength', source: 'measured', metric: 'avgSentenceLength', pillar: 'ai_readability', text: 'Shorten your sentences: they average 27 words; aim for 20 or fewer. Split any sentence that joins two ideas with "and", "which" or a comma.' },
-      { id: 'j:serviceAreaClarity', source: 'judged', sub: 'serviceAreaClarity', pillar: 'local_presence', text: 'Name Austin and the neighbourhoods you serve in your main heading and first paragraph.' },
+      { id: 'j:serviceAreaClarity', source: 'judged', sub: 'serviceAreaClarity', pillar: 'local_presence', text: 'Name Austin and the neighborhoods you serve in your main heading and first paragraph.' },
       { id: 'j:answerFirstFormatting', source: 'judged', sub: 'answerFirstFormatting', pillar: 'ai_readability', text: 'Open each service section with a one-sentence answer: what it is, who it is for, what it costs.' },
       { id: 'j:citationSignals', source: 'judged', sub: 'citationSignals', pillar: 'digital_authority', text: 'Add dentist credentials and years in practice near the top, with a link to the ADA profile.' },
     ],
@@ -240,7 +240,7 @@ export async function demoRequest(method, path, body) {
       const text = String(body?.content || '');
       return ok({ success: true, truncated: false,
         rewritten: `# ${BRAND}: Invisalign in Austin\n\nInvisalign at ${BRAND} costs $3,500–$5,500 and usually takes 12–18 months. We treat adults and teens across Austin, including Mueller, Hyde Park and South Congress.\n\n${text.slice(0, 1200)}`,
-        changes: ['Answer-first opening with price and timeline', 'Named Austin neighbourhoods served', 'Split long paragraphs into short, single-idea sections'],
+        changes: ['Answer-first opening with price and timeline', 'Named Austin neighborhoods served', 'Split long paragraphs into short, single-idea sections'],
         improved: true, passes: 2,
         before: { overall: 63, pillars: [{ key: 'aiReadability', label: 'Structure', score: 61 }, { key: 'digitalAuthority', label: 'Digital Authority', score: 60 }, { key: 'conversionReadiness', label: 'Conversion Readiness', score: 64 }, { key: 'localPresence', label: 'Local Presence', score: 66 }, { key: 'ragReadiness', label: 'Easy to Quote', score: 58 }] },
         after: { overall: 89, pillars: [{ key: 'aiReadability', label: 'Structure', score: 95 }, { key: 'digitalAuthority', label: 'Digital Authority', score: 78 }, { key: 'conversionReadiness', label: 'Conversion Readiness', score: 90 }, { key: 'localPresence', label: 'Local Presence', score: 88 }, { key: 'ragReadiness', label: 'Easy to Quote', score: 92 }] },

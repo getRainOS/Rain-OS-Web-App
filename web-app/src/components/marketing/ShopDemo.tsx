@@ -14,7 +14,7 @@ const QUESTION = 'best insulated water bottle under $40';
 const ANSWER: Product[] = [
   { brand: 'Kestrel Goods', name: 'Summit Bottle', price: '$34', rating: '4.7', facts: '750 ml · Cold 24 h · In stock', image: '/images/shop-demo/bottle-summit.webp' },
   { brand: 'Fernway', name: 'Ridge Flask', price: '$29', rating: '4.6', facts: '600 ml · Cold 20 h · Ships in 1 day', image: '/images/shop-demo/bottle-ridge.webp' },
-  { brand: 'Alder & Co.', name: 'Crest Bottle', price: '$38', rating: '4.5', facts: '1 L · Cold 24 h · 3 colours', image: '/images/shop-demo/bottle-crest.webp' },
+  { brand: 'Alder & Co.', name: 'Crest Bottle', price: '$38', rating: '4.5', facts: '1 L · Cold 24 h · 3 colors', image: '/images/shop-demo/bottle-crest.webp' },
 ];
 const YOURS = { brand: 'Harbor Goods Co.', name: 'Tidewater Bottle', image: '/images/shop-demo/bottle-yours.webp' };
 
@@ -24,7 +24,7 @@ const CHECKS = [
   { label: 'Capacity', before: 'Not stated', after: '750 ml' },
   { label: 'How long it keeps cold', before: '"All day"', after: 'Cold 24 h, hot 12 h' },
   { label: 'Stock and delivery', before: 'Missing', after: 'In stock, ships in 2 days' },
-  { label: 'Colours', before: '1 of 4 listed', after: 'All 4 listed' },
+  { label: 'Colors', before: '1 of 4 listed', after: 'All 4 listed' },
 ];
 
 const STEPS = ['A shopper asks', 'AI compares facts', 'Rain OS checks your page', 'You fill the gaps'];
