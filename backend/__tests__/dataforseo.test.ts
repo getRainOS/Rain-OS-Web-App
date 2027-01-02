@@ -35,7 +35,21 @@ describe('DataForSEO adapter (sample responses — unverified against the live A
     expect(locationName('GB')).toBe('United Kingdom');
     expect(buildTask('ai_overviews', 'q', 'US', 'FL')).toMatchObject({ keyword: 'q', location_name: 'Florida,United States', load_async_ai_overview: true });
     expect(buildTask('perplexity', 'q')).toMatchObject({ user_prompt: 'q', model_name: 'sonar', web_search: true });
-    expect(buildTask('claude', 'q'.repeat(600))).toMatchObject({ user_prompt: 'q'.repeat(500), model_name: 'claude-haiku-4-5' });
+    expect(buildTask('claude', 'q'.repeat(600))).toMatchObject({ user_prompt: 'q'.repeat(500), model_name: 'claude-haiku-4-5', force_web_search: true });
+  });
+
+  it('tries once more after a temporary search error, and not after an account error', async () => {
+    vi.stubEnv('DATAFORSEO_LOGIN', 'l'); vi.stubEnv('DATAFORSEO_PASSWORD', 'p');
+    const fail = (code: number) => ({ ok: true, status: 200, json: async () => ({ status_code: 20000, tasks: [{ status_code: code, status_message: 'x' }] }) });
+    const good = { ok: true, status: 200, json: async () => fixture('ai_overview') };
+    const temp = vi.fn().mockResolvedValueOnce(fail(40101)).mockResolvedValueOnce(good);
+    vi.stubGlobal('fetch', temp);
+    expect((await runDataforseoCitationCheck('ai_overviews', 'best wedding cake bakery', 'https://sweetco.com', 'TX')).cited).toBe(true);
+    expect(temp).toHaveBeenCalledTimes(2);
+    const paused = vi.fn().mockResolvedValue(fail(40201));
+    vi.stubGlobal('fetch', paused);
+    await expect(runDataforseoCitationCheck('claude', 'best wedding cake bakery', null)).rejects.toThrow('temporarily unavailable');
+    expect(paused).toHaveBeenCalledTimes(1);
   });
 
   it('runs a full check against a sample response: cited, position and summary', async () => {

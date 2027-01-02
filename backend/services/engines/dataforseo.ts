@@ -1,10 +1,8 @@
 // services/engines/dataforseo.ts — Google AI Overviews, Google AI Mode,
 // Perplexity and Claude through DataForSEO.
 //
-// UNVERIFIED: written from DataForSEO's documented API and tested only
-// against sample responses (__tests__/fixtures/dataforseo/). These engines stay
-// off until DATAFORSEO_VERIFIED=true is set after a real call checks out, so
-// a wrong guess about the response shape can't reach customers.
+// Off unless DATAFORSEO_VERIFIED=true, the switch to pull if DataForSEO misbehaves.
+// AI Mode, Perplexity and Claude checked against the live API on 2 Jan 2027.
 //
 //   AI Overviews  POST /v3/serp/google/organic/live/advanced  (ai_overview item)
 //   AI Mode       POST /v3/serp/google/ai_mode/live/advanced
@@ -62,7 +60,9 @@ export function buildTask(engine: DfsEngine, prompt: string, country = 'US', sta
   }
   // LLM responses take no location; the question carries any place name.
   // model_name is required by both endpoints, and prompts stop at 500 characters.
-  return { user_prompt: prompt.slice(0, 500), model_name: LLM_MODELS[engine], web_search: true, max_output_tokens: 1200 };
+  // Claude can answer without searching, which leaves no sources to check, so it
+  // is told to search. Perplexity always does.
+  return { user_prompt: prompt.slice(0, 500), model_name: LLM_MODELS[engine], web_search: true, ...(engine === 'claude' ? { force_web_search: true } : {}), max_output_tokens: 1200 };
 }
 
 // Walk a result and collect every cited URL in order, plus the answer text.
@@ -116,6 +116,9 @@ export function parseDataforseo(engine: DfsEngine, json: any): DfsAnswer {
   return { text: out.text.join('\n').trim(), sources, present, cost };
 }
 
+// Temporary errors on DataForSEO's side: search engine error, internal error.
+const RETRY_STATUS = new Set([40101, 50000, 50301, 50401]);
+
 export async function dataforseoAnswer(
   engine: DfsEngine,
   prompt: string,
@@ -127,24 +130,31 @@ export async function dataforseoAnswer(
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs ?? 120000);
   try {
-    const res = await fetch(`${BASE}${PATHS[engine]}`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Basic ${Buffer.from(`${login}:${password}`).toString('base64')}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify([buildTask(engine, prompt, opts.country, opts.state ?? null)]),
-      signal: ctrl.signal,
-    });
-    const json: any = await res.json().catch(() => ({}));
-    recordProviderCall('dataforseo', typeof json?.cost === 'number' ? json.cost : null);
-    const taskStatus = json?.tasks?.[0]?.status_code;
-    if (!res.ok || json?.status_code !== 20000 || (taskStatus && taskStatus !== 20000)) {
+    // DataForSEO's own search errors (40101 and the like) are often temporary, so
+    // those get one more try. Each try can cost a fraction of a cent.
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(`${BASE}${PATHS[engine]}`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Basic ${Buffer.from(`${login}:${password}`).toString('base64')}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify([buildTask(engine, prompt, opts.country, opts.state ?? null)]),
+        signal: ctrl.signal,
+      });
+      const json: any = await res.json().catch(() => ({}));
+      recordProviderCall('dataforseo', typeof json?.cost === 'number' ? json.cost : null);
+      const taskStatus = json?.tasks?.[0]?.status_code;
+      if (res.ok && json?.status_code === 20000 && (!taskStatus || taskStatus === 20000)) {
+        const answer = parseDataforseo(engine, json);
+        console.log(`[dataforseo] ${engine} ok: answer shown ${answer.present}, ${answer.sources.length} sources, ${answer.text.length} characters`);
+        return answer;
+      }
       const msg = json?.tasks?.[0]?.status_message || json?.status_message || `Request failed (${res.status})`;
       console.error(`[dataforseo] ${engine} failed:`, json?.status_code, taskStatus, msg);
+      if (attempt === 0 && RETRY_STATUS.has(taskStatus)) continue;
       throw new EngineError(`${DFS_ENGINE_NAMES[engine]} is temporarily unavailable. Try again later.`, 503, 'engine_unavailable');
     }
-    return parseDataforseo(engine, json);
   } catch (err: any) {
     if (err?.name === 'AbortError') throw new EngineError('The check took too long. Please try again.', 504, 'timeout');
     throw err;
