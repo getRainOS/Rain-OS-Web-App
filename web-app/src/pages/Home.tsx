@@ -755,7 +755,7 @@ function EngineMark({ name }: { name: string }) {
 
 function AiToolRow() {
   return (
-    <ul aria-label="AI tools people ask" className="mx-auto mt-7 flex max-w-[320px] flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-neutral-500 sm:max-w-[500px] sm:gap-x-9 lg:max-w-none lg:gap-x-7 sm:text-[15px]">
+    <ul aria-label="AI tools people ask" className="mx-auto mt-12 flex max-w-[320px] flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] font-medium text-neutral-500 sm:max-w-[500px] sm:gap-x-9 lg:max-w-none lg:gap-x-7 sm:text-[15px]">
       {AI_TOOLS.map(n => (
         <li key={n} className="inline-flex items-center gap-2 whitespace-nowrap"><EngineMark name={n} />{n}</li>
       ))}
@@ -804,12 +804,11 @@ export default function Home() {
           />
           <div className="relative z-10 max-w-[1288px] mx-auto px-6 pt-28 md:pt-24 pb-16 flex flex-col items-center gap-16">
             <motion.div className="w-full text-center max-w-4xl mx-auto" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-              <h1 className="mt-7 text-[clamp(34px,10.6vw,84px)] leading-[1] font-semibold tracking-[-0.05em] text-balance">
+              <h1 className="mt-7 text-[clamp(34px,10.6vw,64px)] leading-[1.05] font-semibold tracking-[-0.05em] text-balance">
                 Be readable by AI.
               </h1>
-              <AiToolRow />
-              <p className="mx-auto mt-7 max-w-2xl px-2 text-lg md:text-xl text-neutral-400 leading-relaxed text-balance">
-                <span className="text-white">Can AI read your site?</span> People now ask AI for answers. Rain OS helps businesses, content and websites become more readable by chatbots like ChatGPT and Claude.
+              <p className="mx-auto mt-6 max-w-[560px] px-2 text-lg md:text-xl text-neutral-400 leading-relaxed text-balance">
+                People now ask AI for answers. Rain OS shows you what AI can read on your site, and what to fix.
               </p>
               <div className="mt-10 flex flex-col items-center gap-4">
                 <Link to="/ai-check" style={{ color: '#000000' }} className="h-11 px-6 rounded-md bg-white text-black text-[15px] font-medium hover:bg-neutral-200 transition-colors inline-flex items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
@@ -817,6 +816,7 @@ export default function Home() {
                 </Link>
                 <p className="text-sm text-neutral-400">No signup. Takes a few seconds.</p>
               </div>
+              <AiToolRow />
             </motion.div>
 
             <motion.div
